@@ -2,7 +2,7 @@
  * Math Notes — Core Application Script (Vanilla JS)
  * Handles:
  * 1. Light / Dark Mode toggle persisted in localStorage
- * 2. Off-canvas sidebar drawer for mobile devices (Google Pixel 5)
+ * 2. Collapsible sidebar on desktop (persisted in localStorage) & off-canvas drawer on mobile
  * 3. Safe Service Worker registration (./sw.js)
  */
 
@@ -10,6 +10,47 @@
   'use strict';
 
   const THEME_STORAGE_KEY = 'math-notes-theme';
+  const SIDEBAR_STORAGE_KEY = 'math-notes-sidebar-collapsed';
+  const DESKTOP_BREAKPOINT = 768;
+
+  const SIDEBAR_ICON_OPEN =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="3" width="18" height="18" rx="3"></rect>' +
+      '<rect x="3" y="3" width="6.5" height="18" rx="2" fill="currentColor" stroke="none" opacity="0.22"></rect>' +
+      '<line x1="9.5" y1="3" x2="9.5" y2="21"></line>' +
+    '</svg>';
+
+  const SIDEBAR_ICON_COLLAPSED =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="3" width="18" height="18" rx="3"></rect>' +
+      '<line x1="9.5" y1="3" x2="9.5" y2="21"></line>' +
+    '</svg>';
+
+  function isDesktopViewport() {
+    return window.innerWidth > DESKTOP_BREAKPOINT;
+  }
+
+  /**
+   * Read persisted desktop sidebar collapsed state from localStorage
+   */
+  function getInitialSidebarCollapsed() {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /**
+   * Apply desktop sidebar collapsed attribute on <html> before first paint
+   */
+  function applyDesktopSidebarAttr(isCollapsed) {
+    if (isCollapsed) {
+      document.documentElement.setAttribute('data-sidebar-collapsed', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-sidebar-collapsed');
+    }
+  }
 
   /**
    * Determine preferred theme from localStorage or OS setting
@@ -78,11 +119,12 @@
     }
   }
 
-  // Apply theme immediately to minimize flash of unstyled theme
+  // Apply theme & desktop sidebar state immediately to avoid layout/theme FOUC
   applyTheme(getInitialTheme());
+  applyDesktopSidebarAttr(getInitialSidebarCollapsed());
 
   /**
-   * Initialize Sidebar Drawer & Theme Toggle Listeners on DOMContentLoaded
+   * Initialize Sidebar Drawer / Desktop Toggle & Theme Toggle Listeners on DOMContentLoaded
    */
   function initUI() {
     // Re-sync theme button states once DOM is ready
@@ -93,13 +135,88 @@
       btn.addEventListener('click', toggleTheme);
     });
 
-    // Mobile Off-Canvas Sidebar Drawer
+    // Sidebar (Desktop Collapsible + Mobile Off-Canvas Drawer)
     const sidebar = document.getElementById('sidebar') || document.querySelector('.sidebar');
     const overlay = document.getElementById('sidebar-overlay') || document.querySelector('.sidebar-overlay');
     const openButtons = document.querySelectorAll('[data-sidebar-toggle], #menu-toggle');
     const closeButtons = document.querySelectorAll('[data-sidebar-close], #sidebar-close');
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    const shortcutHint = isMac ? '⌘B' : 'Ctrl+B';
 
-    function setSidebarOpen(isOpen) {
+    function isDesktopCollapsed() {
+      return document.documentElement.getAttribute('data-sidebar-collapsed') === 'true';
+    }
+
+    function syncSidebarUI() {
+      if (!sidebar) return;
+
+      if (isDesktopViewport()) {
+        const collapsed = isDesktopCollapsed();
+        const expanded = !collapsed;
+
+        if (collapsed && sidebar.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+
+        sidebar.setAttribute('aria-hidden', String(collapsed));
+
+        openButtons.forEach(function (btn) {
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.setAttribute('aria-label', 'Tampilkan sidebar');
+          btn.setAttribute('title', 'Tampilkan sidebar (' + shortcutHint + ')');
+
+          const iconSpan = btn.querySelector('span:first-child');
+          if (iconSpan) {
+            iconSpan.innerHTML = SIDEBAR_ICON_COLLAPSED;
+          }
+        });
+
+        closeButtons.forEach(function (btn) {
+          btn.setAttribute('aria-expanded', String(expanded));
+          btn.setAttribute('aria-controls', sidebar.id || 'sidebar');
+          btn.setAttribute('aria-label', 'Sembunyikan sidebar');
+          btn.setAttribute('title', 'Sembunyikan sidebar (' + shortcutHint + ')');
+          btn.innerHTML = SIDEBAR_ICON_OPEN;
+        });
+      } else {
+        const isOpen = sidebar.classList.contains('is-open');
+        const label = isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi';
+
+        sidebar.removeAttribute('aria-hidden');
+
+        openButtons.forEach(function (btn) {
+          btn.setAttribute('aria-expanded', String(isOpen));
+          btn.setAttribute('aria-label', label);
+          btn.removeAttribute('title');
+
+          const iconSpan = btn.querySelector('span:first-child');
+          if (iconSpan) {
+            iconSpan.textContent = '☰';
+          }
+        });
+
+        closeButtons.forEach(function (btn) {
+          btn.removeAttribute('aria-expanded');
+          btn.removeAttribute('title');
+          btn.setAttribute('aria-label', 'Tutup menu navigasi');
+          btn.textContent = '✕';
+        });
+      }
+    }
+
+    function setDesktopSidebarCollapsed(isCollapsed) {
+      applyDesktopSidebarAttr(isCollapsed);
+
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(isCollapsed));
+      } catch (_) {
+        // Ignore localStorage write errors
+      }
+
+      syncSidebarUI();
+    }
+
+    function setMobileSidebarOpen(isOpen) {
       if (!sidebar) return;
 
       sidebar.classList.toggle('is-open', isOpen);
@@ -107,17 +224,19 @@
         overlay.classList.toggle('is-visible', isOpen);
       }
 
-      openButtons.forEach(function (btn) {
-        btn.setAttribute('aria-expanded', String(isOpen));
-      });
-
       document.body.style.overflow = isOpen ? 'hidden' : '';
+      syncSidebarUI();
     }
 
     function toggleSidebar() {
       if (!sidebar) return;
-      const isOpen = sidebar.classList.contains('is-open');
-      setSidebarOpen(!isOpen);
+
+      if (isDesktopViewport()) {
+        setDesktopSidebarCollapsed(!isDesktopCollapsed());
+      } else {
+        const isOpen = sidebar.classList.contains('is-open');
+        setMobileSidebarOpen(!isOpen);
+      }
     }
 
     openButtons.forEach(function (btn) {
@@ -126,13 +245,17 @@
 
     closeButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        setSidebarOpen(false);
+        if (isDesktopViewport()) {
+          setDesktopSidebarCollapsed(true);
+        } else {
+          setMobileSidebarOpen(false);
+        }
       });
     });
 
     if (overlay) {
       overlay.addEventListener('click', function () {
-        setSidebarOpen(false);
+        setMobileSidebarOpen(false);
       });
     }
 
@@ -140,8 +263,8 @@
       const navLinks = sidebar.querySelectorAll('a.nav-link');
       navLinks.forEach(function (link) {
         link.addEventListener('click', function () {
-          if (window.innerWidth <= 768 && sidebar.classList.contains('is-open')) {
-            setSidebarOpen(false);
+          if (!isDesktopViewport() && sidebar.classList.contains('is-open')) {
+            setMobileSidebarOpen(false);
           }
         });
       });
@@ -149,15 +272,42 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && sidebar && sidebar.classList.contains('is-open')) {
-        setSidebarOpen(false);
+        setMobileSidebarOpen(false);
+        return;
+      }
+
+      if (
+        isDesktopViewport() &&
+        (event.metaKey || event.ctrlKey) &&
+        !event.altKey &&
+        !event.shiftKey &&
+        event.key.toLowerCase() === 'b'
+      ) {
+        const target = event.target;
+        const isEditable =
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
+            target.isContentEditable);
+
+        if (!isEditable) {
+          event.preventDefault();
+          setDesktopSidebarCollapsed(!isDesktopCollapsed());
+        }
       }
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 768 && sidebar && sidebar.classList.contains('is-open')) {
-        setSidebarOpen(false);
+      if (isDesktopViewport() && sidebar && sidebar.classList.contains('is-open')) {
+        setMobileSidebarOpen(false);
+      } else {
+        syncSidebarUI();
       }
     });
+
+    // Initial sync once DOM is ready
+    syncSidebarUI();
   }
 
   /**

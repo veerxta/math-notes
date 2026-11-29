@@ -396,6 +396,7 @@ hr {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  flex-shrink: 0;
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
@@ -406,10 +407,75 @@ hr {
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .menu-toggle-btn:hover {
   background-color: var(--bg-hover);
+}
+
+@media (min-width: 769px) {
+  .app-layout {
+    transition: grid-template-columns 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: 0;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s ease,
+                visibility 0.25s ease;
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .sidebar-close-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+
+  .sidebar-close-btn svg {
+    display: block;
+  }
+
+  html[data-sidebar-collapsed="true"] .app-layout {
+    grid-template-columns: 0px minmax(0, 1fr);
+  }
+
+  html[data-sidebar-collapsed="true"] .sidebar {
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .menu-toggle-btn {
+    padding: 0.45rem 0.55rem;
+    min-width: 36px;
+    height: 36px;
+  }
+
+  html[data-sidebar-collapsed="true"] .menu-toggle-btn {
+    display: inline-flex;
+  }
+
+  .menu-toggle-btn > span:not(:first-child) {
+    display: none;
+  }
+
+  .menu-toggle-btn svg {
+    display: block;
+  }
 }
 
 .breadcrumbs {

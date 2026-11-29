@@ -8,7 +8,7 @@
 
 'use strict';
 
-const STATIC_CACHE = 'math-notes-static-v4';
+const STATIC_CACHE = 'math-notes-static-v5';
 const CDN_CACHE = 'math-notes-cdn-v1';
 const ACTIVE_CACHES = [STATIC_CACHE, CDN_CACHE];
 
