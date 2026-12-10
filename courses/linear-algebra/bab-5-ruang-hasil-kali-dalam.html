@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 5: Ruang Hasil Kali Dalam — Hasil kali titik real &amp; kompleks, bentuk Hermitian, panjang, sudut, Cauchy-Schwarz, ortogonalitas &amp; Gram-Schmidt, komplemen ortogonal, ruang fungsi, transformasi uniter, operator adjoin, teorema fundamental, least-squares, serta ruang Hilbert kuantum.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 5: Ruang Hasil Kali Dalam — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link active" aria-current="page">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#hasil-kali-titik" class="nav-link"><span>§5.1</span><span>Hasil Kali Titik</span></a></li>
+          <li><a href="#pengertian-rhkd" class="nav-link"><span>§5.2</span><span>Pengertian Ruang HKD</span></a></li>
+          <li><a href="#panjang-dan-sudut" class="nav-link"><span>§5.3</span><span>Panjang dan Sudut</span></a></li>
+          <li><a href="#himpunan-ortonormal" class="nav-link"><span>§5.4</span><span>Ortonormal &amp; Gram-Schmidt</span></a></li>
+          <li><a href="#komplemen-ortogonal" class="nav-link"><span>§5.5</span><span>Komplemen Ortogonal</span></a></li>
+          <li><a href="#rhkd-fungsi" class="nav-link"><span>§5.6</span><span>Ruang HKD Fungsi</span></a></li>
+          <li><a href="#transformasi-uniter" class="nav-link"><span>§5.7</span><span>Transformasi Uniter</span></a></li>
+          <li><a href="#operator-adjoin" class="nav-link"><span>§5.8</span><span>Operator Adjoin</span></a></li>
+          <li><a href="#teorema-fundamental" class="nav-link"><span>§5.9</span><span>Teorema Fundamental &amp; LS</span></a></li>
+          <li><a href="#hilbert-kuantum" class="nav-link"><span>§5.10</span><span>Hilbert &amp; Kuantum</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 5: Ruang Hasil Kali Dalam
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 5: Ruang Hasil Kali Dalam</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 05</span>
+          <h1>5. Ruang Hasil Kali Dalam</h1>
+          <p class="page-subtitle">
+            Generalisasi hasil kali titik ke ruang vektor real dan kompleks: bentuk Hermitian definit positif, norma terinduksi, ketaksamaan Cauchy–Schwarz, proses Gram–Schmidt, komplemen ortogonal, ruang fungsi &amp; deret Fourier, operator uniter dan adjoin, empat subruang fundamental, solusi <em>least-squares</em>, serta ruang Hilbert dalam komputasi kuantum.
+          </p>
+        </header>
+
+        <div class="math-box note">
+          <div class="math-box-title">🔍 Pendahuluan</div>
+          <p>
+            Ruang vektor adalah himpunan tak kosong yang tertutup terhadap kombinasi linear. Pada bab ini, kita mempertimbangkan sifat-sifat khusus dari ruang vektor real dan kompleks yang muncul dari struktur geometri tambahan melalui generalisasi hasil kali titik (<em>dot product</em>).
+          </p>
+          <p>
+            Ingat bahwa ketika $z \in \mathbb{C}$ dituliskan sebagai $z = x + iy$ atau $z = a + ib$, komponen $x, y$ (atau $a, b$) selalu diasumsikan bilangan real, dan $\mathbb{R} = \{ z \in \mathbb{C} \mid \bar{z} = z \} \subset \mathbb{C}$.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             §5.1 HASIL KALI TITIK: MENYINGKAP DASARNYA
+             ================================================================ -->
+        <section id="hasil-kali-titik" class="math-section">
+          <h2>5.1 🔍 Hasil Kali Titik: Menyingkap Dasarnya</h2>
+
+          <h3>5.1.1. Latar Belakang</h3>
+          <p>
+            Teorema Pythagoras menyatakan bahwa $a^2 + b^2$ merupakan kuadrat panjang vektor $v = (a, b) \in \mathbb{R}^2$. Jarak dari $(a, b)$ ke titik asal adalah $\|v\| = \sqrt{v \cdot v}$. Dengan demikian, hasil kali titik memperjelas hubungan antara aljabar linear dan geometri Euclid di $\mathbb{R}^n$.
+          </p>
+          <p>
+            Namun, kita tidak memperoleh hubungan yang sama di $\mathbb{C}^n$ jika memakai transpose biasa: untuk $v = (i, 1) \in \mathbb{C}^2$, berlaku $v^T v = i^2 + 1^2 = 0$, sehingga jarak titik tak nol $(i, 1)$ ke titik asal seolah-olah nol. Karena $\mathbb{C}^n \cong \mathbb{R}^{2n}$ secara kanonik sebagai ruang vektor real, triknya adalah mengganti transpose $v^T$ dengan <strong>transpose konjugat</strong> (<em>Hermitian transpose</em>) $v^\dagger$.
+          </p>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 230" width="420" height="230" role="img" aria-label="Ilustrasi hasil kali titik dan Teorema Pythagoras di R2">
+              <defs>
+                <marker id="arrow-dot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+                </marker>
+              </defs>
+              <!-- Sumbu -->
+              <line x1="40" y1="190" x2="380" y2="190" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+              <line x1="60" y1="210" x2="60" y2="25" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+              <text x="385" y="194" fill="var(--text-muted)" font-size="13">x</text>
+              <text x="55" y="18" fill="var(--text-muted)" font-size="13">y</text>
+
+              <!-- Proyeksi siku-siku -->
+              <line x1="270" y1="70" x2="270" y2="190" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <line x1="60" y1="70" x2="270" y2="70" stroke="var(--border-color)" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <rect x="256" y="176" width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>
+
+              <!-- Sisi a dan b -->
+              <line x1="60" y1="190" x2="270" y2="190" stroke="var(--def-border)" stroke-width="2.5"/>
+              <line x1="270" y1="190" x2="270" y2="70" stroke="var(--def-border)" stroke-width="2.5"/>
+
+              <!-- Vektor v=(a,b) -->
+              <line x1="60" y1="190" x2="266" y2="72" stroke="var(--accent-primary)" stroke-width="2.8" marker-end="url(#arrow-dot)"/>
+              <circle cx="270" cy="70" r="4" fill="var(--accent-primary)"/>
+
+              <!-- Label -->
+              <text x="160" y="208" fill="var(--text-primary)" font-size="13" text-anchor="middle">a</text>
+              <text x="282" y="135" fill="var(--text-primary)" font-size="13">b</text>
+              <text x="148" y="115" fill="var(--accent-primary)" font-size="13" font-weight="600">‖v‖ = √(a² + b²)</text>
+              <text x="278" y="64" fill="var(--text-primary)" font-size="13" font-weight="600">v = (a, b)</text>
+              <text x="45" y="205" fill="var(--text-muted)" font-size="12">O</text>
+            </svg>
+            <figcaption>Gambar 5.1.1: Hasil kali titik menghubungkan koordinat titik di $\mathbb{R}^2$ dengan Teorema Pythagoras.</figcaption>
+          </figure>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.1.2. Definisi — Hasil Kali Titik Kompleks</div>
+            <p>
+              Hasil kali titik kompleks, yang juga disebut <strong>hasil kali dalam Hermitian standar</strong> pada $\mathbb{C}^n$, didefinisikan sebagai
+            </p>
+            $$
+            v \cdot_{\mathbb{C}} w := v^{\dagger} w = \sum_{i=1}^n \overline{v_i}\, w_i \tag{5.1.1}
+            $$
+            <p>untuk $v, w \in \mathbb{C}^n$, dengan $v^\dagger = \overline{v}^T$ menyatakan transpose konjugat dari $v$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">📌 Mengapa Transpose Konjugat Diperlukan di $\mathbb{C}^n$?</div>
+            <ul>
+              <li><strong>Kasus real $\mathbb{R}^n$:</strong> $v \cdot w = v^T w = \sum_{i=1}^n v_i w_i$ selalu bernilai real dan menghasilkan panjang $\|v\| = \sqrt{v \cdot v}$ serta sudut $\cos\theta = \frac{v\cdot w}{\|v\|\|w\|}$.</li>
+              <li><strong>Masalah transpose biasa di $\mathbb{C}^n$:</strong> untuk $v=(i,1)$, $v^T v = i^2 + 1^2 = 0$, gagal menjaga sifat positif-definit.</li>
+              <li><strong>Solusi Hermitian $v^\dagger w$:</strong> untuk $v=(i,1)$, $v^\dagger v = (-i)(i) + 1\cdot 1 = 2 &gt; 0$. Konjugasi memastikan $\|v\| \ge 0$ dan nol hanya untuk vektor nol, serta simetri konjugat $\overline{v \cdot w} = w \cdot v$.</li>
+            </ul>
+            <p>
+              <strong>Mengapa hanya $\mathbb{R}$ dan $\mathbb{C}$?</strong> Sebagian besar lapangan (misalnya $\mathbb{F}_3$) bukan <em>ordered fields</em>, sedangkan $\mathbb{Q}$ tidak tertutup terhadap akar kuadrat (panjang $(1,1)$ adalah $\sqrt{2} \notin \mathbb{Q}$). Karena $v \cdot_{\mathbb{C}} v \in \mathbb{R}$, salinan kontinu $\mathbb{R} \subset \mathbb{C}$ memungkinkan ketaksamaan segitiga dan geometri Euclid berlaku.
+            </p>
+          </div>
+
+          <p>
+            Karena $v^\dagger = v^T$ untuk $v \in \mathbb{R}^n$, kita tulis secara seragam $v \cdot w := v^\dagger w$ pada $\mathbb{R}^n$ maupun $\mathbb{C}^n$, dan membedakan dengan $\cdot_{\mathbb{R}}$ serta $\cdot_{\mathbb{C}}$ bila perlu.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.1.3. Definisi — Panjang Vektor di $\mathbb{R}^n$ dan $\mathbb{C}^n$</div>
+            <p>Panjang vektor $v$ dalam ruang $n$-dimensi real atau kompleks adalah</p>
+            $$
+            \|v\| = \sqrt{\,v \cdot v\,}.
+            $$
+          </div>
+
+          <p>
+            Di $\mathbb{C}^n$, Definisi 5.1.3 memberikan panjang yang identik dengan panjang Euclidean di $\mathbb{R}^{2n}$ melalui isomorfisma kanonik $\Phi:\mathbb{C}^n \to \mathbb{R}^{2n}$, $\Phi(z_1,\dots,z_n)=(a_1,b_1,\dots,a_n,b_n)$ dengan $z_j = a_j + i b_j$:
+          </p>
+          $$
+          \|z\| = \sqrt{\sum_{j=1}^n \overline{z_j}z_j} = \sqrt{\sum_{j=1}^n (a_j^2 + b_j^2)} = \|\Phi(z)\|_{\mathbb{R}^{2n}}.
+          $$
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.1.4. Lemma</div>
+            <p>Untuk semua $v, w, x$ di $\mathbb{R}^n$ atau $\mathbb{C}^n$ dan skalar $c$, berlaku:</p>
+            <ul>
+              <li><strong>(a)</strong> $v \cdot (cw + x) = c(v \cdot w) + v \cdot x$.</li>
+              <li><strong>(b)</strong> $v \cdot_{\mathbb{R}} w = w \cdot_{\mathbb{R}} v$ (real), dan $v \cdot_{\mathbb{C}} w = \overline{\,w \cdot_{\mathbb{C}} v\,}$ (kompleks).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(a)</strong> Pada kasus real, $v \cdot_{\mathbb{R}} (cw+x) = \sum_i v_i(cw_i+x_i) = c\sum_i v_i w_i + \sum_i v_i x_i = c(v\cdot_{\mathbb{R}} w) + v\cdot_{\mathbb{R}} x$. Pada kasus kompleks, $v \cdot_{\mathbb{C}} (cw+x) = v^\dagger(cw+x) = c\,v^\dagger w + v^\dagger x = c(v\cdot_{\mathbb{C}} w) + v\cdot_{\mathbb{C}} x$.
+            </p>
+            <p>
+              <strong>(b)</strong> Untuk real, $\sum_i v_i w_i = \sum_i w_i v_i$. Untuk kompleks, $\overline{\,w \cdot_{\mathbb{C}} v\,} = \overline{\sum_i \overline{w_i}v_i} = \sum_i w_i \overline{v_i} = \sum_i \overline{v_i}w_i = v \cdot_{\mathbb{C}} w$.
+            </p>
+          </div>
+
+          <p>
+            Pada kasus kompleks, $v \cdot_{\mathbb{C}} w$ linear pada variabel kedua, dan <strong>konjugat-linear</strong> pada variabel pertama: $(cv + x) \cdot_{\mathbb{C}} w = \overline{c}(v \cdot_{\mathbb{C}} w) + x \cdot_{\mathbb{C}} w$. Konvensi matematika murni umumnya memilih linear pada variabel pertama, sedangkan fisika dan aljabar linear terapan memakai linear pada variabel kedua agar konsisten dengan notasi braket Dirac $\langle v \mid w \rangle = v^\dagger w$.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.1.5. Definisi — Simetri Hermitian</div>
+            <p>
+              Suatu pemetaan $f : V \times V \to \mathbb{C}$ dikatakan <strong>simetris Hermitian</strong> (atau memiliki <em>simetri konjugat</em>) apabila
+            </p>
+            $$
+            f(w, v) = \overline{f(v, w)} \qquad \text{untuk semua } v, w \in V.
+            $$
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.1.6. Definisi — Bentuk Hermitian</div>
+            <p>
+              Suatu <strong>bentuk Hermitian</strong> pada ruang vektor kompleks $V$ adalah pemetaan simetris Hermitian $\sigma : V \times V \to \mathbb{C}$ yang linear pada salah satu variabelnya (atau konjugat-linear pada variabel lainnya). Bentuk Hermitian kerap disebut <strong>bentuk seskuilinear</strong>.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.1.7. Contoh — Trace Matriks</div>
+            <p>
+              Pada $M_n(\mathbb{C})$, definisikan $\sigma(A, B) := \operatorname{Tr}(A^\dagger B) = \sum_{i,j} \overline{a_{ij}}\, b_{ij}$. Karena $\sigma(A, cB_1 + B_2) = c\,\sigma(A, B_1) + \sigma(A, B_2)$ dan
+            </p>
+            $$
+            \sigma(B, A) = \operatorname{Tr}(B^\dagger A) = \operatorname{Tr}((A^\dagger B)^\dagger) = \overline{\operatorname{Tr}(A^\dagger B)} = \overline{\sigma(A, B)},
+            $$
+            <p>maka $\sigma$ merupakan suatu bentuk Hermitian.</p>
+          </div>
+
+          <p>
+            Sebagaimana bentuk bilinear, suatu bentuk Hermitian pada $V \cong \mathbb{C}^n$ direpresentasikan oleh matriks $[\sigma]_B = [a_{ij}] \in M_n(\mathbb{C})$ relatif terhadap basis terurut $B = \{b_1, \dots, b_n\}$, dengan entri $a_{ij} = \sigma(b_i, b_j)$.
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.1.8. Lemma</div>
+            <p>
+              Misalkan $V \cong \mathbb{C}^n$ dan $\sigma : V \times V \to \mathbb{C}$ adalah bentuk Hermitian. Jika $B = \{b_i\}_{i=1}^n$ basis terurut untuk $V$ dan $A = [\sigma]_B$, maka $A$ adalah <strong>self-adjoint</strong> ($A = A^\dagger$). Jika $\sigma$ linear pada variabel keduanya, maka
+            </p>
+            $$
+            \sigma(v, w) = [v]_B^\dagger A [w]_B \tag{5.1.2}
+            $$
+            <p>
+              untuk semua $v, w \in V$. (Jika $\sigma$ linear pada variabel pertamanya, maka $\sigma(v,w) = [v]_B^T A \overline{[w]_B}$, atau jika entri matriks dibalik menjadi $\overline{a_{ij}}$ mengikuti konvensi dualnya.)
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $\sigma$ simetris Hermitian, $a_{ij} = \sigma(b_i, b_j) = \overline{\sigma(b_j, b_i)} = \overline{a_{ji}}$, sehingga $A = A^\dagger$. Ambil $v, w \in V$ dengan $[v]_B = (c_1, \dots, c_n)^T$ dan $[w]_B = (d_1, \dots, d_n)^T$. Jika $\sigma$ linear pada variabel kedua, ia konjugat-linear pada variabel pertama:
+            </p>
+            $$
+            \sigma(v, w) = \sum_{j=1}^n d_j\,\sigma(v, b_j) = \sum_{i,j=1}^n \overline{c_i}\, d_j\,\sigma(b_i, b_j).
+            $$
+            <p>Dengan menulis $a_j$ sebagai kolom ke-$j$ dari $A$, kita punya $A[w]_B = \sum_{j=1}^n d_j a_j$, sehingga</p>
+            $$
+            [v]_B^\dagger A [w]_B = \sum_{j=1}^n \begin{pmatrix} \overline{c_1} &amp; \cdots &amp; \overline{c_n} \end{pmatrix} d_j a_j = \sum_{i,j=1}^n \overline{c_i}\, d_j\, a_{ij} = \sum_{i,j=1}^n \overline{c_i}\, d_j\,\sigma(b_i, b_j) = \sigma(v, w),
+            $$
+            <p>yang membuktikan persamaan (5.1.2).</p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.1.9. Lemma</div>
+            <p>
+              Jika $V \cong \mathbb{C}^n$ dan $A \in M_n(\mathbb{C})$ adalah <em>self-adjoint</em> ($A = A^\dagger$), maka fungsi $\sigma(v, w) = v^\dagger A w$ (atau terhadap basis $B$, $[v]_B^\dagger A [w]_B$) mendefinisikan suatu bentuk Hermitian pada $V$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Linearitas terhadap variabel kedua langsung mengikuti sifat perkalian matriks. Untuk simetri Hermitian, karena $(v^\dagger A w) \in \mathbb{C}$ adalah skalar $1 \times 1$ dan $A^\dagger = A$:
+            </p>
+            $$
+            \overline{\sigma(v, w)} = (\sigma(v, w))^\dagger = (v^\dagger A w)^\dagger = w^\dagger A^\dagger v = w^\dagger A v = \sigma(w, v).
+            $$
+            <p>Jadi $\sigma$ adalah bentuk Hermitian.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.1.10. Contoh — Bentuk Hermitian Tak-Definit Positif</div>
+            <p>
+              Matriks $A = \begin{bmatrix} 1 &amp; i \\ -i &amp; -1 \end{bmatrix}$ memenuhi $A^\dagger = A$, sehingga $\sigma(v,w) = v^\dagger A w$ merupakan bentuk Hermitian di $\mathbb{C}^2$. Untuk $v = (z_1, z_2)^T$:
+            </p>
+            $$
+            \sigma(v, v) = |z_1|^2 - |z_2|^2 + i\,\overline{z_1}z_2 - i\,z_1\overline{z_2} = |z_1|^2 - |z_2|^2 + 2\operatorname{Im}(\overline{z_2}z_1) \in \mathbb{R}.
+            $$
+            <p>
+              Meskipun selalu real, $\sigma(v, v)$ bisa positif (mis. $v=(1,0) \Rightarrow 1$), negatif (mis. $v=(0,1) \Rightarrow -1$), maupun nol pada vektor tak-nol (mis. $v=(1, i) \Rightarrow 1 - 1 + 2(-1) = -2$ atau $v=(1,1) \Rightarrow 0$).
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.2 PENGERTIAN RUANG HASIL KALI DALAM
+             ================================================================ -->
+        <section id="pengertian-rhkd" class="math-section">
+          <h2>5.2 🔍 Pengertian Ruang Hasil Kali Dalam</h2>
+          <p>
+            Untuk memperoleh geometri Euclid yang sehat, sebuah bentuk bilinear (pada $\mathbb{R}$) atau bentuk Hermitian (pada $\mathbb{C}$) tidak cukup hanya simetris—ia harus bersifat <strong>definit positif</strong>. Mengapa tidak cukup <em>nondegeneratif</em>?
+          </p>
+          <p>
+            Perhatikan bentuk bilinear simetris tak-degeneratif pada $\mathbb{R}^2$ yang diberikan oleh $A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}$ (metrik Minkowski pada ruang-waktu 2D): untuk $v = (1, 1) \ne 0$, diperoleh $\sigma(v, v) = 1^2 - 1^2 = 0$! Demikian pula, contoh di bawah menunjukkan kegagalan bentuk bilinear simetris kompleks tanpa konjugasi.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.2.1. Contoh — Bentuk Bilinear Kompleks Tanpa Konjugasi</div>
+            <p>
+              Misalkan $\sigma(v, w) = v^T A w$ di $\mathbb{C}^2$ dengan matriks simetris (tetapi bukan Hermitian) $A = \begin{bmatrix} 1 &amp; i \\ i &amp; 1 \end{bmatrix}$. Karena $\det A = 2 \ne 0$, $\sigma$ nondegeneratif. Namun untuk $v = (1, 0)^T$ kita peroleh $\sigma(v,v) = 1$, sedangkan untuk $v = (1, i)^T$ kita peroleh $\sigma(v, v) = (1, i)\begin{bmatrix}1 &amp; i \\ i &amp; 1\end{bmatrix}\begin{bmatrix}1 \\ i\end{bmatrix} = 0 + 2i - 0$? Tepatnya $(1+i^2) + 2i = 2i - 2 + 2$? Hitung langsung: $A v = (0, 2i)^T$, lalu $v^T (Av) = 1(0) + i(2i) = -2 &lt; 0$, dan untuk $v = (1, 1)^T$, $\sigma(v, v) = 2 + 2i \notin \mathbb{R}$. Nilai $\sigma(v,v)$ tidak selalu real ataupun tak-negatif.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.2.2. Definisi — Hasil Kali Dalam (Inner Product)</div>
+            <p>
+              Misalkan $V$ adalah ruang vektor atas $\mathbb{F} \in \{\mathbb{R}, \mathbb{C}\}$. Suatu fungsi $\sigma : V \times V \to \mathbb{F}$ disebut <strong>hasil kali dalam</strong> apabila memenuhi tiga syarat:
+            </p>
+            <ol>
+              <li><strong>Simetri / Simetri Hermitian:</strong> $\sigma(v, w) = \sigma(w, v)$ jika $\mathbb{F} = \mathbb{R}$, atau $\sigma(v, w) = \overline{\sigma(w, v)}$ jika $\mathbb{F} = \mathbb{C}$, untuk semua $v, w \in V$.</li>
+              <li><strong>Linearitas pada argumen kedua:</strong> $\sigma(u, cv + w) = c\,\sigma(u, v) + \sigma(u, w)$ untuk semua $u, v, w \in V$ dan $c \in \mathbb{F}$. (Konsekuensinya, pada kasus kompleks $\sigma$ konjugat-linear pada argumen pertama.)</li>
+              <li><strong>Definit positif:</strong> $\sigma(v, v) \in \mathbb{R}$ dengan $\sigma(v, v) \ge 0$ untuk semua $v \in V$, serta $\sigma(v, v) = 0 \iff v = 0$.</li>
+            </ol>
+            <p>
+              Pasangan $(V, \sigma)$ disebut <strong>ruang hasil kali dalam</strong> (<em>inner product space</em>). Hasil kali dalam juga sering dinotasikan sebagai $\langle v, w \rangle$ atau $(v, w)$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.2.3. Lemma — Diagonal Matriks Hasil Kali Dalam</div>
+            <p>
+              Jika $(V, \sigma)$ adalah ruang hasil kali dalam berdimensi hingga dengan basis terurut $B = \{b_1, \dots, b_n\}$ dan $A = [\sigma]_B = [a_{ij}]$, maka semua entri diagonal $a_{ii}$ bernilai real dan positif ($a_{ii} &gt; 0$).
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Setiap vektor basis $b_i$ tak nol. Oleh sifat definit positif, $a_{ii} = \sigma(b_i, b_i) &gt; 0$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.2.4. Lemma — Kombinasi Positif Hasil Kali Dalam</div>
+            <p>
+              Jika $\sigma, \sigma_1, \sigma_2$ adalah hasil kali dalam pada $V$ dan $c &gt; 0$ adalah bilangan real positif, maka $c\sigma$ dan $\sigma_1 + \sigma_2$ juga merupakan hasil kali dalam pada $V$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Simetri (Hermitian) dan linearitas pada variabel kedua langsung menurun dari sifat penjumlahan dan perkalian skalar real. Untuk definit positif: karena $c &gt; 0$ dan $\sigma(v, v) \ge 0$, maka $c\,\sigma(v, v) \ge 0$, dan $c\,\sigma(v, v) = 0 \iff \sigma(v, v) = 0 \iff v = 0$. Demikian pula, $\sigma_1(v,v) + \sigma_2(v,v) \ge 0$, dan jumlah dua bilangan tak-negatif bernilai nol hanya jika keduanya nol, yakni $\sigma_1(v,v)=\sigma_2(v,v)=0 \iff v=0$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.2.5. Lemma — Restriksi pada Subruang</div>
+            <p>
+              Jika $(V, \sigma)$ adalah ruang hasil kali dalam dan $U \subseteq V$ adalah subruang, maka pembatasan $\sigma|_{U \times U}$ menjadikan $U$ sebagai ruang hasil kali dalam.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Seluruh aksioma simetri, linearitas, dan definit positif berlaku untuk semua vektor di $V$, sehingga otomatis berlaku pula untuk semua vektor di subhimpunan $U \subseteq V$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.2.6. Lemma — Pushforward via Isomorfisma</div>
+            <p>
+              Jika $(V, \sigma)$ ruang hasil kali dalam dan $L : V \to W$ adalah suatu isomorfisma ruang vektor, maka pemetaan $\zeta : W \times W \to \mathbb{F}$ yang didefinisikan oleh
+            </p>
+            $$
+            \zeta(w_1, w_2) := \sigma(L^{-1}(w_1), L^{-1}(w_2))
+            $$
+            <p>adalah hasil kali dalam pada $W$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Simetri Hermitian dan linearitas pada argumen kedua segera terpenuhi karena $L^{-1}$ linear. Untuk definit positif: $\zeta(w, w) = \sigma(L^{-1}(w), L^{-1}(w)) \ge 0$, dan bernilai $0 \iff L^{-1}(w) = 0 \iff w = 0$ karena $L^{-1}$ adalah isomorfisma.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.2.7. Contoh — Ruang Fungsi Kontinu $C([a, b])$</div>
+            <p>
+              Ruang vektor fungsi kontinu bernilai real pada $[a, b]$, yakni $C_{\mathbb{R}}([a, b])$, menjadi ruang hasil kali dalam terhadap
+            </p>
+            $$
+            \sigma(f, g) = \int_a^b f(t)\,g(t)\,dt.
+            $$
+            <p>
+              Sifat bilinear dan simetris jelas dari sifat integral tentu. Selain itu, $\sigma(f,f) = \int_a^b f(t)^2\,dt \ge 0$. Jika $\int_a^b f(t)^2\,dt = 0$ sedangkan $f$ kontinu dan $f(t)^2 \ge 0$, maka haruslah $f(t) = 0$ untuk semua $t \in [a,b]$ (seandainya $f(t_0) \ne 0$ di suatu titik, kekontinuan menjamin adanya selang terbuka tempat $f(t)^2 &gt; \varepsilon &gt; 0$ sehingga integralnya positif).
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.3 PANJANG DAN SUDUT
+             ================================================================ -->
+        <section id="panjang-dan-sudut" class="math-section">
+          <h2>5.3 🔍 Panjang dan Sudut</h2>
+          <p>
+            Di sini kita menggeneralisasi panjang vektor, jarak, dan sudut ke sembarang ruang hasil kali dalam $(V, \sigma)$, berpuncak pada ketaksamaan Cauchy–Schwarz dan hukum kosinus yang digeneralisasi.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.3.1. Definisi — Norma Terinduksi</div>
+            <p>Panjang atau <strong>norma terinduksi</strong> dari vektor $v \in (V, \sigma)$ adalah</p>
+            $$
+            \|v\| := \sqrt{\sigma(v, v)}.
+            $$
+            <p>Jarak antara $v$ dan $w$ di $V$ didefinisikan sebagai $\|v - w\|$.</p>
+          </div>
+
+          <p>
+            Notasi $|\cdot|$ digunakan untuk nilai mutlak/modulus skalar di $\mathbb{R}$ atau $\mathbb{C}$, sedangkan $\|\cdot\|$ menyatakan norma vektor. Karena hasil kali titik pada $\mathbb{R}$ atau $\mathbb{C}$ juga merupakan hasil kali dalam, berlaku $\|a\| = \sqrt{a^\dagger a} = \sqrt{\bar{a}a} = |a|$, sehingga norma memperumum nilai mutlak. Pada setiap ruang hasil kali dalam, berlaku <strong>ketaksamaan segitiga</strong>:
+          </p>
+          $$
+          \|v + w\| \le \|v\| + \|w\|. \tag{5.3.1}
+          $$
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti Ketaksamaan Segitiga</div>
+            <p>Untuk $v, w \in V$, ekspansikan kuadrat norma menggunakan linearitas dan simetri Hermitian:</p>
+            $$
+            \|v + w\|^2 = \sigma(v+w, v+w) = \|v\|^2 + \sigma(v,w) + \sigma(w,v) + \|w\|^2 = \|v\|^2 + 2\Re\big(\sigma(v,w)\big) + \|w\|^2.
+            $$
+            <p>Dengan ketaksamaan Cauchy–Schwarz (Teorema 5.3.4), $\Re(\sigma(v,w)) \le |\sigma(v,w)| \le \|v\|\|w\|$, sehingga</p>
+            $$
+            \|v + w\|^2 \le \|v\|^2 + 2\|v\|\|w\| + \|w\|^2 = (\|v\| + \|w\|)^2.
+            $$
+            <p>Mengambil akar kuadrat pada kedua ruas tak-negatif menghasilkan $\|v + w\| \le \|v\| + \|w\|$. Kesamaan terjadi tepat ketika $\Re(\sigma(v,w)) = \|v\|\|w\|$, yakni ketika $v$ dan $w$ searah dengan kelipatan real tak-negatif.</p>
+          </div>
+
+          <p>
+            Karena $\|v\| \in \mathbb{R}$ untuk setiap $v \in V$, konvergensi barisan vektor di $(V, \sigma)$ dapat didefinisikan melalui konvergensi bilangan real.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.3.2. Definisi — Konvergensi dalam Norma</div>
+            <p>
+              Suatu barisan $\{v_n\}_{n=1}^\infty$ di ruang hasil kali dalam $(V, \sigma)$ dikatakan <strong>konvergen menurut norma</strong> ke $v \in V$ apabila
+            </p>
+            $$
+            \lim_{n \to \infty} \|v_n - v\| = 0.
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.3.3. Contoh — Konvergensi Barisan Fungsi di $C([0,1])$</div>
+            <p>
+              Pada $C([0,1])$ dengan $\sigma(f,g) = \int_0^1 f(t)g(t)\,dt$, tinjau $f_n(t) = t/n$. Jarak $f_n$ ke fungsi nol $f \equiv 0$ adalah
+            </p>
+            $$
+            \|f_n - 0\| = \sqrt{\int_0^1 \frac{t^2}{n^2}\,dt} = \frac{1}{n\sqrt{3}} \xrightarrow{n \to \infty} 0,
+            $$
+            <p>sehingga barisan $f_n(t) = t/n$ konvergen dalam norma ke fungsi nol.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.3.4. Teorema — Ketaksamaan Cauchy–Schwarz</div>
+            <p>Jika $(V, \sigma)$ adalah ruang hasil kali dalam dan $v, w \in V$, maka</p>
+            $$
+            |\sigma(w, v)|^2 \le \|v\|^2 \|w\|^2 \qquad \text{(atau } |\sigma(w,v)| \le \|v\|\|w\|\text{)}.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jika $w = 0$, kedua ruas bernilai $0$ dan ketaksamaan langsung berlaku. Asumsikan $w \ne 0$, sehingga $\|w\|^2 &gt; 0$. Definisikan vektor residu
+            </p>
+            $$
+            u := v - \frac{\sigma(w,v)}{\|w\|^2}\, w.
+            $$
+            <p>Dari sifat definit positif, $0 \le \|u\|^2 = \sigma(u, u)$. Hitung langsung:</p>
+            $$
+            \begin{aligned}
+            0 \le \sigma(u, u) &amp;= \sigma\!\left(v - \frac{\sigma(w,v)}{\|w\|^2}w,\; v - \frac{\sigma(w,v)}{\|w\|^2}w\right) \\
+            &amp;= \sigma(v,v) - \frac{\sigma(w,v)}{\|w\|^2}\sigma(v,w) - \frac{\overline{\sigma(w,v)}}{\|w\|^2}\sigma(w,v) + \frac{|\sigma(w,v)|^2}{\|w\|^4}\sigma(w,w) \\
+            &amp;= \|v\|^2 - \frac{|\sigma(w,v)|^2}{\|w\|^2} - \frac{|\sigma(w,v)|^2}{\|w\|^2} + \frac{|\sigma(w,v)|^2}{\|w\|^2} \\
+            &amp;= \|v\|^2 - \frac{|\sigma(w,v)|^2}{\|w\|^2}.
+            \end{aligned}
+            $$
+            <p>Kalikan kedua ruas dengan $\|w\|^2 &gt; 0$ untuk memperoleh $|\sigma(w, v)|^2 \le \|v\|^2 \|w\|^2$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.3.5. Teorema</div>
+            <p>
+              Jika $(V, \sigma)$ ruang hasil kali dalam dengan norma terinduksi $\|\cdot\|$ dan $v, w \in V \setminus \{0\}$, maka
+            </p>
+            $$
+            \frac{\Re(\sigma(w, v))}{\|v\|\|w\|} \in [-1, 1].
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Tuliskan $\sigma(w,v) = a + ib$ dengan $a,b \in \mathbb{R}$. Maka $|\Re(\sigma(w,v))|^2 = a^2 \le a^2 + b^2 = |\sigma(w,v)|^2 \le \|v\|^2\|w\|^2$ oleh Teorema 5.3.4, sehingga $\left|\frac{\Re(\sigma(w,v))}{\|v\|\|w\|}\right| \le 1$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.3.6. Definisi — Sudut antara Dua Vektor</div>
+            <p>
+              Sudut $\varphi \in [0, \pi]$ antara vektor tak-nol $v$ dan $w$ dalam ruang hasil kali dalam $(V, \sigma)$ didefinisikan sebagai
+            </p>
+            $$
+            \varphi = \cos^{-1}\!\left(\frac{\Re(\sigma(w, v))}{\|v\|\|w\|}\right).
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.3.7. Contoh — Sudut Vektor Kompleks di $\mathbb{C}^2$</div>
+            <p>
+              Hitung sudut antara $v = (1, -i)$ dan $w = (i, 1)$ di $\mathbb{C}^2$ terhadap hasil kali titik kompleks. Karena
+            </p>
+            $$
+            w \cdot_{\mathbb{C}} v = (-i)(1) + 1(-i) = -2i,
+            $$
+            <p>
+              bagian real dari $w \cdot_{\mathbb{C}} v$ adalah $\Re(-2i) = 0$ (demikian pula $\Re(v \cdot_{\mathbb{C}} w) = \Re(2i) = 0$). Jadi sudut di antara keduanya adalah $\varphi = \cos^{-1}(0) = \frac{\pi}{2}$ (tegak lurus).
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.3.8. Contoh — Sudut antara Dua Polinomial</div>
+            <p>
+              Pada $(\mathbb{R}[t], \sigma)$ dengan $\sigma(p, q) = \int_0^1 p(t)q(t)\,dt$, tinjau $p(t) = 1 - t$ dan $q(t) = 1 + t$:
+            </p>
+            $$
+            \sigma(p, q) = \int_0^1 (1 - t^2)\,dt = \frac{2}{3}, \qquad
+            \|p\|^2 = \int_0^1 (1-t)^2\,dt = \frac{1}{3}, \qquad
+            \|q\|^2 = \int_0^1 (1+t)^2\,dt = \frac{7}{3}.
+            $$
+            <p>Maka $\cos\varphi = \frac{2/3}{\sqrt{1/3}\sqrt{7/3}} = \frac{2}{\sqrt{7}}$, sehingga sudut antara $p$ dan $q$ adalah $\varphi = \cos^{-1}(2/\sqrt{7}) \approx 0{,}7137\text{ rad}$ ($\approx 40{,}9^\circ$).</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.3.9. Teorema — Hukum Kosinus Tergeneralisasi</div>
+            <p>
+              Untuk sembarang vektor $v, w$ dalam ruang hasil kali dalam $(V, \sigma)$ dengan sudut $\varphi$ di antara keduanya, berlaku
+            </p>
+            $$
+            \|v - w\|^2 = \|v\|^2 + \|w\|^2 - 2\|v\|\|w\|\cos\varphi.
+            $$
+            <p>Khususnya, apabila $\varphi = \frac{\pi}{2}$ (yakni $\Re(\sigma(v,w)) = 0$), diperoleh <strong>Teorema Pythagoras</strong>: $\|v - w\|^2 = \|v\|^2 + \|w\|^2$ dan $\|v + w\|^2 = \|v\|^2 + \|w\|^2$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Ekspansikan $\|v - w\|^2 = \sigma(v - w, v - w)$:</p>
+            $$
+            \|v - w\|^2 = \sigma(v,v) - \sigma(v,w) - \sigma(w,v) + \sigma(w,w) = \|v\|^2 + \|w\|^2 - 2\Re\big(\sigma(w,v)\big).
+            $$
+            <p>Substitusikan $\Re(\sigma(w,v)) = \|v\|\|w\|\cos\varphi$ untuk memperoleh $\|v - w\|^2 = \|v\|^2 + \|w\|^2 - 2\|v\|\|w\|\cos\varphi$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">⚠️ Pythagoras Bergantung pada Pemilihan Hasil Kali Dalam</div>
+            <p>
+              Pandang hasil kali dalam berbobot $\sigma(v, w) = v^T \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 2 \end{bmatrix} w$ di $\mathbb{R}^2$, dengan vektor $v = (1, 1)^T$ dan $w = (1, -1/2)^T$:
+            </p>
+            <ul>
+              <li><strong>Ortogonal menurut $\sigma$:</strong> $\sigma(v, w) = 1(1) + 2(1)(-1/2) = 0$. Terbukti Pythagoras versi $\sigma$: $\|v\|_\sigma^2 + \|w\|_\sigma^2 = 3 + 1{,}5 = 4{,}5 = \|v + w\|_\sigma^2$ (karena $v+w=(2, 0{,}5)$ memiliki norma kuadrat $2^2 + 2(0{,}5)^2 = 4{,}5$).</li>
+              <li><strong>Tidak ortogonal menurut dot product Euclid:</strong> $v \cdot w = 1 - \frac{1}{2} = \frac{1}{2} \ne 0$, dan $\|v\|_2^2 + \|w\|_2^2 = 2 + 1{,}25 = 3{,}25 \ne 4{,}25 = \|v + w\|_2^2$.</li>
+            </ul>
+            <p>
+              <strong>Catatan Sejarah:</strong> Teorema Pythagoras telah dikenal bangsa Babilonia (±1800–1600 SM, tablet Plimpton 322) dan India kuno (<em>Śulba Sūtras</em>) jauh sebelum Pythagoras membuktikannya secara deduktif. Hukum kosinus umum diinisiasi bentuk geometrisnya oleh Euclid (±300 SM, <em>Elements</em> Buku II) dan dirumuskan eksplisit dengan fungsi kosinus oleh Al-Kashi (<em>Miftah al-Hisab</em>, 1427) sebelum dipopulerkan oleh Viète dan Carnot.
+            </p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Perbandingan vektor v=(1,1) dan w=(1,-1/2) yang ortogonal terhadap metrik bobot tetapi tidak terhadap metrik Euclid">
+              <defs>
+                <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--def-border)"/>
+                </marker>
+                <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)"/>
+                </marker>
+              </defs>
+              <!-- Grid origin at (90, 120), scale: 1 unit = 75px -->
+              <line x1="30" y1="120" x2="310" y2="120" stroke="var(--border-subtle)" stroke-width="1.2"/>
+              <line x1="90" y1="20" x2="90" y2="200" stroke="var(--border-subtle)" stroke-width="1.2"/>
+
+              <!-- Parallelogram for v+w = (2, 0.5) -> (90+150, 120-37.5) = (240, 82.5) -->
+              <line x1="165" y1="45" x2="240" y2="82.5" stroke="var(--border-color)" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <line x1="165" y1="157.5" x2="240" y2="82.5" stroke="var(--border-color)" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+              <!-- v = (1,1) -> (165, 45) -->
+              <line x1="90" y1="120" x2="162" y2="48" stroke="var(--accent-primary)" stroke-width="2.5" marker-end="url(#arr-p)"/>
+              <!-- w = (1,-0.5) -> (165, 157.5) -->
+              <line x1="90" y1="120" x2="162" y2="155" stroke="var(--def-border)" stroke-width="2.5" marker-end="url(#arr-d)"/>
+              <!-- v+w = (2,0.5) -> (240, 82.5) -->
+              <line x1="90" y1="120" x2="236" y2="83.5" stroke="var(--text-secondary)" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arr-g)"/>
+
+              <!-- Angle arc (Euclidean ~71.6 deg) -->
+              <path d="M 112 98 A 30 30 0 0 1 116 133" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/>
+              <text x="128" y="114" fill="var(--text-muted)" font-size="11">φ₂ ≈ 71.6°</text>
+
+              <text x="172" y="42" fill="var(--accent-primary)" font-size="12" font-weight="600">v = (1, 1)</text>
+              <text x="172" y="168" fill="var(--def-border)" font-size="12" font-weight="600">w = (1, -½)</text>
+              <text x="245" y="84" fill="var(--text-secondary)" font-size="12" font-weight="600">v + w = (2, ½)</text>
+
+              <!-- Info box on right -->
+              <rect x="305" y="38" width="145" height="130" rx="8" fill="var(--bg-elevated)" stroke="var(--border-color)" stroke-width="1"/>
+              <text x="317" y="60" fill="var(--text-primary)" font-size="11.5" font-weight="600">Metrik σ = diag(1, 2):</text>
+              <text x="317" y="80" fill="var(--text-secondary)" font-size="11">σ(v, w) = 0  (φ_σ = 90°)</text>
+              <text x="317" y="98" fill="var(--text-secondary)" font-size="11">‖v‖² + ‖w‖² = 4.5 = ‖v+w‖²</text>
+              <line x1="317" y1="112" x2="438" y2="112" stroke="var(--border-subtle)" stroke-width="1"/>
+              <text x="317" y="130" fill="var(--text-primary)" font-size="11.5" font-weight="600">Metrik Euclid:</text>
+              <text x="317" y="148" fill="var(--text-secondary)" font-size="11">v·w = 0.5 ≠ 0</text>
+              <text x="317" y="162" fill="var(--text-secondary)" font-size="11">3.25 ≠ 4.25</text>
+            </svg>
+            <figcaption>Gambar 5.3.1: Dua vektor dapat saling tegak lurus ($\varphi_\sigma = 90^\circ$) dan memenuhi Pythagoras di bawah hasil kali dalam $\sigma$, meskipun membentuk sudut lancip menurut dot product Euclid.</figcaption>
+          </figure>
+        </section>
+
+        <!-- ================================================================
+             §5.4 HIMPUNAN ORTONORMAL & GRAM-SCHMIDT
+             ================================================================ -->
+        <section id="himpunan-ortonormal" class="math-section">
+          <h2>5.4 🔍 Himpunan Ortonormal</h2>
+          <p>
+            Istilah <strong>ortogonal</strong> berasal dari kata Yunani <em>ortho</em> ("lurus/benar") dan <em>gon</em> ("sudut"), sedangkan <em>perpendicular</em> berasal dari akar kata <em>pend</em> ("menggantung", seperti liontin yang tergantung tegak lurus terhadap permukaan tanah datar).
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.4.1. Definisi — Vektor Ortogonal</div>
+            <p>
+              Misalkan $(V, \sigma)$ ruang hasil kali dalam. Vektor $v \in V$ dikatakan <strong>ortogonal</strong> terhadap $w \in V$ apabila $\sigma(w, v) = 0$. Karena $\sigma(w, v) = 0 \iff \sigma(v, w) = \overline{\sigma(w,v)} = 0$, relasi ortogonalitas bersifat simetris. Vektor nol $0$ ortogonal terhadap setiap vektor di $V$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.4.2. Definisi — Proyeksi Ortogonal pada Satu Vektor</div>
+            <p>
+              Misalkan $(V, \sigma)$ ruang hasil kali dalam, $v \in V$, dan $w \in V$ vektor tak-nol. Komponen $v$ dalam arah $w$, atau <strong>proyeksi</strong> $v$ pada $w$, didefinisikan sebagai
+            </p>
+            $$
+            \operatorname{proj}_w(v) := \frac{\sigma(w, v)}{\|w\|^2}\, w.
+            $$
+            <p>Dengan mendefinisikan vektor satuan dalam arah $w$ sebagai $u_w := \frac{1}{\|w\|} w$, rumus ini dapat ditulis secara ringkas sebagai $\operatorname{proj}_w(v) = \sigma(u_w, v)\, u_w$.</p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.4.3. Lemma — Sifat Ortogonal Residu Proyeksi</div>
+            <p>Jika $v$ dan $w \ne 0$ berada dalam ruang hasil kali dalam $(V, \sigma)$, maka $v - \operatorname{proj}_w(v)$ ortogonal terhadap $w$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Misalkan $u := v - \operatorname{proj}_w(v) = v - \frac{\sigma(w,v)}{\|w\|^2}w$. Hitung langsung:</p>
+            $$
+            \sigma(w, u) = \sigma\!\left(w,\, v - \frac{\sigma(w,v)}{\|w\|^2}w\right) = \sigma(w,v) - \frac{\sigma(w,v)}{\|w\|^2}\sigma(w,w) = \sigma(w,v) - \sigma(w,v) = 0.
+            $$
+            <p>Jadi $v - \operatorname{proj}_w(v)$ ortogonal terhadap $w$.</p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="Dekomposisi vektor v menjadi proyeksi sejajar w dan komponen tegak lurus w">
+              <defs>
+                <marker id="arr-proj-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arr-proj-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--def-border)"/>
+                </marker>
+                <marker id="arr-proj-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)"/>
+                </marker>
+              </defs>
+              <!-- Garis arah w -->
+              <line x1="40" y1="155" x2="360" y2="155" stroke="var(--border-color)" stroke-width="1.2" stroke-dasharray="5,4"/>
+              <!-- Siku-siku -->
+              <rect x="216" y="141" width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>
+              <!-- Komponen residu v - proj_w(v) -->
+              <line x1="230" y1="155" x2="230" y2="54" stroke="var(--def-border)" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arr-proj-d)"/>
+              <!-- Proyeksi proj_w(v) -->
+              <line x1="60" y1="155" x2="226" y2="155" stroke="var(--def-border)" stroke-width="3" marker-end="url(#arr-proj-d)"/>
+              <!-- Vektor w (lebih panjang/searah) -->
+              <line x1="60" y1="163" x2="310" y2="163" stroke="var(--text-secondary)" stroke-width="1.8" marker-end="url(#arr-proj-m)"/>
+              <!-- Vektor v -->
+              <line x1="60" y1="155" x2="226" y2="52" stroke="var(--accent-primary)" stroke-width="2.8" marker-end="url(#arr-proj-p)"/>
+
+              <text x="130" y="92" fill="var(--accent-primary)" font-size="13" font-weight="600">v</text>
+              <text x="138" y="146" fill="var(--def-border)" font-size="12" font-weight="600">proj_w(v)</text>
+              <text x="240" y="105" fill="var(--def-border)" font-size="12" font-weight="600">v − proj_w(v) ⊥ w</text>
+              <text x="285" y="182" fill="var(--text-secondary)" font-size="12">w</text>
+            </svg>
+            <figcaption>Gambar 5.4.1: Dekomposisi vektor $v = \operatorname{proj}_w(v) + \big(v - \operatorname{proj}_w(v)\big)$ menjadi komponen sejajar $w$ dan komponen tegak lurus terhadap $w$.</figcaption>
+          </figure>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.4.4. Contoh — Proyeksi di $\mathbb{R}^3$</div>
+            <p>Untuk $v = (1, 2, -1)$ dan $w = (1, 1, 1)$ dalam $(\mathbb{R}^3, \cdot)$:</p>
+            $$
+            u_w = \frac{1}{\sqrt{3}}(1,1,1), \qquad v \cdot u_w = \frac{1+2-1}{\sqrt{3}} = \frac{2}{\sqrt{3}}, \qquad \operatorname{proj}_w(v) = (v \cdot u_w) u_w = \left(\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right).
+            $$
+            <p>Sisanya adalah $v - \operatorname{proj}_w(v) = \left(\frac{1}{3}, \frac{4}{3}, -\frac{5}{3}\right)$, dan benar bahwa $\left(\frac{2}{3}, \frac{2}{3}, \frac{2}{3}\right) \cdot \left(\frac{1}{3}, \frac{4}{3}, -\frac{5}{3}\right) = 0$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.4.5. Definisi — Himpunan Ortogonal &amp; Ortonormal</div>
+            <p>
+              Suatu <strong>himpunan ortogonal</strong> $S \subseteq V$ adalah himpunan vektor yang saling ortogonal: $\sigma(v, w) = 0$ untuk setiap $v \ne w$ di $S$. Suatu <strong>himpunan ortonormal</strong> adalah himpunan ortogonal yang seluruh anggotanya berupa vektor satuan:
+            </p>
+            $$
+            \sigma(u_i, u_j) = \delta_{ij} = \begin{cases} 1, &amp; i = j \\ 0, &amp; i \ne j. \end{cases}
+            $$
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.4.6. Teorema — Kebebasan Linier Himpunan Ortogonal</div>
+            <p>Setiap himpunan ortogonal yang terdiri dari vektor-vektor tak-nol dalam ruang hasil kali dalam adalah <strong>bebas linier</strong>.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Ambil subhimpunan berhingga $\{v_1, \dots, v_t\} \subseteq S$ dan misalkan $\sum_{i=1}^t c_i v_i = 0$. Untuk setiap $j$, ambil hasil kali dalam dengan $v_j$:
+            </p>
+            $$
+            0 = \sigma(v_j, 0) = \sum_{i=1}^t c_i\,\sigma(v_j, v_i) = c_j \|v_j\|^2.
+            $$
+            <p>Karena $v_j \ne 0$, maka $\|v_j\|^2 &gt; 0$, sehingga memaksa $c_j = 0$ untuk semua $j$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.4.7. Definisi — Basis Ortonormal</div>
+            <p>
+              Suatu <strong>basis ortonormal aljabar</strong> bagi $(V, \sigma)$ adalah himpunan ortonormal yang membentang $V$. Pada ruang berdimensi hingga, istilah ini cukup disebut <strong>basis ortonormal</strong> (misalnya basis standar $\mathbb{R}^n$ dan $\mathbb{C}^n$).
+            </p>
+          </div>
+
+          <h3>Proses Gram–Schmidt</h3>
+          <p>
+            Diberikan basis $\{v_1, \dots, v_n\}$ pada ruang hasil kali dalam $(V, \sigma)$, algoritma berikut mengubahnya menjadi basis ortonormal $\{u_1, \dots, u_n\}$ dengan $\operatorname{Span}\{u_1, \dots, u_k\} = \operatorname{Span}\{v_1, \dots, v_k\}$ untuk tiap $k$:
+          </p>
+          <ol>
+            <li>Tetapkan $u_1 := \frac{v_1}{\|v_1\|}$.</li>
+            <li>Untuk $k = 2, \dots, n$, kurangkan proyeksi $v_k$ pada vektor-vektor ortonormal sebelumnya:
+              $$
+              w_k := v_k - \sum_{i=1}^{k-1} \sigma(u_i, v_k)\, u_i, \qquad u_k := \frac{w_k}{\|w_k\|}.
+              $$
+            </li>
+          </ol>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.4.8. Teorema — Eksistensi Basis Ortonormal</div>
+            <p>
+              Jika $(V, \sigma)$ ruang hasil kali dalam dan $U \subseteq V$ adalah subruang berdimensi hingga tak-trivial dengan vektor tak-nol $v \in U$, maka $U$ mempunyai basis ortonormal yang memuat vektor satuan $u_v := \frac{v}{\|v\|}$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Perluas $\{v\}$ menjadi basis $\{v_1, v_2, \dots, v_n\}$ dari $U$ dengan $v_1 := v$ ($n = \dim U$). Terapkan Proses Gram–Schmidt. Dengan induksi pada $k$: jelas untuk $k=1$ bahwa $u_1 = u_v$ bersatuan dan membentang $\operatorname{Span}\{v_1\}$. Pada langkah induksi $k \ge 2$, untuk setiap $j &lt; k$:
+            </p>
+            $$
+            \sigma(u_j, w_k) = \sigma(u_j, v_k) - \sum_{i=1}^{k-1} \sigma(u_i, v_k)\,\sigma(u_j, u_i) = \sigma(u_j, v_k) - \sigma(u_j, v_k) = 0,
+            $$
+            <p>
+              sehingga $w_k$ ortogonal terhadap semua $u_j$ ($j &lt; k$). Andai $w_k = 0$, maka $v_k \in \operatorname{Span}\{u_1, \dots, u_{k-1}\} = \operatorname{Span}\{v_1, \dots, v_{k-1}\}$, bertentangan dengan kebebasan linier basis asal. Jadi $w_k \ne 0$, $u_k = w_k/\|w_k\|$ terdefinisi, dan $\operatorname{Span}\{u_1, \dots, u_k\} = \operatorname{Span}\{v_1, \dots, v_k\}$. Untuk $k=n$, diperoleh basis ortonormal dari $U$ yang memuat $u_1 = u_v$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.4.9. Lemma — Ekspansi Koordinat dalam Basis Ortonormal</div>
+            <p>
+              Jika $B = \{u_i\}_{i=1}^k$ adalah basis ortonormal untuk subruang $U \subseteq V$, maka setiap $v \in U$ memenuhi
+            </p>
+            $$
+            v = \sum_{i=1}^k \sigma(u_i, v)\, u_i.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Tulis $v = \sum_{i=1}^k c_i u_i$. Ambil hasil kali dalam dengan $u_j$:
+            </p>
+            $$
+            \sigma(u_j, v) = \sigma\!\left(u_j, \sum_{i=1}^k c_i u_i\right) = \sum_{i=1}^k c_i\,\sigma(u_j, u_i) = \sum_{i=1}^k c_i\,\delta_{ji} = c_j.
+            $$
+            <p>Substitusi kembali $c_i = \sigma(u_i, v)$ membuktikan identitas ekspansi tersebut.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.4.10. Contoh — Komputasi Gram–Schmidt di $\mathbb{R}^4$</div>
+            <p>
+              Diberikan $U = \operatorname{Span}\{a_1, a_2, a_3\} \subset (\mathbb{R}^4, \cdot)$ dengan $a_1=(1,1,-1,1)$, $a_2=(-1,1,-1,1)$, $a_3=(1,1,1,1)$:
+            </p>
+            <ol>
+              <li>$\|a_1\| = 2 \implies u_1 = \left(\frac{1}{2}, \frac{1}{2}, -\frac{1}{2}, \frac{1}{2}\right)$.</li>
+              <li>$\langle u_1, a_2 \rangle = 1 \implies w_2 = a_2 - u_1 = \left(-\frac{3}{2}, \frac{1}{2}, -\frac{1}{2}, \frac{1}{2}\right)$ dengan $\|w_2\| = \sqrt{3}$, sehingga $u_2 = \left(-\frac{\sqrt{3}}{2}, \frac{1}{2\sqrt{3}}, -\frac{1}{2\sqrt{3}}, \frac{1}{2\sqrt{3}}\right)$.</li>
+              <li>$\langle u_1, a_3 \rangle = 1$ dan $\langle u_2, a_3 \rangle = -\frac{1}{\sqrt{3}}$, sehingga $w_3 = a_3 - u_1 + \frac{1}{\sqrt{3}}u_2 = \left(0, \frac{2}{3}, \frac{4}{3}, \frac{2}{3}\right)$ dengan $\|w_3\| = \frac{2\sqrt{6}}{3}$, menghasilkan $u_3 = \left(0, \frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}\right)$.</li>
+            </ol>
+            <p>
+              Untuk vektor $v = (0, 2, 1, 2) \in U$, koefisien terhadap $B = \{u_1, u_2, u_3\}$ langsung diperoleh via Lemma 5.4.9: $\langle u_1, v\rangle = \frac{3}{2}$, $\langle u_2, v\rangle = \frac{\sqrt{3}}{2}$, $\langle u_3, v\rangle = \sqrt{6}$, dan jumlah $\frac{3}{2}u_1 + \frac{\sqrt{3}}{2}u_2 + \sqrt{6}u_3$ tepat merekonstruksi $(0, 2, 1, 2)$. (Perhatikan bahwa urutan vektor masukan memengaruhi $u_i$ yang dihasilkan, namun tetap membentang $U$ yang sama.)
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.4.11 – 5.4.12. Contoh — Matriks Ortogonal</div>
+            <p>Matriks permutasi $A = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}$ dan matriks rotasi/refleksi $B = \begin{bmatrix} 0 &amp; -\frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \end{bmatrix}$ keduanya memenuhi $AA^T = A^TA = I$ dan $BB^T = B^TB = I$, sehingga keduanya merupakan <strong>matriks ortogonal</strong>.</p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.4.13. Lemma — Matriks Ortogonal Mempertahankan Norma</div>
+            <p>Jika $A \in M_n(\mathbb{R})$ adalah matriks ortogonal ($A^T A = I$), maka $\|Ax\| = \|x\|$ untuk semua $x \in \mathbb{R}^n$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>$\|Ax\|^2 = (Ax)^T(Ax) = x^T A^T A x = x^T I x = \|x\|^2 \implies \|Ax\| = \|x\|$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.4.14. Contoh — Verifikasi Langsung Pelestarian Panjang</div>
+            <p>Untuk $A = \begin{pmatrix} 0 &amp; -\frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{2}} \end{pmatrix}$ dan $x = (x_1, x_2, x_3)^T \in \mathbb{R}^3$:</p>
+            $$
+            \|Ax\| = \left\|\begin{pmatrix} -\frac{1}{\sqrt{2}}x_2 + \frac{1}{\sqrt{2}}x_3 \\ x_1 \\ \frac{1}{\sqrt{2}}x_2 + \frac{1}{\sqrt{2}}x_3 \end{pmatrix}\right\| = \sqrt{\frac{1}{2}(x_2 - x_3)^2 + x_1^2 + \frac{1}{2}(x_2 + x_3)^2} = \sqrt{x_1^2 + x_2^2 + x_3^2} = \|x\|.
+            $$
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.5 KOMPLEMEN ORTOGONAL
+             ================================================================ -->
+        <section id="komplemen-ortogonal" class="math-section">
+          <h2>5.5 🔍 Komplemen Ortogonal</h2>
+          <p>
+            Suatu subruang dalam ruang vektor umum dapat memiliki banyak komplemen langsung. Namun dalam ruang hasil kali dalam, suatu subruang memiliki tepat satu <strong>komplemen ortogonal</strong>.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.5.1. Definisi — Komplemen Ortogonal</div>
+            <p>
+              Misalkan $(V, \sigma)$ ruang hasil kali dalam dengan himpunan bagian $S \subseteq V$. Komplemen ortogonal dari $S$ (dibaca "<em>S</em> tegak-lurus") didefinisikan sebagai
+            </p>
+            $$
+            S^\perp := \{ v \in V \mid \sigma(u, v) = 0 \text{ untuk semua } u \in S \}.
+            $$
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.5.2. Lemma</div>
+            <p>Jika $(V, \sigma)$ ruang hasil kali dalam dan $S \subseteq V$, maka $S^\perp$ adalah sebuah subruang dari $V$, dan lebih jauh berlaku $(\operatorname{Span} S)^\perp = S^\perp$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jelas $0 \in S^\perp$. Untuk $v_1, v_2 \in S^\perp$, skalar $c$, dan setiap $u \in S$, berlaku $\sigma(u, cv_1 + v_2) = c\,\sigma(u,v_1) + \sigma(u,v_2) = 0$, sehingga $S^\perp$ merupakan subruang. Selanjutnya, jika $W = \operatorname{Span}(S)$, maka $S \subseteq W \implies W^\perp \subseteq S^\perp$; sebaliknya, setiap $w = \sum_{i=1}^k c_i u_i \in W$ dan $v \in S^\perp$ memenuhi $\sigma(w, v) = \sum_{i=1}^k \overline{c_i}\,\sigma(u_i, v) = 0$, sehingga $S^\perp \subseteq W^\perp$.
+            </p>
+            <p>
+              <strong>Kasus tepi:</strong> jika $S = \varnothing$, $\operatorname{Span}(S) = \{0\}$ dan $S^\perp = V$; jika $\operatorname{Span}(S) = V$, maka $S^\perp = \{0\}$.
+            </p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 460 240" width="460" height="240" role="img" aria-label="Ilustrasi bidang komplemen ortogonal x+y+z=0 dengan vektor normal v=(1,1,1) dan dekomposisi a = a_W + a_W_perp">
+              <defs>
+                <marker id="arr-3d-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arr-3d-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--def-border)"/>
+                </marker>
+                <marker id="arr-3d-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-secondary)"/>
+                </marker>
+              </defs>
+              <!-- Bidang W^perp (parallelogram miring melalui asal (210, 145)) -->
+              <polygon points="75,180 265,210 355,110 165,80" fill="var(--def-bg)" stroke="var(--def-border)" stroke-width="1.5"/>
+              <circle cx="215" cy="145" r="3.5" fill="var(--text-primary)"/>
+              <text x="198" y="160" fill="var(--text-muted)" font-size="11">O</text>
+
+              <!-- Garis W arah v=(1,1,1) -->
+              <line x1="215" y1="210" x2="215" y2="20" stroke="var(--border-color)" stroke-width="1.2" stroke-dasharray="4,4"/>
+              <!-- Siku-siku antara a_W dan a_{W^\perp} -->
+              <polyline points="215,131 229,129 229,143" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/>
+
+              <!-- v = (1,1,1) normal -->
+              <line x1="215" y1="145" x2="215" y2="92" stroke="var(--text-secondary)" stroke-width="2.2" marker-end="url(#arr-3d-m)"/>
+              <!-- a_W = (3,3,3) -->
+              <line x1="215" y1="145" x2="215" y2="38" stroke="var(--def-border)" stroke-width="2.6" marker-end="url(#arr-3d-d)"/>
+              <!-- a_{W^\perp} = (-1,0,1) di bidang -->
+              <line x1="215" y1="145" x2="298" y2="132" stroke="var(--def-border)" stroke-width="2.6" marker-end="url(#arr-3d-d)"/>
+              <!-- a = (2,3,4) -->
+              <line x1="215" y1="145" x2="298" y2="28" stroke="var(--accent-primary)" stroke-width="2.8" marker-end="url(#arr-3d-p)"/>
+
+              <!-- Proyeksi putus-putus membentuk persegi panjang -->
+              <line x1="215" y1="35" x2="300" y2="25" stroke="var(--border-color)" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="300" y1="132" x2="300" y2="25" stroke="var(--border-color)" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+              <text x="198" y="96" fill="var(--text-secondary)" font-size="11.5" text-anchor="end">v = (1,1,1)</text>
+              <text x="206" y="42" fill="var(--def-border)" font-size="12" font-weight="600" text-anchor="end">a_W = (3,3,3)</text>
+              <text x="307" y="138" fill="var(--def-border)" font-size="12" font-weight="600">a_{W⊥} = (-1,0,1)</text>
+              <text x="307" y="29" fill="var(--accent-primary)" font-size="12.5" font-weight="600">a = (2,3,4)</text>
+              <text x="95" y="190" fill="var(--def-title)" font-size="11.5" font-weight="600">W⊥ : x + y + z = 0</text>
+            </svg>
+            <figcaption>Gambar 5.5.1: Untuk $W = \operatorname{Span}\{(1,1,1)\}$, komplemen ortogonal $W^\perp$ adalah bidang $x+y+z=0$ dengan basis $\{b_1=(1,0,-1),\, b_2=(1,-1,0)\}$. Vektor $a=(2,3,4)$ terurai tunggal menjadi $a_W = (3,3,3) \in W$ dan $a_{W^\perp} = (-1,0,1) \in W^\perp$.</figcaption>
+          </figure>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.5.3. Lemma (dan 5.5.8) — Irisan Subruang dan Komplemennya</div>
+            <p>Jika $(V, \sigma)$ adalah ruang hasil kali dalam dengan subruang $W$, maka $W \cap W^\perp = \{0\}$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Ambil sembarang $x \in W \cap W^\perp$. Karena $x \in W^\perp$ dan $x \in W$, berlaku $\sigma(x, x) = \|x\|^2 = 0$. Oleh sifat definit positif, haruslah $x = 0$. Karena $0$ selalu anggota kedua subruang, terbukti $W \cap W^\perp = \{0\}$.
+            </p>
+          </div>
+
+          <p>
+            Ketika $S = \{v\}$, biasanya ditulis $v^\perp$ alih-alih $\{v\}^\perp$. Jika vektor tak-nol $v$ ortogonal terhadap setiap vektor di subruang $W$, $v$ disebut <strong>vektor normal</strong> bagi $W$. Misalnya, pada Contoh <strong>5.5.4</strong>, $v^\perp = \{(x,y,z) \in \mathbb{R}^3 \mid x + y + z = 0\}$ adalah bidang melalui asal dengan normal $v = (1, 1, 1)$.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.5.5. Contoh — Kegagalan Jumlah Langsung di Ruang Berdimensi Tak-Hingga</div>
+            <p>
+              Pada $(C([0,1]), \sigma)$ dengan $\sigma(f,g) = \int_0^1 f(t)g(t)\,dt$, misalkan $W = \{ f \in C([0,1]) \mid f(0) = 0 \}$. Jika $f \in W^\perp$, fungsi $g(t) := t f(t)$ memenuhi $g(0) = 0$ sehingga $g \in W$. Karena itu
+            </p>
+            $$
+            0 = \sigma(g, f) = \int_0^1 t\,f(t)^2\,dt \implies t\,f(t)^2 \equiv 0 \text{ pada } [0,1] \implies f(t) \equiv 0.
+            $$
+            <p>Jadi $W^\perp = \{0\}$, padahal $W \ne C([0,1])$. Di ruang berdimensi tak-hingga, $W \oplus W^\perp = V$ tidak selalu berlaku!</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.5.6. Teorema — Dekomposisi Ortogonal pada Dimensi Hingga</div>
+            <p>
+              Jika $(V, \sigma)$ adalah ruang hasil kali dalam berdimensi hingga dengan subruang $W$, maka
+            </p>
+            $$
+            V = W \oplus W^\perp.
+            $$
+            <p>Setiap $v \in V$ dapat ditulis secara tunggal sebagai $v = w + w^\perp$ dengan $w \in W$ dan $w^\perp \in W^\perp$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Perluas basis $W$ menjadi basis $V$, lalu terapkan Gram–Schmidt sehingga diperoleh basis ortonormal $B = \{u_1, \dots, u_k, u_{k+1}, \dots, u_n\}$ dengan $W = \operatorname{Span}\{u_1, \dots, u_k\}$ dan misalkan $U := \operatorname{Span}\{u_{k+1}, \dots, u_n\}$. Maka $V = W \oplus U$ dan jelas $U \subseteq W^\perp$. Sebaliknya, jika $v \in W^\perp$ ditulis $v = w + u$ ($w \in W, u \in U$), maka $0 = \sigma(w, v) = \|w\|^2 + \sigma(w, u) = \|w\|^2 \implies w = 0 \implies v = u \in U$. Jadi $U = W^\perp$ dan $V = W \oplus W^\perp$. Ketunggalan penulisan $v = w + w^\perp$ langsung mengikuti fakta $W \cap W^\perp = \{0\}$ (Lemma 5.5.3).
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.5.7. Contoh — Komplemen Ortogonal Polinomial</div>
+            <p>
+              Misalkan $U = \operatorname{Span}\{1+t, 1-t\} \subset \mathbb{R}_2[t]$ dengan $\sigma(p,q) = \int_{-1}^1 p(t)q(t)\,dt$. Karena $\dim \mathbb{R}_2[t] = 3$ dan $\dim U = 2$, maka $\dim U^\perp = 1$. Ambil $q(t) = a_0 + a_1 t + a_2 t^2 \in U^\perp$:
+            </p>
+            $$
+            \sigma(1+t, q) = 2a_0 + \frac{2}{3}(a_1 + a_2) = 0, \qquad \sigma(1-t, q) = 2a_0 + \frac{2}{3}(-a_1 + a_2) = 0.
+            $$
+            <p>Mengurangkan keduanya memberi $a_1 = 0$, lalu $a_0 + \frac{1}{3}a_2 = 0$. Memilih $a_0 = 1, a_2 = -3$ menghasilkan $U^\perp = \operatorname{Span}\{1 - 3t^2\}$.</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.6 RUANG HASIL KALI DALAM FUNGSI
+             ================================================================ -->
+        <section id="rhkd-fungsi" class="math-section">
+          <h2>5.6 🔍 Ruang Hasil Kali Dalam Fungsi</h2>
+          <p>
+            Dalam analisis fungsional, ruang hasil kali dalam dari fungsi melengkapi ruang fungsi dengan ukuran panjang (norma/energi), sudut/ortogonalitas antar fungsi, dan jarak. Tiga contoh utamanya adalah ruang $L^2[a,b]$ dengan $\langle f,g \rangle = \int_a^b f(x)\overline{g(x)}\,dx$ (atau $\int_a^b \overline{f(t)}g(t)\,dt$ pada konvensi linear di argumen kedua), ruang Fourier dengan fungsi $\sin(nx), \cos(nx)$ pada $[-\pi, \pi]$, dan ruang polinomial berbobot $\int_{-1}^1 p(x)q(x)w(x)\,dx$ (Legendre, Chebyshev).
+          </p>
+
+          <h3>Fungsi Kompleks pada Interval Real</h3>
+          <p>
+            Setiap fungsi kompleks $f : D \subseteq \mathbb{C} \to \mathbb{C}$ dapat diuraikan menjadi bagian real dan imajiner: $f(x + iy) = \operatorname{Re} f(x,y) + i\,\operatorname{Im} f(x,y)$. Sebagai contoh (<strong>5.6.1</strong>), untuk $p(z) = 2 + i - 5iz + 3z^2$ dengan $z = x + iy$, diperoleh
+          </p>
+          $$
+          p(x+iy) = (2 + 5y + 3x^2 - 3y^2) + i(1 - 5x + 6xy).
+          $$
+          <p>Ketika domain dibatasi pada interval real $[a, b] \subset \mathbb{R}$ ($x=t, y=0$), fungsi kompleks ditulis sebagai</p>
+          $$
+          f(t) = u(t) + i\,v(t), \qquad t \in [a, b] \subset \mathbb{R}, \tag{5.6.1}
+          $$
+          <p>
+            dengan $u, v$ fungsi real. Kontinuitas, turunan $f'(t) := u'(t) + i v'(t)$, dan integral $\int_a^b f(t)\,dt := \int_a^b u(t)\,dt + i\int_a^b v(t)\,dt$ berlaku komponen-demi-komponen, demikian pula Teorema Dasar Kalkulus. Konjugat fungsi didefinisikan oleh $\overline{f}(t) := \overline{f(t)} = u(t) - iv(t)$.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.6.2 – 5.6.3. Contoh — Kalkulus Fungsi Kompleks pada $[a,b]$</div>
+            <ul>
+              <li><strong>Polinomial pada $[-1, 1]$:</strong> membatasi $p(z)$ dari 5.6.1 ke $t \in [-1,1]$ memberi $p(t) = (2+3t^2) + i(1-5t)$, dengan $p'(t) = 6t - 5i$ dan $\int_{-1}^1 p(t)\,dt = \int_{-1}^1 (2+3t^2)\,dt + i\int_{-1}^1 (1-5t)\,dt = 6 + 2i$.</li>
+              <li><strong>Eksponensial kompleks:</strong> untuk $z = x + iy \in \mathbb{C}$ dan $t \in \mathbb{R}$, rumus Euler memberi $e^{zt} = e^{xt}(\cos(yt) + i\sin(yt))$, sehingga $\overline{e^{zt}} = e^{\bar{z}t}$, $\frac{d}{dt}e^{zt} = z e^{zt}$, dan $\int_a^b e^{zt}\,dt = \frac{1}{z}(e^{zb} - e^{za})$ ($z \ne 0$).</li>
+            </ul>
+          </div>
+
+          <h3>Ruang $C([a, b])$ dan Produk Dalam Kompleks</h3>
+          <p>
+            Himpunan fungsi kompleks kontinu pada $[a, b]$, ditulis $C([a, b])$, adalah ruang vektor atas $\mathbb{C}$. Untuk subruang $V \subseteq C([a, b])$, definisikan
+          </p>
+          $$
+          \sigma(f, g) := \int_a^b \overline{f(t)}\, g(t)\, dt. \tag{5.6.2}
+          $$
+          <p>Pemetaan $\sigma$ memenuhi ketiga aksioma hasil kali dalam Hermitian:</p>
+          <ul>
+            <li><strong>Simetri Hermitian:</strong> $\overline{\sigma(f,g)} = \overline{\int_a^b \overline{f(t)}g(t)\,dt} = \int_a^b \overline{g(t)}f(t)\,dt = \sigma(g,f)$.</li>
+            <li><strong>Linear pada variabel kedua:</strong> $\sigma(f, \alpha g_1 + \beta g_2) = \alpha\,\sigma(f, g_1) + \beta\,\sigma(f, g_2)$.</li>
+            <li><strong>Definit positif:</strong> $\sigma(f, f) = \int_a^b |f(t)|^2\,dt \ge 0$; karena $f$ kontinu, integral bernilai $0 \iff |f(t)|^2 \equiv 0 \iff f \equiv 0$ pada $[a,b]$.</li>
+          </ul>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.6.4. Definisi — Basis Ortonormal Analitik</div>
+            <p>
+              Pada ruang hasil kali dalam berdimensi tak-hingga $(V, \sigma)$, sebuah barisan ortonormal $\{f_n\}_{n=1}^\infty \subset V$ disebut <strong>basis ortonormal analitik</strong> apabila untuk setiap $f \in V$, jumlah parsial
+            </p>
+            $$
+            F_N := \sum_{n=1}^N \sigma(f_n, f)\, f_n
+            $$
+            <p>memenuhi $\|F_N - f\| \to 0$ saat $N \to \infty$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.6.5 – 5.6.6. Contoh — Polinomial Legendre &amp; Basis Sinus Fourier</div>
+            <ul>
+              <li><strong>Polinomial Legendre (5.6.5):</strong> menerapkan Gram–Schmidt pada $\{1, t, t^2, \dots\}$ di $\mathbb{C}[t]$ terhadap $\sigma(p,q) = \int_{-1}^1 \overline{p(t)}q(t)\,dt$ menghasilkan polinomial Legendre ternormalisasi, yang menjadi basis ortonormal aljabar bagi $\mathbb{C}[t]$ dan basis ortonormal analitik di $C([-1,1])$.</li>
+              <li><strong>Sistem Sinus Fourier (5.6.6):</strong> keluarga $B = \left\{\sqrt{\frac{2}{\pi}}\sin nt\right\}_{n=1}^\infty$ merupakan himpunan ortonormal di $(C([0,\pi]), \sigma)$ karena $\frac{2}{\pi}\int_0^\pi \sin^2 nt\,dt = 1$ dan untuk $m \ne n$, $\int_0^\pi \sin nt\sin mt\,dt = \frac{1}{2}\int_0^\pi [\cos((n-m)t)-\cos((n+m)t)]\,dt = 0$.</li>
+            </ul>
+            <p>
+              <strong>Ekspansi Fourier untuk $f(t) = t$ pada $(0, \pi)$:</strong> koefisien terhadap $b_n(t) = \sqrt{\frac{2}{\pi}}\sin nt$ adalah $a_n = \sqrt{\frac{2}{\pi}}\int_0^\pi t\sin nt\,dt = -\sqrt{2\pi}\frac{(-1)^n}{n}$, menghasilkan deret Fourier
+            </p>
+            $$
+            t = 2 \sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}\sin nt \qquad (t \in (0, \pi)).
+            $$
+            <p>Pada $t = \frac{\pi}{2}$, deret ini memberi identitas Leibniz: $2\big(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots\big) = \frac{\pi}{2}$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.6.7. Contoh — Transformasi Wavelet Haar</div>
+            <p>
+              Berbeda dengan basis Fourier yang hanya terlokalisasi dalam frekuensi, <strong>wavelet Haar</strong> terlokalisasi dalam waktu maupun frekuensi:
+            </p>
+            $$
+            \psi(t) = \begin{cases} 1, &amp; 0 \le t &lt; \frac{1}{2}, \\ -1, &amp; \frac{1}{2} \le t &lt; 1, \\ 0, &amp; \text{lainnya}, \end{cases}
+            \qquad \psi_{j,k}(t) = 2^{j/2}\,\psi(2^j t - k) \quad (j \ge 0,\; 0 \le k &lt; 2^j).
+            $$
+            <p>
+              Bersama $\phi(t) = 1$ pada $[0,1)$, keluarga ini membentuk basis ortonormal untuk $L^2([0,1])$: jelas $\langle \phi, \psi\rangle = \int_0^{1/2} 1\,dt + \int_{1/2}^1 (-1)\,dt = 0$ dan $\|\psi\|^2 = 1$.
+            </p>
+            <p>
+              <strong>Komputasi DWT Haar pada sinyal $f = [1, 2, 3, 4]$ (tanpa faktor $1/\sqrt{2}$):</strong>
+            </p>
+            <ol>
+              <li>Level 1 (rata-rata &amp; selisih berpasangan): $s_1 = \frac{1+2}{2} = 1{,}5$, $d_1 = \frac{1-2}{2} = -0{,}5$, $s_2 = \frac{3+4}{2} = 3{,}5$, $d_2 = \frac{3-4}{2} = -0{,}5 \implies [1{,}5, 3{,}5, -0{,}5, -0{,}5]$.</li>
+              <li>Level 2 (pada aproksimasi $[1{,}5, 3{,}5]$): $s = \frac{1{,}5+3{,}5}{2} = 2{,}5$, $d = \frac{1{,}5-3{,}5}{2} = -1{,}0 \implies \operatorname{DWT}(f) = [2{,}5, -1{,}0, -0{,}5, -0{,}5]$.</li>
+              <li>Rekonstruksi invers memulihkan $s_1 = 2{,}5 + (-1{,}0) = 1{,}5$, $s_2 = 2{,}5 - (-1{,}0) = 3{,}5$, lalu $[1, 2, 3, 4]$ secara eksak (digunakan dalam kompresi gambar JPEG2000 dan analisis sinyal medis).</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.7 TRANSFORMASI UNITER
+             ================================================================ -->
+        <section id="transformasi-uniter" class="math-section">
+          <h2>5.7 🔍 Transformasi Uniter</h2>
+          <p>
+            Sepanjang bagian ini, $\mathbb{F}$ menyatakan $\mathbb{R}$ atau $\mathbb{C}$. Transformasi uniter adalah pemetaan linear yang melestarikan struktur geometri hasil kali dalam secara penuh.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.7.1. Definisi — Transformasi dan Operator Uniter</div>
+            <p>
+              Misalkan $(V, \sigma)$ dan $(W, \zeta)$ ruang hasil kali dalam atas lapangan $\mathbb{F}$ yang sama. Sebuah <strong>transformasi uniter</strong> adalah isomorfisma ruang vektor $L \in \mathcal{L}(V, W)$ yang memenuhi
+            </p>
+            $$
+            \sigma(v, x) = \zeta(L(v), L(x)) \qquad \text{untuk semua } v, x \in V.
+            $$
+            <p>
+              Jika $V = W$, $L$ disebut <strong>operator uniter</strong>. Pada kasus real ($\mathbb{F} = \mathbb{R}$), istilah ini masing-masing disebut <strong>transformasi ortogonal</strong> dan <strong>operator ortogonal</strong>.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">Contoh 5.7.A — Rotasi di $\mathbb{R}^2$</div>
+            <p>
+              Operator rotasi $L_\theta(x,y) = (x\cos\theta - y\sin\theta,\; x\sin\theta + y\cos\theta)$ bermatriks $A = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}$ terhadap basis standar. Karena $A^T A = I_2$, diperoleh $\langle L_\theta(u), L_\theta(v) \rangle = \langle u, v \rangle$, sehingga $L_\theta$ adalah operator ortogonal (uniter real).
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.7.2. Lemma — Sifat Dasar Transformasi Uniter</div>
+            <ul>
+              <li><strong>(a)</strong> Invers dari transformasi uniter adalah transformasi uniter.</li>
+              <li><strong>(b)</strong> Jika $(V, \sigma)$ memiliki dua basis ortonormal $B = \{u_i\}_{i=1}^n$ dan $C = \{x_i\}_{i=1}^n$, maka perluasan linear dari $u_i \mapsto x_i$ adalah operator uniter pada $V$.</li>
+              <li><strong>(c)</strong> Komposisi dua transformasi uniter $L_2 \circ L_1$ (dengan $L_1 \in \mathcal{L}(V,W)$ dan $L_2 \in \mathcal{L}(W,U)$) adalah transformasi uniter dalam $\mathcal{L}(V,U)$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(a)</strong> Karena $L$ isomorfisma, $L^{-1}$ ada. Untuk $w_1, w_2 \in W$, $\zeta(w_1, w_2) = \zeta(L(L^{-1}w_1), L(L^{-1}w_2)) = \sigma(L^{-1}w_1, L^{-1}w_2)$.<br>
+              <strong>(b)</strong> Untuk $L(u_i) = x_i$, $\sigma(L(u_i), L(u_j)) = \sigma(x_i, x_j) = \delta_{ij} = \sigma(u_i, u_j)$, dan linearitas menjamin kesamaan bagi seluruh vektor di $V$.<br>
+              <strong>(c)</strong> $\chi(L_2(L_1 v), L_2(L_1 x)) = \zeta(L_1 v, L_1 x) = \sigma(v, x)$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">Contoh 5.7.B — Pemetaan Antar Basis Ortonormal di $\mathbb{R}^2$</div>
+            <p>
+              Operator linear yang mengirim basis standar $B = \{(1,0), (0,1)\}$ ke basis ortonormal $C = \left\{\left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right), \left(-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)\right\}$ bermatriks $A = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{pmatrix}$ yang memenuhi $A^T A = I$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.7.3. Teorema — Grup Operator Uniter</div>
+            <p>Himpunan seluruh operator uniter pada ruang hasil kali dalam $(V, \sigma)$ membentuk sebuah grup terhadap operasi komposisi.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Operator identitas $I_V$ jelas uniter. Komposisi fungsi bersifat asosiatif, serta Lemma 5.7.2(a) dan (c) menjamin ketertutupan terhadap invers dan komposisi.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.7.4. Teorema — Karakterisasi via Citra Basis Ortonormal</div>
+            <p>
+              Misalkan $(V, \sigma)$ dan $(W, \zeta)$ ruang hasil kali dalam berdimensi hingga dengan basis ortonormal $B = \{u_i\}_{i=1}^n$ bagi $V$. Maka $L \in \mathcal{L}(V, W)$ uniter <strong>jika dan hanya jika</strong> $L[B]$ adalah basis ortonormal bagi $W$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>($\Rightarrow$)</strong> Jika $L$ uniter, $L$ isomorfisma sehingga $L[B]$ basis $W$, dan $\zeta(L(u_i), L(u_j)) = \sigma(u_i, u_j) = \delta_{ij}$.<br>
+              <strong>($\Leftarrow$)</strong> Jika $L[B]$ basis ortonormal $W$, maka $L$ isomorfisma. Dari Lemma 5.4.9, setiap $w \in W$ dan $v \in V$ memenuhi
+            </p>
+            $$
+            w = \sum_{i=1}^n \zeta(L(u_i), w)\, L(u_i), \tag{5.7.1}
+            $$
+            $$
+            v = \sum_{i=1}^n \sigma(u_i, v)\, u_i \implies L(v) = \sum_{i=1}^n \sigma(u_i, v)\, L(u_i).
+            $$
+            <p>Membandingkan dengan (5.7.1) untuk $w = L(v)$ menghasilkan</p>
+            $$
+            \sigma(u_i, v) = \zeta(L(u_i), L(v)). \tag{5.7.2}
+            $$
+            <p>Dengan ekspansi basis ortonormal $\sigma(v, x) = \sum_{i=1}^n \overline{\sigma(u_i, v)}\,\sigma(u_i, x)$ dan substitusi (5.7.2), diperoleh</p>
+            $$
+            \sigma(v, x) = \sum_{i=1}^n \overline{\zeta(L(u_i), L(v))}\,\zeta(L(u_i), L(x)) = \zeta(L(v), L(x)),
+            $$
+            <p>sehingga $L$ uniter.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.7.5. Korolari — Isomorfisma Koordinat Uniter</div>
+            <p>
+              Untuk basis terurut $B = (b_1, \dots, b_n)$ bagi $(V, \sigma)$, peta koordinat $T : V \to \mathbb{F}^n$, $T(v) = [v]_B$, bersifat uniter <strong>jika dan hanya jika</strong> $B$ adalah basis ortonormal bagi $V$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $T(b_i) = e_i$ (basis standar yang ortonormal di $\mathbb{F}^n$), langsung dari Teorema 5.7.4 (atau $\sigma(b_i,b_j) = \langle e_i, e_j\rangle = \delta_{ij}$), $T$ uniter $\iff$ $B$ ortonormal.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.7.6 – 5.7.9. Teorema &amp; Korolari — Matriks Uniter</div>
+            <ul>
+              <li><strong>5.7.6. Teorema:</strong> Matriks $A = [a_1 \ \cdots \ a_n] \in M_n(\mathbb{F})$ uniter ($A^\dagger A = I$) $\iff$ kolom-kolomnya membentuk basis ortonormal di $\mathbb{F}^n$ (karena $(A^\dagger A)_{ij} = a_i^\dagger a_j = \delta_{ij}$).</li>
+              <li><strong>Contoh 5.7.C:</strong> Matriks $A = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ i &amp; -i \end{pmatrix} \in M_2(\mathbb{C})$ memenuhi $a_1^\dagger a_1 = a_2^\dagger a_2 = 1$ dan $a_1^\dagger a_2 = 0$, sehingga $A^\dagger A = I_2$ ($A$ uniter).</li>
+              <li><strong>5.7.7 – 5.7.8. Teorema &amp; Korolari:</strong> $A \in M_n(\mathbb{F})$ uniter $\iff$ $Av \cdot Aw = v \cdot w$ untuk semua $v,w \in \mathbb{F}^n$ $\iff$ operator $T(v) = Av$ uniter pada $\mathbb{F}^n$.</li>
+              <li><strong>5.7.9. Teorema:</strong> Operator $L \in \mathcal{L}(V)$ uniter $\iff$ representasi matriksnya $[L]_B$ uniter pada setiap basis ortonormal $B$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.7.10. Teorema — Tujuh Karakterisasi Ekuivalen Uniteritas</div>
+            <p>Misalkan $B$ basis ortonormal untuk $(V, \sigma)$, $L \in \mathcal{L}(V)$, dan $A = [L]_B$. Pernyataan berikut saling ekuivalen:</p>
+            <ul>
+              <li><strong>(a)</strong> $L$ adalah operator uniter.</li>
+              <li><strong>(b)</strong> $A$ adalah matriks uniter.</li>
+              <li><strong>(c)</strong> $A^{-1}$ adalah matriks uniter.</li>
+              <li><strong>(d)</strong> $L^{-1}$ adalah operator uniter.</li>
+              <li><strong>(e)</strong> $A^\dagger = A^{-1}$.</li>
+              <li><strong>(f)</strong> Kolom-kolom $A$ membentuk basis ortonormal untuk $\mathbb{F}^n$.</li>
+              <li><strong>(g)</strong> Baris-baris $A$ membentuk basis ortonormal untuk $\mathbb{F}^n$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Melalui peta koordinat uniter $T(v) = [v]_B$ (Korolari 5.7.5) berlaku $T \circ L = A \circ T$, sehingga (a) $\iff$ (b) dan (a) $\iff$ (d) via Lemma 5.7.2(a). Definisi matriks persegi uniter $A^\dagger A = I_n$ memberi (b) $\iff$ (e) serta (b) $\iff$ (c) karena $(A^{-1})^\dagger = A$. Sifat kolom $a_i^\dagger a_j = (A^\dagger A)_{ij}$ memberi (b) $\iff$ (f). Akhirnya, baris-baris $r_i$ dari $A$ adalah kolom-kolom $A^\dagger$ (dalam bentuk konjugatnya), dengan $r_i r_j^\dagger = (A A^\dagger)_{ij}$, dan karena matriks persegi memenuhi $A^\dagger A = I \iff AA^\dagger = I$, diperoleh (b) $\iff$ (g).
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.8 ADJOIN DARI SUATU OPERATOR
+             ================================================================ -->
+        <section id="operator-adjoin" class="math-section">
+          <h2>5.8 🔍 Adjoin dari suatu Operator</h2>
+          <p>
+            Untuk matriks $A \in M_n(\mathbb{F})$ berlaku $Av \cdot w = (Av)^\dagger w = v^\dagger A^\dagger w = v \cdot A^\dagger w$? Perhatikan posisinya: $Av \cdot w = (Av)^\dagger w = v^\dagger (A^\dagger w) = v \cdot A^\dagger w$! (Demikian pula $v \cdot Aw = (A^\dagger v) \cdot w$.) Bagaimana menggeneralisasi operasi $A \mapsto A^\dagger$ ke operator linear $L \in \mathcal{L}(V)$ pada sembarang ruang hasil kali dalam $(V, \sigma)$?
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.8.1. Lemma — Teorema Representasi Riesz Berdimensi Hingga</div>
+            <p>
+              Jika $(V, \sigma)$ adalah ruang hasil kali dalam berdimensi hingga, maka terdapat bijeksi konjugat-linear
+            </p>
+            $$
+            T : V \longrightarrow V^*, \qquad v \longmapsto f_v, \qquad f_v(w) := \sigma(v, w) \quad (\forall w \in V).
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>1. Konjugat-linearitas:</strong> Untuk $\alpha, \beta \in \mathbb{F}$ dan $u, v, w \in V$,
+              $T(\alpha v + \beta u)(w) = \sigma(\alpha v + \beta u, w) = \overline{\alpha}\,\sigma(v,w) + \overline{\beta}\,\sigma(u,w)$, jadi $T(\alpha v + \beta u) = \overline{\alpha}T(v) + \overline{\beta}T(u)$ (linear biasa bila $\mathbb{F} = \mathbb{R}$).<br>
+              <strong>2. Injektivitas:</strong> Jika $f_v = 0$, maka $\sigma(v, v) = f_v(v) = 0 \implies v = 0$ oleh sifat definit positif.<br>
+              <strong>3. Surjektivitas (konstruktif):</strong> Misalkan $\{e_1, \dots, e_n\}$ basis ortonormal dari $V$ dan $f \in V^*$. Tetapkan $a_i := f(e_i)$ dan pilih $v := \sum_{i=1}^n \overline{a_i}\, e_i$. Maka untuk sembarang $w = \sum_{j=1}^n w_j e_j$:
+            </p>
+            $$
+            \sigma(v, w) = \sum_{i,j=1}^n \overline{\overline{a_i}}\, w_j\,\sigma(e_i, e_j) = \sum_{i=1}^n a_i w_i = \sum_{i=1}^n w_i f(e_i) = f(w).
+            $$
+            <p>Jadi $f = f_v = T(v)$, sehingga $T$ adalah bijeksi.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.8.2. Teorema — Eksistensi dan Ketunggalan Operator Adjoin</div>
+            <p>
+              Misalkan $(V, \sigma)$ ruang hasil kali dalam berdimensi hingga dan $L \in \mathcal{L}(V)$. Maka terdapat <strong>tunggal</strong> $L^\dagger \in \mathcal{L}(V)$ sedemikian sehingga
+            </p>
+            $$
+            \sigma(v, L(w)) = \sigma(L^\dagger(v), w) \qquad \forall v, w \in V.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Untuk $v \in V$ tetap, fungsi $f(w) := \sigma(v, L(w))$ merupakan fungsional linear di $V^*$. Berdasarkan Lemma 5.8.1, ada $x \in V$ tunggal sehingga $\sigma(v, L(w)) = \sigma(x, w)$ untuk semua $w \in V$. Definisikan $L^\dagger(v) := x$.
+            </p>
+            <p>
+              <strong>Linearitas $L^\dagger$:</strong> untuk skalar $c$ dan $v_1, v_2, w \in V$,
+            </p>
+            $$
+            \begin{aligned}
+            \sigma(L^\dagger(c v_1 + v_2), w) &amp;= \sigma(c v_1 + v_2, L(w)) = \overline{c}\,\sigma(v_1, L(w)) + \sigma(v_2, L(w)) \\
+            &amp;= \overline{c}\,\sigma(L^\dagger(v_1), w) + \sigma(L^\dagger(v_2), w) = \sigma(c L^\dagger(v_1) + L^\dagger(v_2), w).
+            \end{aligned}
+            $$
+            <p>
+              Karena berlaku untuk semua $w \in V$ dan $\sigma$ definit positif (nondegeneratif), diperoleh $L^\dagger(cv_1+v_2) = cL^\dagger(v_1) + L^\dagger(v_2)$.<br>
+              <strong>Ketunggalan:</strong> jika $T \in \mathcal{L}(V)$ juga memenuhi $\sigma(v, L(w)) = \sigma(T(v), w)$, maka $\sigma(L^\dagger(v) - T(v), w) = 0$ untuk semua $w \implies L^\dagger(v) = T(v)$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.8.3. Definisi — Operator Adjoin</div>
+            <p>
+              Operator $L^\dagger \in \mathcal{L}(V)$ yang memenuhi $\sigma(v, L(w)) = \sigma(L^\dagger(v), w)$ untuk semua $v, w \in V$ disebut <strong>operator adjoin</strong> dari $L$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.8.4. Lemma</div>
+            <p>Jika adjoin $L^\dagger$ ada, maka $\sigma(L(v), w) = \sigma(v, L^\dagger(w))$ untuk semua $v, w \in V$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              $\sigma(L(v), w) = \overline{\sigma(w, L(v))} = \overline{\sigma(L^\dagger(w), v)} = \sigma(v, L^\dagger(w))$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">5.8.5. Lemma — Aljabar Operator Adjoin</div>
+            <p>Untuk operator $L, T \in \mathcal{L}(V)$ yang memiliki adjoin dan skalar $c \in \mathbb{F}$, berlaku:</p>
+            <ol>
+              <li>$(L + cT)^\dagger = L^\dagger + \overline{c}\, T^\dagger$.</li>
+              <li>$(L^\dagger)^\dagger = L$.</li>
+              <li>$(L \circ T)^\dagger = T^\dagger \circ L^\dagger$.</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(1)</strong> $\sigma(v, (L+cT)w) = \sigma(L^\dagger v, w) + c\,\sigma(T^\dagger v, w) = \sigma((L^\dagger + \overline{c}T^\dagger)v, w)$. Ketunggalan adjoin memberi hasil.<br>
+              <strong>(2)</strong> Dari Lemma 5.8.4, $\sigma(v, L^\dagger(w)) = \sigma(L(v), w)$ untuk semua $v, w$, sehingga $(L^\dagger)^\dagger = L$.<br>
+              <strong>(3)</strong> $\sigma(v, L(T(w))) = \sigma(L^\dagger(v), T(w)) = \sigma(T^\dagger(L^\dagger(v)), w)$, sehingga $(L \circ T)^\dagger = T^\dagger \circ L^\dagger$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.8.6. Teorema — Matriks Representasi Adjoin</div>
+            <p>
+              Misalkan $(V, \sigma)$ berdimensi hingga dengan basis ortonormal $B$. Jika $L \in \mathcal{L}(V)$ dan $A = [L]_B$, maka $[L^\dagger]_B = A^\dagger$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Misalkan $B = \{u_i\}_{i=1}^n$ dan $A = [a_{ij}]$. Karena $B$ ortonormal, entri $(i,j)$ dari $A$ adalah $a_{ij} = \sigma(u_i, L(u_j)) = \sigma(L^\dagger(u_i), u_j) = \overline{\sigma(u_j, L^\dagger(u_i))}$. Jadi entri $(j, i)$ dari $[L^\dagger]_B$ sama dengan $\overline{a_{ij}}$, yakni entri $(j, i)$ dari $A^\dagger$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.8.7. Definisi — Operator Swa-Adjoin (Self-Adjoint)</div>
+            <p>
+              Operator $L$ pada $(V, \sigma)$ disebut <strong>operator swa-adjoin</strong> (<em>self-adjoint</em>) apabila $L^\dagger$ ada dan $L = L^\dagger$. Pada ruang real ($\mathbb{F} = \mathbb{R}$), operator swa-adjoin juga disebut <strong>operator simetris</strong>.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.8.8. Contoh — Matriks Spin Pauli</div>
+            <p>Ketiga matriks spin Pauli pada $\mathbb{C}^2$ bersifat sekaligus <strong>uniter</strong> dan <strong>swa-adjoin</strong> (Hermitian):</p>
+            $$
+            \sigma_x = \begin{bmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{bmatrix}, \qquad
+            \sigma_y = \begin{bmatrix} 0 &amp; -i \\ i &amp; 0 \end{bmatrix}, \qquad
+            \sigma_z = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}.
+            $$
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.8.9. Korolari — Matriks Operator Swa-Adjoin</div>
+            <p>
+              Pada $(V, \sigma)$ berdimensi hingga, $L \in \mathcal{L}(V)$ adalah operator swa-adjoin $\iff$ $[L]_B$ adalah matriks Hermitian ($A = A^\dagger$; atau simetris $A = A^T$ di ruang real) untuk suatu (dan setiap) basis ortonormal $B$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Langsung dari Teorema 5.8.6: $L = L^\dagger \iff [L]_B = [L^\dagger]_B = ([L]_B)^\dagger$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.8.10 – 5.8.11. Contoh — Proyeksi &amp; Diagonalisasi Matriks Hermitian $2 \times 2$</div>
+            <ul>
+              <li><strong>Proyeksi (5.8.10):</strong> pada $\mathbb{C}^3$ dengan hasil kali titik standar, $L(z_1, z_2, z_3) = (z_1, 0, z_3)$ memenuhi $L(z)\cdot w = \overline{z_1}w_1 + \overline{z_3}w_3 = z \cdot L(w)$, sehingga $L$ swa-adjoin.</li>
+              <li><strong>Matriks kompleks $2\times 2$ (5.8.11):</strong> untuk $A = \begin{pmatrix} 2 &amp; 1+i \\ 1-i &amp; 3 \end{pmatrix}$, jelas $A^\dagger = \overline{A}^T = A$ (Hermitian/swa-adjoin). Polinomial karakteristiknya $\det(A - \lambda I) = \lambda^2 - 5\lambda + 4 = (\lambda - 1)(\lambda - 4)$ menghasilkan nilai eigen <strong>real</strong> $\lambda_1 = 1$ (vektor eigen $v_1 = (-1-i, 1)^T$) dan $\lambda_2 = 4$ (vektor eigen $v_2 = (1+i, 2)^T$). Perhatikan bahwa $v_1^\dagger v_2 = (-1+i)(1+i) + 1(2) = (-1-1) + 2 = 0$: kedua vektor eigen saling ortogonal!</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.8.12. Real Problem — Pengukuran Spin dalam Komputasi Kuantum</div>
+            <p>
+              Sebuah qubit $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle \in \mathbb{C}^2$ ($|\alpha|^2 + |\beta|^2 = 1$) diukur sepanjang sumbu $z$ menggunakan observabel swa-adjoin Pauli $Z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$, yang memiliki proyektor eigen swa-adjoin $P_+ = |0\rangle\langle 0|$ (nilai eigen $+1$) dan $P_- = |1\rangle\langle 1|$ (nilai eigen $-1$).
+            </p>
+            <p>Untuk keadaan $|\psi\rangle = \frac{1}{\sqrt{3}}|0\rangle + \sqrt{\frac{2}{3}}|1\rangle$:</p>
+            $$
+            \Pr(+1) = \langle \psi | P_+ | \psi \rangle = \frac{1}{3}, \qquad
+            \Pr(-1) = \langle \psi | P_- | \psi \rangle = \frac{2}{3}, \qquad
+            \langle \psi | Z | \psi \rangle = \frac{1}{3}(+1) + \frac{2}{3}(-1) = -\frac{1}{3} \in \mathbb{R}.
+            $$
+            <p>Sifat swa-adjoin menjamin hasil pengukuran dan nilai harap selalu berupa bilangan real.</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.9 TEOREMA FUNDAMENTAL & SOLUSI LEAST-SQUARES
+             ================================================================ -->
+        <section id="teorema-fundamental" class="math-section">
+          <h2>5.9 🔍 Teorema Fundamental &amp; Solusi Least-Squares</h2>
+          <p>
+            Berdasarkan makalah klasik Gilbert Strang (1993), setiap matriks $A \in M_{m,n}(\mathbb{R})$ (dan generalisasinya atas $\mathbb{C}$) membagi ruang domain $\mathbb{F}^n$ dan kodomain $\mathbb{F}^m$ menjadi empat subruang fundamental yang berpasangan saling ortogonal:
+          </p>
+          $$
+          \operatorname{Row}(A), \qquad \operatorname{Col}(A), \qquad \operatorname{Nul}(A), \qquad \operatorname{Nul}(A^T)\text{ (atau }\operatorname{Nul}(A^\dagger)\text{)}.
+          $$
+          <ul>
+            <li><strong>Pada domain $\mathbb{F}^n$:</strong> $\operatorname{Row}(A) = \operatorname{Col}(A^T)$ (berdimensi $r = \operatorname{rank} A$) dan $\operatorname{Nul}(A)$ (berdimensi $n - r$).</li>
+            <li><strong>Pada kodomain $\mathbb{F}^m$:</strong> $\operatorname{Col}(A)$ (berdimensi $r$) dan ruang null kiri $\operatorname{Nul}(A^\dagger)$ (berdimensi $m - r$).</li>
+          </ul>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.9.1. Teorema — Ortogonalitas Ruang Null dan Ruang Kolom Adjoin</div>
+            <p>Jika $A \in M_{m,n}(\mathbb{C})$, maka $\operatorname{Nul} A = (\operatorname{Col} A^\dagger)^\perp$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Tuliskan baris-baris $A$ sebagai $w_1, \dots, w_m$, sehingga kolom ke-$i$ dari $A^\dagger$ adalah $w_i^\dagger$. Untuk $x \in \mathbb{C}^n$, $x \in \operatorname{Nul} A \iff w_i x = 0$ untuk semua $i = 1, \dots, m$. Karena hasil kali dalam standar memenuhi $\langle w_i^\dagger, x \rangle = (w_i^\dagger)^\dagger x = w_i x$, maka $x \in \operatorname{Nul} A \iff \langle w_i^\dagger, x \rangle = 0$ untuk semua $i \iff x \in (\operatorname{Col} A^\dagger)^\perp$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.9.2 – 5.9.3. Korolari — Empat Ruang Fundamental Matriks Kompleks</div>
+            <p>Untuk setiap matriks $A \in M_{m,n}(\mathbb{C})$, berlaku:</p>
+            <ul>
+              <li><strong>5.9.2:</strong> $\operatorname{Nul} A^\dagger = (\operatorname{Col} A)^\perp$ (dengan menukar $A$ dan $A^\dagger$ pada Teorema 5.9.1).</li>
+              <li><strong>5.9.3:</strong> $\operatorname{Nul} \overline{A} = (\operatorname{Row} A)^\perp$ (karena $\operatorname{Row} A = \operatorname{Col} A^T$ dan $(A^T)^\dagger = \overline{A}$).</li>
+            </ul>
+            <p>Pada kasus real ($A \in M_{m,n}(\mathbb{R})$), $\overline{A} = A$ dan $A^\dagger = A^T$, sehingga $\operatorname{Nul} A = (\operatorname{Row} A)^\perp$ dan $\operatorname{Nul} A^T = (\operatorname{Col} A)^\perp$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti Korolari 5.9.2 dan 5.9.3</div>
+            <p>
+              <strong>(5.9.2)</strong> $x \in \operatorname{Nul} A^\dagger \iff A^\dagger x = 0 \iff \langle u, A^\dagger x\rangle = 0$ untuk semua $u \in \mathbb{C}^n \iff \langle Au, x\rangle = 0$ untuk semua $u \in \mathbb{C}^n \iff x \in (\operatorname{Col} A)^\perp$.<br>
+              <strong>(5.9.3)</strong> Setiap $v \in \operatorname{Row} A = \operatorname{Col} A^T$ berbentuk $v = A^T y$. Karena $(A^T)^\dagger = \overline{A}$, berlaku $\langle A^T y, x\rangle = \langle y, \overline{A}x\rangle$, sehingga $x \in (\operatorname{Row} A)^\perp \iff \overline{A}x = 0 \iff x \in \operatorname{Nul} \overline{A}$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.9.12. Contoh — Empat Ruang Fundamental Matriks $3\times 3$</div>
+            <p>
+              Untuk matriks $A = \begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \\ 7 &amp; 8 &amp; 9 \end{bmatrix}$ ber-rank $2$, berlaku $\dim\operatorname{Row}(A) = \dim\operatorname{Col}(A) = 2$ dan $\dim\operatorname{Nul}(A) = \dim\operatorname{Nul}(A^T) = 1$, dengan pasangan ortogonal $\operatorname{Nul}(A) = (\operatorname{Row}(A))^\perp$ dan $\operatorname{Nul}(A^T) = (\operatorname{Col}(A))^\perp$.
+            </p>
+          </div>
+
+          <h3>Proyeksi ke Subruang &amp; Solusi Kuadrat Terkecil (Least-Squares)</h3>
+          <p>
+            Ketika sistem linear $Ax = b$ tidak konsisten ($b \notin \operatorname{Col} A$), metode <strong>least-squares</strong> mencari $y \in \mathbb{F}^n$ yang meminimalkan jarak $\|Ay - b\|$. Dari Lemma 5.4.9, setiap vektor dalam basis ortonormal $\{u_i\}_{i=1}^n$ bagi $(V, \sigma)$ juga memenuhi identitas Parseval: $\|v\|^2 = \sum_{i=1}^n |\sigma(u_i, v)|^2$.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.9.4. Definisi — Proyeksi Ortogonal pada Subruang</div>
+            <p>
+              Misalkan $(V, \sigma)$ ruang hasil kali dalam dengan subruang berdimensi hingga $U$ yang memiliki basis ortonormal $\{u_i\}_{i=1}^k$. Proyeksi $v \in V$ pada $U$ didefinisikan sebagai
+            </p>
+            $$
+            \operatorname{proj}_U(v) := \sum_{i=1}^k \sigma(u_i, v)\, u_i.
+            $$
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.9.5 – 5.9.7. Teorema Proyeksi Ortogonal, Jarak Minimal, &amp; Korolari</div>
+            <ul>
+              <li><strong>5.9.5 (Teorema Proyeksi Ortogonal):</strong> Pada ruang berdimensi hingga $(V, \sigma)$ dengan subruang $U$, setiap $v \in V$ terurai secara tunggal sebagai $v = \operatorname{proj}_U v + (v - \operatorname{proj}_U v)$ dengan $\operatorname{proj}_U v \in U$ dan $v - \operatorname{proj}_U v \in U^\perp$.</li>
+              <li><strong>5.9.6 (Aproksimasi Terbaik / Jarak Minimal):</strong> Jarak minimum antara $v$ dan sembarang vektor $u \in U$ adalah $\|v - \operatorname{proj}_U v\|$, dan dicapai secara tunggal oleh $u = \operatorname{proj}_U v$.</li>
+              <li><strong>5.9.7 (Korolari):</strong> Untuk setiap $v \in V$, residu $v - \operatorname{proj}_U v \in U^\perp$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti (5.9.5 – 5.9.7)</div>
+            <p>
+              Dari Teorema 5.5.6 ($V = U \oplus U^\perp$), setiap $v \in V$ dapat ditulis tunggal sebagai $v = u_0 + w$ dengan $u_0 \in U$ dan $w \in U^\perp$. Jika $\{u_i\}_{i=1}^k$ basis ortonormal $U$, maka $\sigma(u_i, v) = \sigma(u_i, u_0) + 0$, sehingga $u_0 = \sum_{i=1}^k \sigma(u_i, v)u_i = \operatorname{proj}_U v$, dan residu $w = v - \operatorname{proj}_U v \in U^\perp$ (Korolari 5.9.7).
+            </p>
+            <p>
+              Selanjutnya, untuk sembarang $u \in U$, vektor $(\operatorname{proj}_U v - u) \in U$ ortogonal terhadap $(v - \operatorname{proj}_U v) \in U^\perp$. Dengan Teorema Pythagoras:
+            </p>
+            $$
+            \|v - u\|^2 = \|(v - \operatorname{proj}_U v) + (\operatorname{proj}_U v - u)\|^2 = \|v - \operatorname{proj}_U v\|^2 + \|\operatorname{proj}_U v - u\|^2 \ge \|v - \operatorname{proj}_U v\|^2,
+            $$
+            <p>dengan kesamaan terjadi tepat ketika $u = \operatorname{proj}_U v$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.9.8. Definisi — Solusi Least-Squares &amp; Persamaan Normal</div>
+            <p>
+              Solusi <strong>least-squares</strong> untuk $Ax = b$ adalah vektor $y$ yang memenuhi $Ay = \operatorname{proj}_U b$ dengan $U = \operatorname{Col} A$. Karena $b - Ay \in (\operatorname{Col} A)^\perp = \operatorname{Nul} A^\dagger$ (Korolari 5.9.2 &amp; 5.9.7), diperoleh <strong>persamaan normal</strong>:
+            </p>
+            $$
+            A^\dagger A y = A^\dagger b. \tag{5.9.1}
+            $$
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">5.9.9. Teorema — Solusi Tunggal Least-Squares</div>
+            <p>
+              Jika $A \in M_{m,n}(\mathbb{F})$ memiliki $\operatorname{rank}(A) = n$ (kolom-kolomnya bebas linier), maka $A^\dagger A$ nonsingular dan solusi least-squares tunggal untuk $Ax = b$ adalah
+            </p>
+            $$
+            y = (A^\dagger A)^{-1} A^\dagger b.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jika $A^\dagger A v = 0$, kalikan di kiri dengan $v^\dagger$: $0 = v^\dagger A^\dagger A v = (Av)^\dagger (Av) = \|Av\|^2 \implies Av = 0$. Karena $\operatorname{rank}(A) = n$, $\operatorname{Nul} A = \{0\}$, sehingga $v = 0$. Jadi matriks persegi $A^\dagger A$ invertibel, dan dari persamaan normal (5.9.1) langsung diperoleh $y = (A^\dagger A)^{-1} A^\dagger b$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.9.10 – 5.9.11. Contoh — Komputasi Solusi Least-Squares</div>
+            <ul>
+              <li><strong>Contoh 5.9.10:</strong> untuk $A = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\ 1 &amp; 1 \end{bmatrix}$ ($\operatorname{rank} 2$) dan $b = (-1, 1, 3)^T$, diperoleh $A^T A = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}$, $(A^T A)^{-1} = \frac{1}{3}\begin{bmatrix} 2 &amp; -1 \\ -1 &amp; 2 \end{bmatrix}$, dan $A^T b = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$. Maka $y = (A^T A)^{-1}A^T b = \begin{bmatrix} 0 \\ 2 \end{bmatrix}$, sehingga $\operatorname{proj}_{\operatorname{Col} A} b = Ay = (0, 2, 2)^T$.</li>
+              <li><strong>Contoh 5.9.11:</strong> untuk $A = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; -2 \\ 3 &amp; 2 \end{bmatrix}$ dan $b = (3, 3, 1)^T$, diperoleh $A^T A = \begin{bmatrix} 10 &amp; 8 \\ 8 &amp; 12 \end{bmatrix}$ ($\det = 56$) dan $A^T b = \begin{bmatrix} 6 \\ 2 \end{bmatrix}$. Persamaan normal $10y_1 + 8y_2 = 6$, $8y_1 + 12y_2 = 2$ menghasilkan $y = (1, -1/2)^T$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.9.13. Real Problem — Regresi Linier dengan Big Data</div>
+            <p>
+              Sebuah perusahaan properti memodelkan harga rumah $y \in \mathbb{R}^{10000}$ dari $5$ prediktor (luas tanah, luas bangunan, kamar tidur, kamar mandi, usia rumah) dalam matriks fitur $X \in M_{10000, 5}(\mathbb{R})$. Masalah minimisasi galat kuadrat $\min_\beta \|X\beta - y\|^2$ diselesaikan oleh persamaan normal $\beta = (X^T X)^{-1} X^T y$. Meskipun jumlah sampel $10.000$, sistem normalnya hanya melibatkan invers matriks $5 \times 5$ (eksekusi &lt; $0{,}1$ detik). Catatan praktis: untuk jumlah prediktor besar atau matriks berkondisi buruk, dekomposisi QR atau SVD lebih stabil secara numerik daripada membentuk $X^T X$ secara langsung.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §5.10 KOMPUTASI KUANTUM DAN RUANG HILBERT
+             ================================================================ -->
+        <section id="hilbert-kuantum" class="math-section">
+          <h2>5.10 🔍 Komputasi Kuantum dan Ruang Hilbert</h2>
+          <p>
+            Komputasi kuantum memodelkan keadaan sistem fisika sebagai vektor satuan dalam ruang Hilbert, evolusi waktu sebagai operator uniter, dan pengukuran fisika sebagai operator swa-adjoin (observabel).
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.10.1 – 5.10.2. Definisi — Ruang Hilbert, Notasi Dirac, &amp; Qubit</div>
+            <p>
+              Sebuah <strong>ruang Hilbert</strong> $\mathcal{H}$ adalah ruang hasil kali dalam atas $\mathbb{C}$ (atau $\mathbb{R}$) yang <em>lengkap</em> terhadap norma terinduksinya (setiap barisan Cauchy di $\mathcal{H}$ konvergen di $\mathcal{H}$). Ruang berdimensi hingga $\mathbb{C}^2$ atau $\mathbb{C}^{2^n}$ dengan hasil kali dalam Hermitian standar selalu merupakan ruang Hilbert.
+            </p>
+            <p>
+              Dalam notasi Dirac, vektor keadaan ditulis sebagai <strong>ket</strong> $|\psi\rangle$ dan vektor dualnya sebagai <strong>bra</strong> $\langle \phi|$, dengan hasil kali dalam $\langle \phi \mid \psi \rangle$. Keadaan murni satu qubit berada pada superposisi linear ternormalisasi:
+            </p>
+            $$
+            |\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |0\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix},\quad |1\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \qquad |\alpha|^2 + |\beta|^2 = 1.
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.10.3 – 5.10.7. Contoh — Superposisi, Gerbang Hadamard, &amp; Observabel Pauli $Z$</div>
+            <ul>
+              <li><strong>Superposisi seragam (5.10.3):</strong> $|\psi\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$ memenuhi $\langle \psi \mid \psi \rangle = 1$, dengan probabilitas pengukuran (aturan Born) $|\langle 0 \mid \psi \rangle|^2 = \frac{1}{2}$ dan $|\langle 1 \mid \psi \rangle|^2 = \frac{1}{2}$.</li>
+              <li><strong>Gerbang Hadamard (5.10.4 – 5.10.5):</strong> gerbang kuantum adalah operator uniter ($U^\dagger U = I$). Matriks Hadamard $H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$ memenuhi $H^\dagger H = H^2 = I$ dan memetakan $|0\rangle \mapsto \frac{|0\rangle+|1\rangle}{\sqrt{2}}$, $|1\rangle \mapsto \frac{|0\rangle-|1\rangle}{\sqrt{2}}$.</li>
+              <li><strong>Observabel Pauli $Z$ (5.10.6 – 5.10.7):</strong> operator swa-adjoin $Z = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$ memiliki nilai eigen real $+1, -1$ dan nilai harap $\langle Z \rangle = \langle \psi \mid Z \mid \psi \rangle = |\alpha|^2 - |\beta|^2 \in \mathbb{R}$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">5.10.8 – 5.10.9. Keterjeratan (Entanglement) &amp; Keadaan Bell</div>
+            <p>
+              Sistem multi-qubit menempati ruang hasil kali tensor $\mathcal{H}_1 \otimes \cdots \otimes \mathcal{H}_n$. Keadaan yang tidak dapat difaktorkan menjadi $|\phi\rangle \otimes |\psi\rangle$ disebut <strong>terjerat</strong> (<em>entangled</em>). Empat <strong>keadaan Bell</strong> terjerat maksimum membentuk basis ortonormal bagi $\mathbb{C}^2 \otimes \mathbb{C}^2 \cong \mathbb{C}^4$:
+            </p>
+            $$
+            |\Phi^\pm\rangle = \frac{1}{\sqrt{2}}\big(|00\rangle \pm |11\rangle\big), \qquad
+            |\Psi^\pm\rangle = \frac{1}{\sqrt{2}}\big(|01\rangle \pm |10\rangle\big).
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">5.10.10 – 5.10.12. Rangkaian Bell &amp; Dekomposisi Schmidt</div>
+            <p>
+              Menerapkan $(H \otimes I)$ pada $|00\rangle$ menghasilkan $\frac{1}{\sqrt{2}}(|00\rangle + |10\rangle)$, lalu gerbang $\operatorname{CNOT} = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{pmatrix}$ menghasilkan keadaan Bell terjerat $|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$.
+            </p>
+            <p>
+              Berdasarkan <strong>Dekomposisi Schmidt</strong>, setiap keadaan murni $|\psi\rangle \in \mathcal{H}_A \otimes \mathcal{H}_B$ dapat ditulis sebagai $|\psi\rangle = \sum_{i=1}^r \lambda_i |u_i\rangle \otimes |v_i\rangle$ dengan $\lambda_i &gt; 0$ dan $\{|u_i\rangle\}, \{|v_i\rangle\}$ ortonormal; keadaan terpisah $\iff r = 1$, dan terjerat $\iff r &gt; 1$. Untuk $|\Phi^+\rangle$, matriks koefisiennya $C = \frac{1}{\sqrt{2}}I_2$ memiliki dua nilai singular tak-nol ($r = 2 \implies$ terjerat), sedangkan $|0\rangle \otimes |+\rangle$ memiliki matriks $\begin{pmatrix} 1/\sqrt{2} &amp; 1/\sqrt{2} \\ 0 &amp; 0 \end{pmatrix}$ ber-rank $r = 1$ (terpisah).
+            </p>
+          </div>
+        </section>
+
+        <!-- Navigasi Antar Bab -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-4-pemetaan-multilinear.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 04: Pemetaan Multilinear</span>
+          </a>
+          <a href="bab-6-riwayat-operator-linier.html" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Bab Selanjutnya →</span>
+            <span class="chapter-nav-title">Bab 06: Riwayat Operator Linier</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

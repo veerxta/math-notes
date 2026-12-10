@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 2: Transformasi Linier — Pemetaan antar ruang vektor, kernel &amp; image, representasi matriks, koset &amp; ruang hasil bagi, geometri afin, isomorfisma, ekuivalensi, jumlah langsung, proyeksi, dan aplikasi nyata.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 2: Transformasi Linier — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link active" aria-current="page">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#pemetaan-antar-ruang" class="nav-link"><span>§2.1</span><span>Pemetaan Antar Ruang</span></a></li>
+          <li><a href="#representasi-matriks" class="nav-link"><span>§2.2</span><span>Representasi Matriks</span></a></li>
+          <li><a href="#koset-hasil-bagi" class="nav-link"><span>§2.3</span><span>Koset &amp; Ruang Hasil Bagi</span></a></li>
+          <li><a href="#himpunan-pemetaan-afin" class="nav-link"><span>§2.4</span><span>Himpunan &amp; Pemetaan Afin</span></a></li>
+          <li><a href="#isomorfisma-rank" class="nav-link"><span>§2.5</span><span>Isomorfisma &amp; Rank</span></a></li>
+          <li><a href="#ekuivalensi-similaritas" class="nav-link"><span>§2.6</span><span>Ekuivalensi &amp; Similaritas</span></a></li>
+          <li><a href="#penjumlahan-proyeksi" class="nav-link"><span>§2.7</span><span>Jumlah Langsung &amp; Proyeksi</span></a></li>
+          <li><a href="#aplikasi-nyata" class="nav-link"><span>§2.8</span><span>Aplikasi Nyata</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 2: Transformasi Linier
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 2: Transformasi Linier</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 02</span>
+          <h1>2. Transformasi Linier</h1>
+          <p class="page-subtitle">
+            Pemetaan antar ruang vektor yang mempertahankan operasi linearitas: kernel &amp; image, Teorema Rank–Nulitas, representasi matriks, ruang hasil bagi, geometri afin, isomorfisma &amp; $\mathbb{F}$-aljabar, ekuivalensi &amp; similaritas, jumlah langsung &amp; proyeksi, serta penerapan dalam grafika, ekonomi dinamis, dan kompresi citra.
+          </p>
+        </header>
+
+        <div class="math-box note">
+          <span class="math-box-title">Gambaran Umum: Transformasi Linier</span>
+          <p>
+            Setelah mempelajari struktur ruang vektor (subruang, kombinasi linier, kebebasan linier, basis, dan dimensi), langkah berikutnya adalah memahami bagaimana vektor-vektor dari satu ruang dipetakan ke ruang lain sambil mempertahankan operasi penjumlahan vektor dan perkalian skalar. Transformasi linier menciptakan dua subruang fundamental — <strong>kernel</strong> dan <strong>image (range)</strong> — yang menjadi kunci untuk memahami injektivitas, surjektivitas, serta jembatan aljabar menuju representasi matriks.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             SUB-BAB 2.1: MEMAHAMI PEMETAAN ANTAR RUANG VEKTOR
+             ================================================================ -->
+        <section id="pemetaan-antar-ruang" aria-labelledby="heading-2-1">
+          <h2 id="heading-2-1">2.1 Memahami Pemetaan Antar Ruang Vektor</h2>
+
+          <h3>2.1.1 Definisi Transformasi Linier</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.1.1 (Transformasi Linier, Isomorfisma, &amp; Automorfisma)</span>
+            <p>
+              Misalkan $V$ dan $W$ adalah ruang vektor atas lapangan $F$. Sebuah fungsi $T: V \to W$ disebut <strong>transformasi linier</strong> (atau <strong>operator linier</strong> jika $V = W$) jika untuk setiap vektor $\mathbf{u}, \mathbf{v} \in V$ dan setiap skalar $c \in F$, berlaku:
+            </p>
+            <ol>
+              <li><strong>Aditivitas:</strong> $T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$.</li>
+              <li><strong>Homogenitas:</strong> $T(c\mathbf{u}) = cT(\mathbf{u})$.</li>
+            </ol>
+            <p>Kedua sifat tersebut sering digabung menjadi satu kondisi tunggal:</p>
+            $$\boxed{T(c\mathbf{u} + d\mathbf{v}) = cT(\mathbf{u}) + dT(\mathbf{v})}$$
+            <p>
+              untuk setiap $\mathbf{u}, \mathbf{v} \in V$ dan $c, d \in F$. Bila $T$ bijektif, maka $T$ disebut <strong>isomorfisma linier</strong> ($V \cong W$); dan jika sekaligus $V = W$, $T$ disebut <strong>automorfisma linier</strong>.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.1.2 (Transformasi Linier Dasar: Perkalian Matriks).</strong> Misalkan $A$ adalah matriks $m \times n$. Definisikan fungsi $T: \mathbb{R}^n \to \mathbb{R}^m$ sebagai $T(\mathbf{x}) = A\mathbf{x}$ untuk vektor kolom $\mathbf{x} \in \mathbb{R}^n$. Apakah $T$ transformasi linier?
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <ol>
+                <li><strong>Aditivitas:</strong> Untuk $\mathbf{u}, \mathbf{v} \in \mathbb{R}^n$, berdasarkan sifat distributif perkalian matriks:
+                  $$T(\mathbf{u} + \mathbf{v}) = A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v} = T(\mathbf{u}) + T(\mathbf{v}).$$
+                </li>
+                <li><strong>Homogenitas:</strong> Untuk $c \in \mathbb{R}$ dan $\mathbf{u} \in \mathbb{R}^n$:
+                  $$T(c\mathbf{u}) = A(c\mathbf{u}) = c(A\mathbf{u}) = cT(\mathbf{u}).$$
+                </li>
+              </ol>
+              <p>Karena kedua syarat terpenuhi, perkalian matriks $T(\mathbf{x}) = A\mathbf{x}$ adalah <strong>transformasi linier</strong>.</p>
+            </div>
+          </details>
+
+          <p>
+            <strong>Contoh 2.1.3 (Bukan Transformasi Linier: Translasi).</strong> Definisikan $T: \mathbb{R}^2 \to \mathbb{R}^2$ oleh $T(x, y) = (x+1, y)$. Periksa apakah $T$ transformasi linier!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Misalkan $\mathbf{u} = (x_1, y_1)$ dan $\mathbf{v} = (x_2, y_2)$. Maka $\mathbf{u} + \mathbf{v} = (x_1 + x_2, y_1 + y_2)$, sehingga:</p>
+              $$T(\mathbf{u} + \mathbf{v}) = (x_1 + x_2 + 1,\; y_1 + y_2)$$
+              <p>Di sisi lain:</p>
+              $$T(\mathbf{u}) + T(\mathbf{v}) = (x_1 + 1, y_1) + (x_2 + 1, y_2) = (x_1 + x_2 + 2,\; y_1 + y_2)$$
+              <p>Karena $T(\mathbf{u} + \mathbf{v}) \neq T(\mathbf{u}) + T(\mathbf{v})$ (juga $T(0,0) = (1,0) \neq (0,0)$), maka $T$ <strong>bukan transformasi linier</strong>.</p>
+            </div>
+          </details>
+
+          <h3>2.1.4 Sifat-Sifat Dasar Transformasi Linier</h3>
+          <div class="math-box theorem" id="Teorema214">
+            <span class="math-box-title">Teorema 2.1.4 – 2.1.6 (Pemetaan Vektor Nol, Invers Penjumlahan, &amp; Kombinasi Linier)</span>
+            <p>Jika $T: V \to W$ adalah transformasi linier atas lapangan $F$, maka berlaku:</p>
+            <ol>
+              <li><strong>Teorema 2.1.4 (Pemetaan Vektor Nol):</strong> $T(\mathbf{0}_V) = \mathbf{0}_W$.</li>
+              <li><strong>Teorema 2.1.5 (Pemetaan Invers Penjumlahan):</strong> $T(-\mathbf{v}) = -T(\mathbf{v})$ untuk setiap $\mathbf{v} \in V$.</li>
+              <li id="Teorema216"><strong>Teorema 2.1.6 (Transformasi Kombinasi Linier):</strong> Untuk sembarang $\mathbf{v}_1, \dots, \mathbf{v}_k \in V$ dan $c_1, \dots, c_k \in F$:
+                $$T(c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_k \mathbf{v}_k) = c_1 T(\mathbf{v}_1) + c_2 T(\mathbf{v}_2) + \dots + c_k T(\mathbf{v}_k).$$
+              </li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.1.4 – 2.1.6.</span>
+            <ol>
+              <li><strong>Bukti 2.1.4:</strong> Ambil sebarang $\mathbf{v} \in V$. Karena $\mathbf{0}_V = 0 \cdot \mathbf{v}$ dan $T$ homogen:
+                $$T(\mathbf{0}_V) = T(0 \cdot \mathbf{v}) = 0 \cdot T(\mathbf{v}) = \mathbf{0}_W.$$
+              </li>
+              <li><strong>Bukti 2.1.5:</strong> Karena $-\mathbf{v} = (-1) \cdot \mathbf{v}$:
+                $$T(-\mathbf{v}) = T((-1)\cdot \mathbf{v}) = (-1) \cdot T(\mathbf{v}) = -T(\mathbf{v}).$$
+              </li>
+              <li><strong>Bukti 2.1.6 (Induksi Matematika):</strong> Untuk $k = 2$, gabungan aditivitas dan homogenitas langsung memberi $T(c_1\mathbf{v}_1 + c_2\mathbf{v}_2) = c_1T(\mathbf{v}_1) + c_2T(\mathbf{v}_2)$. Asumsikan berlaku untuk $k$ vektor; maka untuk $k+1$ vektor:
+                $$\begin{aligned}
+                T(c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k + c_{k+1}\mathbf{v}_{k+1})
+                &amp;= T(c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k) + T(c_{k+1}\mathbf{v}_{k+1}) \\
+                &amp;= \bigl(c_1T(\mathbf{v}_1) + \dots + c_kT(\mathbf{v}_k)\bigr) + c_{k+1}T(\mathbf{v}_{k+1}).
+                \end{aligned}$$
+              </li>
+            </ol>
+          </div>
+
+          <h3>2.1.7 Kernel, Image, Injektivitas, dan Surjektivitas</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.1.7 (Kernel dan Image / Range)</span>
+            <p>Misalkan $T: V \to W$ adalah transformasi linier:</p>
+            <ul>
+              <li><strong>Inti (Kernel):</strong> dinotasikan $\ker(T)$ atau $\operatorname{Nul}(T)$, adalah himpunan semua vektor di $V$ yang dipetakan ke vektor nol di $W$:
+                $$\ker(T) = \{\mathbf{v} \in V \mid T(\mathbf{v}) = \mathbf{0}_W\} \subseteq V.$$
+              </li>
+              <li><strong>Jangkauan (Image / Range):</strong> dinotasikan $\operatorname{Im}(T)$, $\operatorname{Ran}(T)$, atau $T[V]$, adalah himpunan semua bayangan vektor di $V$:
+                $$\operatorname{Im}(T) = \{T(\mathbf{v}) \mid \mathbf{v} \in V\} \subseteq W.$$
+              </li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem" id="Teorema218">
+            <span class="math-box-title">Teorema 2.1.8 (Kernel, Range, Peta Langsung, dan Prapeta adalah Subruang)</span>
+            <p>Untuk setiap transformasi linier $T: V \to W$ serta subruang $X \le V$ dan subruang $Y \le W$:</p>
+            <ol>
+              <li>$\ker(T)$ adalah subruang dari $V$.</li>
+              <li>$\operatorname{Im}(T)$ adalah subruang dari $W$.</li>
+              <li>$T$ bersifat injektif (satu-satu) jika dan hanya jika $\ker(T) = \{\mathbf{0}_V\}$.</li>
+              <li>$T[X]$ adalah subruang dari $W$.</li>
+              <li>$T^{-1}[Y] = \{\mathbf{v} \in V \mid T(\mathbf{v}) \in Y\}$ adalah subruang dari $V$.</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.1.8.</span>
+            <p><strong>Bagian (1):</strong> $\mathbf{0}_V \in \ker(T)$ karena $T(\mathbf{0}_V) = \mathbf{0}_W$. Jika $\mathbf{u}, \mathbf{v} \in \ker(T)$ dan $c \in F$, maka $T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}) = \mathbf{0}_W + \mathbf{0}_W = \mathbf{0}_W$ dan $T(c\mathbf{u}) = cT(\mathbf{u}) = \mathbf{0}_W$. Jadi $\ker(T) \le V$.</p>
+            <p><strong>Bagian (2):</strong> $\mathbf{0}_W = T(\mathbf{0}_V) \in \operatorname{Im}(T)$. Jika $\mathbf{w}_1 = T(\mathbf{v}_1), \mathbf{w}_2 = T(\mathbf{v}_2) \in \operatorname{Im}(T)$, maka $\mathbf{w}_1 + \mathbf{w}_2 = T(\mathbf{v}_1 + \mathbf{v}_2) \in \operatorname{Im}(T)$ dan $c\mathbf{w}_1 = T(c\mathbf{v}_1) \in \operatorname{Im}(T)$. Jadi $\operatorname{Im}(T) \le W$.</p>
+            <p><strong>Bagian (3):</strong></p>
+            <ul>
+              <li><em>Arah $(\Rightarrow)$:</em> Jika $T$ injektif dan $\mathbf{v} \in \ker(T)$, maka $T(\mathbf{v}) = \mathbf{0}_W = T(\mathbf{0}_V)$, sehingga injektivitas memaksa $\mathbf{v} = \mathbf{0}_V$. Jadi $\ker(T) = \{\mathbf{0}_V\}$.</li>
+              <li><em>Arah $(\Leftarrow)$:</em> Jika $\ker(T) = \{\mathbf{0}_V\}$ dan $T(\mathbf{v}_1) = T(\mathbf{v}_2)$, maka $T(\mathbf{v}_1 - \mathbf{v}_2) = \mathbf{0}_W \implies \mathbf{v}_1 - \mathbf{v}_2 \in \ker(T) \implies \mathbf{v}_1 - \mathbf{v}_2 = \mathbf{0}_V \implies \mathbf{v}_1 = \mathbf{v}_2$.</li>
+            </ul>
+            <p><strong>Bagian (4):</strong> Karena $\mathbf{0}_V \in X$, maka $\mathbf{0}_W = T(\mathbf{0}_V) \in T[X]$. Untuk $\mathbf{u}, \mathbf{v} \in X$ dan $\lambda \in F$, $T(\mathbf{u}) + T(\mathbf{v}) = T(\mathbf{u} + \mathbf{v}) \in T[X]$ dan $\lambda T(\mathbf{v}) = T(\lambda \mathbf{v}) \in T[X]$. Jadi $T[X] \le W$.</p>
+            <p><strong>Bagian (5):</strong> Karena $\mathbf{0}_W \in Y$, maka $T(\mathbf{0}_V) = \mathbf{0}_W \in Y \implies \mathbf{0}_V \in T^{-1}[Y]$. Untuk $\mathbf{v}_1, \mathbf{v}_2 \in T^{-1}[Y]$ dan $\lambda \in F$, $T(\mathbf{v}_1 + \mathbf{v}_2) = T(\mathbf{v}_1) + T(\mathbf{v}_2) \in Y$ dan $T(\lambda\mathbf{v}_1) = \lambda T(\mathbf{v}_1) \in Y$, sehingga $\mathbf{v}_1 + \mathbf{v}_2, \lambda\mathbf{v}_1 \in T^{-1}[Y]$. Jadi $T^{-1}[Y] \le V$.</p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema219">
+            <span class="math-box-title">Teorema 2.1.9 (Kriteria Injektivitas melalui Kebebasan Linier)</span>
+            <p>
+              Suatu transformasi linier $T: V \to W$ bersifat <strong>injektif</strong> jika dan hanya jika bayangan (<em>image</em>) dari setiap himpunan bebas linier di $V$ adalah himpunan bebas linier di $W$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.1.9.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Misalkan $T$ injektif dan $\{\mathbf{v}_1, \dots, \mathbf{v}_k\} \subset V$ bebas linier. Jika $a_1 T(\mathbf{v}_1) + \dots + a_k T(\mathbf{v}_k) = \mathbf{0}_W$, maka $T(a_1\mathbf{v}_1 + \dots + a_k\mathbf{v}_k) = \mathbf{0}_W$. Karena $\ker(T) = \{\mathbf{0}_V\}$, diperoleh $a_1\mathbf{v}_1 + \dots + a_k\mathbf{v}_k = \mathbf{0}_V$. Kebebasan linier $\{\mathbf{v}_i\}$ memaksa $a_1 = \dots = a_k = 0_F$. Jadi $\{T(\mathbf{v}_1), \dots, T(\mathbf{v}_k)\}$ bebas linier.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Andaikan bayangan himpunan bebas linier selalu bebas linier, tetapi $T$ tidak injektif. Maka ada $\mathbf{u} \in \ker(T)$ dengan $\mathbf{u} \neq \mathbf{0}_V$. Himpunan $\{\mathbf{u}\}$ bebas linier, namun $\{T(\mathbf{u})\} = \{\mathbf{0}_W\}$ tidak bebas linier (kontradiksi). Jadi $\ker(T) = \{\mathbf{0}_V\}$ dan $T$ injektif.</p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema2110">
+            <span class="math-box-title">Teorema 2.1.10 (Kriteria Surjektivitas melalui Himpunan Perentang)</span>
+            <p>
+              Suatu transformasi linier $L: V \to W$ bersifat <strong>surjektif</strong> jika dan hanya jika bayangan dari setiap himpunan perentang (<em>spanning set</em>) di domain $V$ merupakan himpunan perentang di kodomain $W$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.1.10.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Misalkan $L$ surjektif dan $S = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ merentang $V$. Untuk sembarang $\mathbf{w} \in W$, terdapat $\mathbf{v} \in V$ dengan $L(\mathbf{v}) = \mathbf{w}$. Tulis $\mathbf{v} = c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k$, maka $\mathbf{w} = L(\mathbf{v}) = c_1 L(\mathbf{v}_1) + \dots + c_k L(\mathbf{v}_k) \in \operatorname{Span}(L(S))$. Jadi $L(S)$ merentang $W$.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Ambil himpunan perentang $S = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ dari $V$. Karena $\operatorname{Span}(L(S)) = W$, setiap $\mathbf{w} \in W$ dapat ditulis sebagai $\mathbf{w} = a_1 L(\mathbf{v}_1) + \dots + a_k L(\mathbf{v}_k) = L(a_1\mathbf{v}_1 + \dots + a_k\mathbf{v}_k)$. Jadi ada $\mathbf{v} \in V$ sehingga $L(\mathbf{v}) = \mathbf{w}$, dan $L$ surjektif.</p>
+          </div>
+
+          <h3>2.1.11 Rank, Nulitas, dan Teorema Dimensi</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.1.11 (Rank dan Nulitas)</span>
+            <p>Untuk transformasi linier $T: V \to W$ dengan $V$ berdimensi hingga:</p>
+            <ul>
+              <li><strong>Nulitas:</strong> $\operatorname{nulitas}(T) = \dim(\ker(T))$.</li>
+              <li><strong>Rank:</strong> $\operatorname{rank}(T) = \dim(\operatorname{Im}(T))$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.1.12 (Teorema Dimensi Rank–Nulitas)</span>
+            <p>Jika $T: V \to W$ adalah transformasi linier dan $V$ adalah ruang vektor berdimensi hingga, maka:</p>
+            $$\boxed{\dim(V) = \operatorname{nulitas}(T) + \operatorname{rank}(T)}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.1.12.</span>
+            <p>
+              Misalkan $\dim(V) = n$ dan $\dim(\ker(T)) = k$. Ambil basis $B_K = \{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ dari $\ker(T)$, lalu perluas menjadi basis $B_V = \{\mathbf{v}_1, \dots, \mathbf{v}_k, \mathbf{v}_{k+1}, \dots, \mathbf{v}_n\}$ bagi $V$. Kita tunjukkan $B_R = \{T(\mathbf{v}_{k+1}), \dots, T(\mathbf{v}_n)\}$ adalah basis bagi $\operatorname{Im}(T)$:
+            </p>
+            <ul>
+              <li><strong>Merentang $\operatorname{Im}(T)$:</strong> Sembarang $\mathbf{w} = T(\mathbf{v}) \in \operatorname{Im}(T)$ dengan $\mathbf{v} = \sum_{i=1}^n c_i\mathbf{v}_i$ memenuhi $T(\mathbf{v}) = \sum_{i=1}^k c_i \mathbf{0}_W + \sum_{i=k+1}^n c_i T(\mathbf{v}_i) = \sum_{i=k+1}^n c_i T(\mathbf{v}_i)$ (Teorema 2.1.6).</li>
+              <li><strong>Bebas linier:</strong> Jika $\sum_{i=k+1}^n d_i T(\mathbf{v}_i) = \mathbf{0}_W$, maka $T(\sum_{i=k+1}^n d_i\mathbf{v}_i) = \mathbf{0}_W$, sehingga $\sum_{i=k+1}^n d_i\mathbf{v}_i \in \ker(T)$ dan dapat ditulis sebagai $\sum_{i=1}^k e_i\mathbf{v}_i$. Akibatnya $-\sum_{i=1}^k e_i\mathbf{v}_i + \sum_{i=k+1}^n d_i\mathbf{v}_i = \mathbf{0}_V$. Karena $B_V$ bebas linier, semua $e_i = 0$ dan $d_{k+1} = \dots = d_n = 0$.</li>
+            </ul>
+            <p>Jadi $\operatorname{rank}(T) = |B_R| = n - k$, dan $\dim(V) = k + (n-k) = \operatorname{nulitas}(T) + \operatorname{rank}(T)$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.1.13 (Menentukan Kernel, Range, Rank, dan Nulitas).</strong> Misalkan $T: \mathbb{R}^3 \to \mathbb{R}^2$ didefinisikan oleh $T(x, y, z) = (x-y, y-z)$. Tentukan basis serta dimensi untuk $\ker(T)$ dan $\operatorname{Im}(T)$, lalu verifikasi Teorema Rank–Nulitas!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>1. Kernel ($\ker(T)$):</strong> Cari $(x,y,z)$ dengan $(x-y, y-z) = (0,0)$:</p>
+              $$\begin{aligned}
+              x - y &amp;= 0 \implies x = y \\
+              y - z &amp;= 0 \implies y = z
+              \end{aligned}$$
+              <p>Jadi $x = y = z$, sehingga $\ker(T) = \{x(1,1,1) \mid x \in \mathbb{R}\} = \operatorname{Span}\{(1,1,1)\}$. Basis $\ker(T)$ adalah $\{(1,1,1)\}$ dan $\operatorname{nulitas}(T) = 1$.</p>
+              <p><strong>2. Range ($\operatorname{Im}(T)$):</strong> Evaluasi pada basis standar $\mathbb{R}^3$:</p>
+              <ul>
+                <li>$T(1,0,0) = (1,0)$, $T(0,1,0) = (-1,1)$, $T(0,0,1) = (0,-1)$.</li>
+                <li>Perhatikan $(0,-1) = -(1,0) - (-1,1)$, sedangkan $\{(1,0), (-1,1)\}$ bebas linier. Jadi basis $\operatorname{Im}(T)$ adalah $\{(1,0), (-1,1)\}$ dan $\operatorname{rank}(T) = 2$.</li>
+              </ul>
+              <p><strong>3. Verifikasi:</strong> $\dim(\mathbb{R}^3) = 3 = 1 + 2 = \operatorname{nulitas}(T) + \operatorname{rank}(T)$.</p>
+            </div>
+          </details>
+
+          <p>
+            <strong>Contoh 2.1.14 (Isomorfisma Linier $\mathbb{R}[t]_2 \cong \mathbb{R}^3$).</strong> Buktikan bahwa pemetaan $L : \mathbb{R}[t]_2 \to \mathbb{R}^3$ yang didefinisikan oleh $L(a + bt + ct^2) = (a, b, c)$ adalah isomorfisma linier!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>1. Linearitas:</strong> Untuk $p(t) = a_1 + b_1 t + c_1 t^2$, $q(t) = a_2 + b_2 t + c_2 t^2$, dan skalar $k \in \mathbb{R}$:</p>
+              $$\begin{aligned}
+              L(p(t) + q(t)) &amp;= L\bigl((a_1+a_2) + (b_1+b_2)t + (c_1+c_2)t^2\bigr) \\
+              &amp;= (a_1+a_2,\; b_1+b_2,\; c_1+c_2) = (a_1,b_1,c_1) + (a_2,b_2,c_2) = L(p(t)) + L(q(t)), \\
+              L(k \cdot p(t)) &amp;= L(ka + kbt + kct^2) = (ka, kb, kc) = k(a,b,c) = kL(p(t)).
+              \end{aligned}$$
+              <p><strong>2. Injektif:</strong> Jika $L(a+bt+ct^2) = (0,0,0)$, maka $a = b = c = 0$, sehingga $p(t) = 0$. Maka $\ker(L) = \{0\}$.</p>
+              <p><strong>3. Surjektif:</strong> Untuk sembarang $(x,y,z) \in \mathbb{R}^3$, terdapat $p(t) = x + yt + zt^2 \in \mathbb{R}[t]_2$ sehingga $L(p(t)) = (x,y,z)$.</p>
+              <p>Jadi $L$ bijektif dan linear, yang berarti $\mathbb{R}[t]_2 \cong \mathbb{R}^3$.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.2: REPRESENTASI MATRIKS DARI TRANSFORMASI LINIER
+             ================================================================ -->
+        <section id="representasi-matriks" aria-labelledby="heading-2-2">
+          <h2 id="heading-2-2">2.2 Representasi Matriks dari Transformasi Linier</h2>
+          <p>
+            Setiap transformasi linier antar ruang vektor berdimensi hingga dapat direpresentasikan secara konkret sebagai sebuah <strong>matriks</strong>, sehingga pemetaan fungsi abstrak berubah menjadi perkalian matriks biasa. Namun, matriks representasi ini bergantung pada <strong>pemilihan basis</strong> pada domain dan kodomain.
+          </p>
+
+          <div class="math-box definition" id="Definisi222">
+            <span class="math-box-title">Definisi 2.2.2 (Matriks Transformasi Linier Relatif terhadap Basis)</span>
+            <p>
+              Misalkan $T: V \to W$ adalah transformasi linier atas lapangan $F$ dengan $\dim(V) = n$ dan $\dim(W) = m$. Misalkan $B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$ adalah basis terurut untuk $V$ dan $C = \{\mathbf{c}_1, \dots, \mathbf{c}_m\}$ adalah basis terurut untuk $W$. <strong>Matriks transformasi linier $T$ relatif terhadap basis $B$ dan $C$</strong>, dinotasikan $[T]_{C \leftarrow B}$ (atau $[T]_B^C$, $[T]_{B,C}$), adalah matriks $m \times n$ yang kolom ke-$j$-nya adalah vektor koordinat $[T(\mathbf{b}_j)]_C$:
+            </p>
+            $$\boxed{[T]_{C \leftarrow B} = \begin{bmatrix} [T(\mathbf{b}_1)]_C &amp; [T(\mathbf{b}_2)]_C &amp; \dots &amp; [T(\mathbf{b}_n)]_C \end{bmatrix}}$$
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.2.3 (Formula Koordinat Transformasi Linier)</span>
+            <p>
+              Diberikan transformasi linier $T: V \to W$ atas lapangan $F$. Jika $\mathbf{v} \in V$ memiliki vektor koordinat $[\mathbf{v}]_B$ relatif terhadap basis $B$, maka vektor koordinat $T(\mathbf{v})$ relatif terhadap basis $C$ dihitung melalui:
+            </p>
+            $$[T(\mathbf{v})]_C = [T]_{C \leftarrow B} [\mathbf{v}]_B$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.2.3.</span>
+            <p>Tulis $\mathbf{v} = k_1\mathbf{b}_1 + \dots + k_n\mathbf{b}_n$, sehingga $[\mathbf{v}]_B = \begin{bmatrix} k_1 &amp; \dots &amp; k_n \end{bmatrix}^T$. Dengan Teorema 2.1.6 dan linearitas pemetaan koordinat $[\cdot]_C$:</p>
+            $$[T(\mathbf{v})]_C = [k_1 T(\mathbf{b}_1) + \dots + k_n T(\mathbf{b}_n)]_C = k_1 [T(\mathbf{b}_1)]_C + \dots + k_n [T(\mathbf{b}_n)]_C = \begin{bmatrix} [T(\mathbf{b}_1)]_C &amp; \dots &amp; [T(\mathbf{b}_n)]_C \end{bmatrix} \begin{bmatrix} k_1 \\ \vdots \\ k_n \end{bmatrix} = [T]_{C \leftarrow B} [\mathbf{v}]_B.$$
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 210" role="img" aria-label="Diagram komutatif representasi matriks transformasi linier">
+              <defs>
+                <marker id="arrow-comm-22" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L8,4 L0,7 z" fill="var(--accent-primary)"/>
+                </marker>
+              </defs>
+              <text x="90" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">V</text>
+              <text x="330" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">W</text>
+              <text x="90" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">Fⁿ</text>
+              <text x="330" y="165" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">Fᵐ</text>
+              <line x1="115" y1="40" x2="302" y2="40" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow-comm-22)"/>
+              <line x1="90" y1="58" x2="90" y2="140" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow-comm-22)"/>
+              <line x1="330" y1="58" x2="330" y2="140" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow-comm-22)"/>
+              <line x1="118" y1="160" x2="300" y2="160" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arrow-comm-22)"/>
+              <text x="210" y="28" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text-primary)">T</text>
+              <text x="68" y="103" text-anchor="end" font-size="13" font-weight="600" fill="var(--text-secondary)">[ · ]_B</text>
+              <text x="350" y="103" text-anchor="start" font-size="13" font-weight="600" fill="var(--text-secondary)">[ · ]_C</text>
+              <text x="210" y="182" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-secondary)">[T]_{C ← B} (atau [T]_B^C)</text>
+            </svg>
+            <figcaption>Gambar 2.1: Diagram komutatif $[T]_B^C \circ [\cdot]_B = [\cdot]_C \circ T$.</figcaption>
+          </figure>
+          <p>
+            Diagram komutatif di atas menggambarkan Definisi 2.2.2: mulai dari kiri atas dengan sebarang elemen di $V$, menempuh jalur $V \to \mathbb{F}^n \to \mathbb{F}^m$ menghasilkan vektor yang sama di $\mathbb{F}^m$ seperti menempuh jalur $V \to W \to \mathbb{F}^m$.
+          </p>
+
+          <p>
+            <strong>Contoh 2.2.4 (Representasi Matriks Refleksi di $\mathbb{R}^2$).</strong> Tentukan matriks $[T]_{E \leftarrow E}$ untuk refleksi terhadap sumbu-$x$, yaitu $T(x, y) = (x, -y)$, relatif terhadap basis standar $E = \{\mathbf{e}_1, \mathbf{e}_2\}$, lalu hitung $[T(\mathbf{v})]_E$ untuk $\mathbf{v} = (2, 3)$.
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <ul>
+                <li>$T(\mathbf{e}_1) = (1, 0) \implies [T(\mathbf{e}_1)]_E = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$.</li>
+                <li>$T(\mathbf{e}_2) = (0, -1) \implies [T(\mathbf{e}_2)]_E = \begin{bmatrix} 0 \\ -1 \end{bmatrix}$.</li>
+              </ul>
+              <p>Sehingga matriks representasinya:</p>
+              $$[T]_{E \leftarrow E} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}, \qquad [T(\mathbf{v})]_E = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 2 \\ -3 \end{bmatrix}.$$
+            </div>
+          </details>
+
+          <p>
+            <strong>Contoh 2.2.5 (Representasi Matriks dengan Basis Berbeda).</strong> Untuk refleksi yang sama $T(x, y) = (x, -y)$, tentukan $[T]_{E \leftarrow B}$ dengan basis domain $B = \{(1, 1), (-1, 1)\}$ dan basis kodomain standar $E$.
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <ul>
+                <li>$T(\mathbf{b}_1) = T(1, 1) = (1, -1) \implies [T(\mathbf{b}_1)]_E = \begin{bmatrix} 1 \\ -1 \end{bmatrix}$.</li>
+                <li>$T(\mathbf{b}_2) = T(-1, 1) = (-1, -1) \implies [T(\mathbf{b}_2)]_E = \begin{bmatrix} -1 \\ -1 \end{bmatrix}$.</li>
+              </ul>
+              $$[T]_{E \leftarrow B} = \begin{bmatrix} 1 &amp; -1 \\ -1 &amp; -1 \end{bmatrix}$$
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.3: KOSET DAN RUANG HASIL BAGI
+             ================================================================ -->
+        <section id="koset-hasil-bagi" aria-labelledby="heading-2-3">
+          <h2 id="heading-2-3">2.3 Koset dan Ruang Hasil Bagi</h2>
+          <p>
+            Bagian ini menunjukkan bahwa setiap subruang dari suatu ruang vektor $V$ merupakan kernel dari suatu transformasi linier yang didefinisikan pada $V$. Fondasinya adalah konsep <strong>koset ruang vektor</strong> dan <strong>ruang hasil bagi</strong> (<em>quotient space</em>).
+          </p>
+
+          <div class="math-box definition" id="Definisi232">
+            <span class="math-box-title">Definisi 2.3.2 (Koset-$W$)</span>
+            <p>
+              Misalkan $V$ adalah ruang vektor atas lapangan $F$ dengan subruang $W$. Suatu <strong>koset-$W$</strong> adalah himpunan berbentuk:
+            </p>
+            $$\mathbf{v} + W = \{ \mathbf{v} + \mathbf{w} \mid \mathbf{w} \in W \}$$
+            <p>di mana $\mathbf{v}$ adalah sembarang vektor dalam $V$.</p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 280" role="img" aria-label="Gambar 2.3.1: Koset-koset dari W = Span{(1,1)} di R^2">
+              <defs>
+                <marker id="axis-arrow-23" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="var(--text-secondary)"/>
+                </marker>
+              </defs>
+              <!-- Sumbu -->
+              <line x1="30" y1="140" x2="390" y2="140" stroke="var(--text-secondary)" stroke-width="1.3" marker-end="url(#axis-arrow-23)"/>
+              <line x1="210" y1="260" x2="210" y2="20" stroke="var(--text-secondary)" stroke-width="1.3" marker-end="url(#axis-arrow-23)"/>
+              <text x="394" y="144" font-size="12" fill="var(--text-secondary)">x</text>
+              <text x="216" y="24" font-size="12" fill="var(--text-secondary)">y</text>
+
+              <!-- Garis W: y = x (skala 35px per unit, origin (210,140)) -->
+              <line x1="100" y1="250" x2="320" y2="30" stroke="var(--accent-primary)" stroke-width="2.2"/>
+              <text x="315" y="45" font-size="12" font-weight="700" fill="var(--accent-primary)">W = (1,1) + W</text>
+
+              <!-- Koset (-2,1) + W: y = x + 3 -> (-2,1) at (140, 105) -->
+              <line x1="55" y1="190" x2="215" y2="30" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <circle cx="140" cy="105" r="4" fill="#0d9488"/>
+              <text x="128" y="96" text-anchor="end" font-size="11.5" fill="#0d9488">(-2, 1) + W</text>
+
+              <!-- Koset (1,-1) + W: y = x - 2 -> (1,-1) at (245, 175) -->
+              <line x1="170" y1="250" x2="365" y2="55" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6,4"/>
+              <circle cx="245" cy="175" r="4" fill="#7c3aed"/>
+              <text x="253" y="188" font-size="11.5" fill="#7c3aed">(1, -1) + W</text>
+
+              <!-- Titik (1,1) dan Origin -->
+              <line x1="210" y1="140" x2="245" y2="105" stroke="var(--text-primary)" stroke-width="1.6" stroke-dasharray="3,2"/>
+              <circle cx="245" cy="105" r="3.5" fill="var(--accent-primary)"/>
+              <text x="252" y="108" font-size="11" fill="var(--text-primary)">(1, 1)</text>
+              <circle cx="210" cy="140" r="3.5" fill="var(--text-primary)"/>
+              <text x="202" y="154" text-anchor="end" font-size="11" fill="var(--text-primary)">0</text>
+            </svg>
+            <figcaption>Gambar 2.3.1: Koset-koset dari $W = \operatorname{Span}\{(1,1)\} \subseteq \mathbb{R}^2$ membentuk kumpulan garis sejajar bergradien $1$ di bidang $xy$.</figcaption>
+          </figure>
+
+          <p id="Contoh233">
+            <strong>Contoh 2.3.3 (Koset Garis Sejajar di $\mathbb{R}^2$).</strong> Misalkan $W = \operatorname{Span}\{(1, 1)\} \subseteq \mathbb{R}^2$ (garis $y = x$). Deskripsikan semua koset-$W$ di $\mathbb{R}^2$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Untuk sebarang $(a, b) \in \mathbb{R}^2$:</p>
+              $$(a, b) + W = (a, b) + \{(t, t) \mid t \in \mathbb{R}\} = \{(t + a, t + b) \mid t \in \mathbb{R}\}.$$
+              <p>Ini identik dengan garis $y = x + (b - a)$. Sebaliknya, sembarang garis bergradien $1$, yaitu $L : y = x + b$, dapat ditulis sebagai $L = \{(t, t+b) \mid t \in \mathbb{R}\} = (0, b) + W$. Jadi koset-koset $W$ tepat merupakan seluruh garis sejajar bergradien $1$ di $\mathbb{R}^2$.</p>
+            </div>
+          </details>
+
+          <div class="math-box theorem" id="Teorema234">
+            <span class="math-box-title">Teorema 2.3.4 (Partisi oleh Koset)</span>
+            <p>Misalkan $V$ ruang vektor dengan subruang $W$. Jika $\mathbf{v}, \mathbf{x} \in V$, maka pernyataan berikut saling ekuivalen:</p>
+            <ol type="a">
+              <li>$\mathbf{v} \in \mathbf{x} + W$;</li>
+              <li>$\mathbf{v} - \mathbf{x} \in W$;</li>
+              <li>$\mathbf{x} - \mathbf{v} \in W$;</li>
+              <li>$\mathbf{x} \in \mathbf{v} + W$;</li>
+              <li>$\mathbf{v} + W = \mathbf{x} + W$.</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.3.4.</span>
+            <ul>
+              <li>$(a) \implies (b)$: $\mathbf{v} \in \mathbf{x} + W \implies \mathbf{v} = \mathbf{x} + \mathbf{w}$ untuk suatu $\mathbf{w} \in W \implies \mathbf{v} - \mathbf{x} = \mathbf{w} \in W$.</li>
+              <li>$(b) \implies (c)$: Karena $W$ subruang, $\mathbf{v} - \mathbf{x} \in W \implies -(\mathbf{v} - \mathbf{x}) = \mathbf{x} - \mathbf{v} \in W$.</li>
+              <li>$(c) \implies (d)$: Jika $\mathbf{x} - \mathbf{v} = \mathbf{w} \in W$, maka $\mathbf{x} = \mathbf{v} + \mathbf{w} \in \mathbf{v} + W$.</li>
+              <li>$(d) \implies (e)$: Misalkan $\mathbf{x} = \mathbf{v} + \mathbf{w}_1$ ($\mathbf{w}_1 \in W$). Maka untuk tiap $\mathbf{w}_2 \in W$, $\mathbf{x} + \mathbf{w}_2 = \mathbf{v} + (\mathbf{w}_1 + \mathbf{w}_2) \in \mathbf{v} + W$, sehingga $\mathbf{x} + W \subseteq \mathbf{v} + W$. Dengan menukar peran $\mathbf{v}$ dan $\mathbf{x}$ diperoleh $\mathbf{v} + W \subseteq \mathbf{x} + W$, jadi $\mathbf{v} + W = \mathbf{x} + W$.</li>
+              <li>$(e) \implies (a)$: Jika $\mathbf{v} + W = \mathbf{x} + W$, maka untuk $\mathbf{0} \in W$ terdapat $\mathbf{w}_2 \in W$ sehingga $\mathbf{v} + \mathbf{0} = \mathbf{x} + \mathbf{w}_2 \in \mathbf{x} + W$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan: Representatif Koset &amp; Himpunan $V/W$</span>
+            <p>
+              Setiap elemen $\mathbf{x} \in \mathbf{v} + W$ disebut <strong>representatif koset</strong>. Sebuah koset dapat memiliki banyak representatif (misalnya $(0,3), (1,4), (-1,2)$ semuanya mewakili garis $y = x + 3$). Himpunan semua koset-$W$ dalam $V$ dilambangkan dengan $\boxed{V/W}$.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.3.5 (Partisi Koset pada $V = \mathbb{F}_2^3$ atas $\mathbb{F}_2$).</strong> Diberikan $W = \operatorname{Span}\{(1, 1, 1)\} = \{(0,0,0), (1,1,1)\}$. Tentukan semua koset dalam $V/W$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Karena koset mempartisi 8 elemen $\mathbb{F}_2^3$ ke dalam bagian-bagian berukuran 2 yang saling asing, diperoleh 4 koset:</p>
+              <ul>
+                <li>$W = (0,0,0) + W = (1,1,1) + W = \{(0,0,0), (1,1,1)\}$</li>
+                <li>$(1,0,0) + W = (0,1,1) + W = \{(1,0,0), (0,1,1)\}$</li>
+                <li>$(0,1,0) + W = (1,0,1) + W = \{(0,1,0), (1,0,1)\}$</li>
+                <li>$(0,0,1) + W = (1,1,0) + W = \{(0,0,1), (1,1,0)\}$</li>
+              </ul>
+            </div>
+          </details>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.3.6 ($V/W$ adalah Ruang Vektor)</span>
+            <p>
+              Jika $V$ ruang vektor atas lapangan $F$ dengan subruang $W$, maka $V/W$ adalah ruang vektor dengan operasi penjumlahan dan perkalian skalar:
+            </p>
+            $$(\mathbf{v}_1 + W) + (\mathbf{v}_2 + W) := (\mathbf{v}_1 + \mathbf{v}_2) + W, \qquad c(\mathbf{v} + W) := c\mathbf{v} + W$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.3.6.</span>
+            <p><strong>1. Terdefinisi dengan baik (<em>well-defined</em>):</strong> Misalkan $\mathbf{v}_i + W = \mathbf{x}_i + W$ ($i = 1, 2$). Menurut Teorema 2.3.4, $\mathbf{v}_i - \mathbf{x}_i \in W$. Karena $W$ subruang:</p>
+            <ul>
+              <li>$(\mathbf{v}_1 + \mathbf{v}_2) - (\mathbf{x}_1 + \mathbf{x}_2) = (\mathbf{v}_1 - \mathbf{x}_1) + (\mathbf{v}_2 - \mathbf{x}_2) \in W \implies (\mathbf{v}_1 + \mathbf{v}_2) + W = (\mathbf{x}_1 + \mathbf{x}_2) + W$.</li>
+              <li>Untuk $c \in F$: $c\mathbf{v}_1 - c\mathbf{x}_1 = c(\mathbf{v}_1 - \mathbf{x}_1) \in W \implies c\mathbf{v}_1 + W = c\mathbf{x}_1 + W$.</li>
+            </ul>
+            <p><strong>2. Aksioma ruang vektor:</strong> Vektor nol di $V/W$ adalah $W$ karena $(\mathbf{v} + W) + W = \mathbf{v} + W$, dan invers penjumlahannya adalah $-\mathbf{v} + W$. Aksioma lainnya diwarisi langsung dari $V$ melalui wakil koset.</p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.3.7 (Ruang Hasil Bagi / Quotient Space $V/W$)</span>
+            <p>
+              <strong>Ruang hasil bagi</strong> dari $V$ oleh $W$ adalah ruang vektor $V/W$ (dibaca <em>"$V \bmod W$"</em>) dengan operasi penjumlahan dan perkalian skalar yang diinduksi melalui wakil-wakil koset.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.3.8 &amp; 2.3.9 (Identifikasi Ruang Hasil Bagi).</strong> (a) Jika $V = \mathbb{C}$ atas $\mathbb{R}$ dan $W = \mathbb{R}$, nyatakan bentuk $V/W$. (b) Untuk $W = \operatorname{Span}\{(1,1)\} \subseteq \mathbb{R}^2$, identifikasikan $V/W$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>(a)</strong> Untuk $z = a + ib \in \mathbb{C}$, karena $a \in W = \mathbb{R}$, maka $a + W = W$, sehingga $z + W = ib + W$. Dengan demikian $V/W = \{W\} \cup \{ib + W \mid b \in \mathbb{R}, b \neq 0\}$, yang berkorespondensi langsung dengan sumbu imajiner (atau $\mathbb{R}$).</p>
+              <p><strong>(b)</strong> Setiap garis di $\mathbb{R}^2$ bergradien $1$ ditentukan secara tunggal oleh titik potong sumbu-$y$-nya, sehingga $V/W$ dapat diidentifikasi dengan $\mathbb{R}$.</p>
+            </div>
+          </details>
+
+          <div class="math-box theorem" id="Teorema2310">
+            <span class="math-box-title">Teorema 2.3.10 (Dimensi Ruang Hasil Bagi $\dim(V/W)$)</span>
+            <p>Misalkan $V$ adalah ruang vektor berdimensi hingga dengan subruang $W$. Jika $\dim(V) = n$ dan $\dim(W) = k$, maka:</p>
+            $$\boxed{\dim(V/W) = n - k}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.3.10.</span>
+            <p>
+              Ambil basis $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$ bagi $W$ dan perluas menjadi basis $\{\mathbf{w}_1, \dots, \mathbf{w}_k, \mathbf{v}_{k+1}, \dots, \mathbf{v}_n\}$ bagi $V$. Kita tunjukkan $B_{V/W} = \{\mathbf{v}_{k+1} + W, \dots, \mathbf{v}_n + W\}$ adalah basis bagi $V/W$:
+            </p>
+            <ul>
+              <li><strong>Bebas linier:</strong> Jika $\sum_{i=k+1}^n c_i(\mathbf{v}_i + W) = W$, maka $\sum_{i=k+1}^n c_i\mathbf{v}_i \in W$, sehingga dapat ditulis sebagai $\sum_{j=1}^k d_j \mathbf{w}_j$. Kebebasan linier basis $V$ memaksa $c_{k+1} = \dots = c_n = 0$.</li>
+              <li><strong>Merentang $V/W$:</strong> Sembarang $\mathbf{v} + W \in V/W$ dengan $\mathbf{v} = \sum_{j=1}^k d_j\mathbf{w}_j + \sum_{i=k+1}^n d_i\mathbf{v}_i$ memenuhi $\mathbf{v} + W = \sum_{i=k+1}^n d_i(\mathbf{v}_i + W)$ karena $\sum_{j=1}^k d_j\mathbf{w}_j \in W$.</li>
+            </ul>
+            <p>Banyaknya elemen basis $B_{V/W}$ adalah $n - k$, jadi $\dim(V/W) = n - k$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.3.11 (Interpretasi Geometris $\dim(V/W)$ di $\mathbb{R}^3$).</strong> Diberikan $V = \mathbb{R}^3$ dan $W = \{(x, y, 0)^T \mid x, y \in \mathbb{R}\}$. Tentukan basis $W$, $\dim(V/W)$, basis $V/W$, serta interpretasi geometrisnya!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Basis $W$ adalah $\{\mathbf{w}_1 = (1,0,0)^T, \mathbf{w}_2 = (0,1,0)^T\}$, sehingga $\dim(W) = 2$. Menurut Teorema 2.3.10, $\dim(V/W) = 3 - 2 = 1$. Ambil $\mathbf{v}_3 = (0,0,1)^T \notin W$; maka $\{\mathbf{v}_3 + W\}$ adalah basis $V/W$, dan setiap koset berbentuk $c(\mathbf{v}_3 + W)$ (bidang sejajar $xy$ pada ketinggian $z = c$).</p>
+            </div>
+          </details>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 250" role="img" aria-label="Gambar 2.3.2: Interpretasi Geometri Contoh 2.3.11 di R^3">
+              <defs>
+                <marker id="arr-3d-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="#2563eb"/>
+                </marker>
+                <marker id="arr-3d-green" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="#0d9488"/>
+                </marker>
+                <marker id="arr-3d-red" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="#dc2626"/>
+                </marker>
+              </defs>
+              <!-- Bidang W (bidang xy) -->
+              <polygon points="105,130 330,130 280,210 55,210" fill="var(--def-bg)" stroke="var(--def-border)" stroke-width="1.5"/>
+              <text x="315" y="150" text-anchor="end" font-size="12" font-weight="700" fill="var(--def-title)">W (bidang xy)</text>
+              <!-- Sumbu z -->
+              <line x1="190" y1="170" x2="190" y2="35" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="197" y="42" font-size="11.5" fill="var(--text-secondary)">z</text>
+              <!-- Vektor w1, w2, v3 -->
+              <line x1="190" y1="170" x2="145" y2="196" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-3d-blue)"/>
+              <text x="132" y="200" font-size="12" font-weight="700" fill="#2563eb">w₁</text>
+              <line x1="190" y1="170" x2="265" y2="170" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-3d-green)"/>
+              <text x="272" y="174" font-size="12" font-weight="700" fill="#0d9488">w₂</text>
+              <line x1="190" y1="170" x2="190" y2="75" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-3d-red)"/>
+              <text x="200" y="82" font-size="12" font-weight="700" fill="#dc2626">v₃ = (0,0,1)</text>
+              <circle cx="190" cy="170" r="3.5" fill="var(--text-primary)"/>
+            </svg>
+            <figcaption>Gambar 2.3.2: Bidang $W$ (bidang-$xy$) dengan basis $\{\mathbf{w}_1, \mathbf{w}_2\}$, dan vektor $\mathbf{v}_3$ di luar $W$ yang mewakili arah ruang hasil bagi $V/W$.</figcaption>
+          </figure>
+
+          <div class="math-box theorem" id="Teorema2312">
+            <span class="math-box-title">Teorema 2.3.12 (Setiap Subruang adalah Kernel Pemetaan Kanonik)</span>
+            <p>Setiap subruang $W$ dari ruang vektor $V$ adalah kernel dari suatu transformasi linier pada $V$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.3.12.</span>
+            <p>Definisikan <strong>pemetaan kanonik</strong> $T : V \to V/W$ oleh $T(\mathbf{v}) = \mathbf{v} + W$. Untuk $\mathbf{v}_1, \mathbf{v}_2 \in V$ dan $c \in F$:</p>
+            $$T(c\mathbf{v}_1 + \mathbf{v}_2) = (c\mathbf{v}_1 + \mathbf{v}_2) + W = (c\mathbf{v}_1 + W) + (\mathbf{v}_2 + W) = cT(\mathbf{v}_1) + T(\mathbf{v}_2).$$
+            <p>Elemen nol di $V/W$ adalah $W$, dan $T(\mathbf{v}) = \mathbf{v} + W = W \iff \mathbf{v} \in W$. Jadi $W = \ker(T)$.</p>
+          </div>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan: Pemetaan Terinduksi pada Ruang Hasil Bagi</span>
+            <p>
+              Suatu pemetaan dikatakan <strong>kanonik</strong> bila definisinya tidak bergantung pada pemilihan basis. Jika $T : V \to X$ transformasi linier dan $W \le V$, maka $T[\mathbf{v} + W] = T(\mathbf{v}) + T[W]$ (dengan $T[W] \le X$ berdasarkan Teorema 2.1.8). Pemetaan terinduksi $\widetilde{T} : V/W \to X/T[W]$ yang didefinisikan oleh $\widetilde{T}(\mathbf{v} + W) := T(\mathbf{v}) + T[W]$ terdefinisi dengan baik dan merupakan transformasi linier.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.3.13 (Subruang $T$-Invarian)</span>
+            <p>
+              Misalkan $T$ adalah operator linier pada ruang vektor $V$. Suatu subruang $W \subseteq V$ disebut <strong>$T$-invarian</strong> jika $T[W] \subseteq W$.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.3.14:</strong> Untuk operator linier $T : V \to V$, kernel $\ker(T)$ selalu $T$-invarian karena $T[\ker(T)] = \{\mathbf{0}_V\} \subseteq \ker(T)$. Demikian pula image $T[V]$ bersifat $T$-invarian.
+          </p>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.3.15 (Operator Terinduksi pada $V/W$)</span>
+            <p>
+              Misalkan $T \in \mathcal{L}(V)$ dan $W$ subruang dari $V$. Pemetaan $\widetilde{T}(\mathbf{v} + W) := T(\mathbf{v}) + W$ adalah operator linier yang terdefinisi dengan baik pada $V/W$ jika dan hanya jika $W$ adalah subruang $T$-invarian.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.3.15.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Jika $\widetilde{T}$ terdefinisi dengan baik, ambil $\mathbf{w} \in W$. Karena $\mathbf{w} + W = \mathbf{0} + W$, maka $T(\mathbf{w}) + W = \widetilde{T}(\mathbf{w} + W) = \widetilde{T}(\mathbf{0} + W) = T(\mathbf{0}) + W = W$, sehingga $T(\mathbf{w}) \in W$. Jadi $T[W] \subseteq W$.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Misalkan $T[W] \subseteq W$. Jika $\mathbf{v}_1 + W = \mathbf{v}_2 + W$, maka $\mathbf{v}_1 - \mathbf{v}_2 \in W \implies T(\mathbf{v}_1) - T(\mathbf{v}_2) = T(\mathbf{v}_1 - \mathbf{v}_2) \in W \implies T(\mathbf{v}_1) + W = T(\mathbf{v}_2) + W$. Jadi $\widetilde{T}$ <em>well-defined</em>. Linearitasnya mengikuti langsung: $\widetilde{T}(c_1(\mathbf{v}_1 + W) + c_2(\mathbf{v}_2 + W)) = T(c_1\mathbf{v}_1 + c_2\mathbf{v}_2) + W = c_1\widetilde{T}(\mathbf{v}_1 + W) + c_2\widetilde{T}(\mathbf{v}_2 + W)$.</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.4: HIMPUNAN DAN PEMETAAN AFIN
+             ================================================================ -->
+        <section id="himpunan-pemetaan-afin" aria-labelledby="heading-2-4">
+          <h2 id="heading-2-4">2.4 Himpunan dan Pemetaan Afin</h2>
+          <p>
+            Garis yang tidak melalui titik asal bukan merupakan subruang vektor, tetapi tetap dapat dianalisis dengan aljabar linier melalui sudut pandang koset sebagai objek <strong>geometri afin</strong> (<em>affine geometry</em>).
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.4.2 &amp; 2.4.3 (Himpunan Afin &amp; Geometri Afin)</span>
+            <p>
+              Sebuah <strong>himpunan afin</strong> dalam ruang vektor $V$ adalah koset dari sembarang subruang $W \le V$, dan dimensinya didefinisikan sebagai $\dim(W)$:
+            </p>
+            <ul>
+              <li><strong>$k$-ruang:</strong> himpunan afin berdimensi $k$ ($0$-ruang = <em>titik</em>, $1$-ruang = <em>garis</em>, $2$-ruang = <em>bidang</em>).</li>
+              <li><strong>Geometri afin</strong> yang terkait dengan $V$ adalah koleksi semua himpunan afin dalam $V$ beserta relasi persinggungannya (<em>incidence</em>: dua himpunan afin saling beririsan tak kosong).</li>
+              <li>Setiap vektor tak nol dalam subruang dasar $W$ disebut <strong>vektor arah</strong> dari himpunan afin $\alpha$. Untuk dua titik $\mathbf{v}, \mathbf{w} \in \alpha$, selisihnya $\mathbf{v} - \mathbf{w} \in W$ adalah vektor arah bagi $\alpha$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <span class="math-box-title">Komentar: Kesejajaran &amp; Geometri Afin atas Lapangan Berhingga</span>
+            <p>
+              Dua koset berbeda dari subruang $W$ yang sama tidak beririsan dan memiliki arah yang sama, sehingga keduanya disebut <strong>sejajar</strong>. Berbeda dari geometri Euklides klasik atas $\mathbb{R}$, pada lapangan berhingga sebuah garis afin hanya memiliki sejumlah berhingga titik—misalnya pada $\mathbb{F}_3^2$, garis-garis sejajar masing-masing hanya memuat $3$ titik.
+            </p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 320 230" role="img" aria-label="Gambar 2.4.1: Tiga garis sejajar dalam F_3^2">
+              <!-- Sumbu bantu -->
+              <line x1="65" y1="185" x2="275" y2="185" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4,3"/>
+              <line x1="80" y1="200" x2="80" y2="25" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4,3"/>
+              <!-- Label 0, 1, 2 -->
+              <text x="80" y="205" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">0</text>
+              <text x="160" y="205" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">1</text>
+              <text x="240" y="205" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">2</text>
+              <text x="65" y="189" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">0</text>
+              <text x="65" y="119" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">1</text>
+              <text x="65" y="49" text-anchor="end" font-size="11.5" fill="var(--text-secondary)">2</text>
+              <!-- Garis 1 (hitam/primary): (0,0), (1,2), (2,1) -->
+              <circle cx="80" cy="185" r="6" fill="var(--text-primary)"/>
+              <circle cx="160" cy="45" r="6" fill="var(--text-primary)"/>
+              <circle cx="240" cy="115" r="6" fill="var(--text-primary)"/>
+              <!-- Garis 2 (aksen biru/teal): (1,0), (0,1), (2,2) -->
+              <circle cx="160" cy="185" r="6" fill="var(--accent-primary)"/>
+              <circle cx="80" cy="115" r="6" fill="var(--accent-primary)"/>
+              <circle cx="240" cy="45" r="6" fill="var(--accent-primary)"/>
+              <!-- Garis 3 (lingkaran berlubang): (0,2), (2,0), (1,1) -->
+              <circle cx="80" cy="45" r="6" fill="var(--bg-elevated)" stroke="var(--text-primary)" stroke-width="2"/>
+              <circle cx="240" cy="185" r="6" fill="var(--bg-elevated)" stroke="var(--text-primary)" stroke-width="2"/>
+              <circle cx="160" cy="115" r="6" fill="var(--bg-elevated)" stroke="var(--text-primary)" stroke-width="2"/>
+            </svg>
+            <figcaption>Gambar 2.4.1: Tiga kelas garis sejajar (masing-masing beranggotakan 3 titik) dalam bidang afin $\mathbb{F}_3^2$: subruang dasar (titik penuh), koset 1 (titik biru), dan koset 2 (lingkaran berongga).</figcaption>
+          </figure>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.4.4 &amp; 2.4.5 (Aksioma Insidensi Garis dalam Ruang Vektor)</span>
+            <ol>
+              <li><strong>Teorema 2.4.4:</strong> Dua titik berbeda dalam ruang vektor mana pun menentukan tepat satu garis afin.</li>
+              <li><strong>Teorema 2.4.5:</strong> Dua garis berbeda dalam ruang vektor akan berpotongan tepat di satu titik, <em>atau</em> tidak berpotongan sama sekali (sejajar/bersilangan).</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.4.4 &amp; 2.4.5.</span>
+            <p><strong>Bukti 2.4.4:</strong> Untuk $\mathbf{v} \neq \mathbf{w}$, $\mathbf{x} = \mathbf{v} - \mathbf{w} \neq \mathbf{0}$, sehingga $\ell = \mathbf{v} + \operatorname{Span}\{\mathbf{x}\}$ adalah garis ($1$-ruang) yang memuat $\mathbf{v}$ dan $\mathbf{w} = \mathbf{v} - \mathbf{x}$. Jika ada garis lain $\ell' = \mathbf{v} + \operatorname{Span}\{\mathbf{y}\} = \mathbf{w} + \operatorname{Span}\{\mathbf{y}\}$ yang melalui keduanya, maka $\mathbf{v} - \mathbf{w} \in \operatorname{Span}\{\mathbf{y}\} \setminus \{\mathbf{0}\}$, sehingga $\operatorname{Span}\{\mathbf{v} - \mathbf{w}\} = \operatorname{Span}\{\mathbf{y}\}$ dan $\ell' = \ell$.</p>
+            <p><strong>Bukti 2.4.5:</strong> Misalkan $\ell_1 = \mathbf{v}_1 + \operatorname{Span}\{\mathbf{d}_1\}$ dan $\ell_2 = \mathbf{v}_2 + \operatorname{Span}\{\mathbf{d}_2\}$ adalah dua garis berbeda. Jika keduanya memiliki titik potong $\mathbf{p}$ dan titik potong lain $\mathbf{q}$, maka Teorema 2.4.4 memaksa $\ell_1 = \ell_2$ (kontradiksi dengan asumsi garis berbeda). Jadi dua garis berbeda beririsan paling banyak di satu titik.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.4.6 (Garis Afin melalui Dua Titik di $\mathbb{R}^2$).</strong> Tentukan persamaan parametrik garis afin $\ell$ yang melalui $\mathbf{v} = (1, 2)^T$ dan $\mathbf{w} = (4, 8)^T$ di $\mathbb{R}^2$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Vektor arah adalah $\mathbf{v} - \mathbf{w} = (-3, -6)^T = -3(1, 2)^T$, sehingga kita pilih $\mathbf{d} = (1, 2)^T$. Garisnya adalah:</p>
+              $$\ell = \mathbf{v} + \operatorname{Span}\{\mathbf{d}\} = \left\{ \begin{bmatrix} 1 \\ 2 \end{bmatrix} + c\begin{bmatrix} 1 \\ 2 \end{bmatrix} \;\middle|\; c \in \mathbb{R} \right\}, \qquad \mathbf{p}(c) = \begin{bmatrix} 1 + c \\ 2 + 2c \end{bmatrix}.$$
+              <p>Saat $c = 0$ diperoleh $\mathbf{v} = (1, 2)^T$, dan saat $c = 3$ diperoleh $\mathbf{w} = (4, 8)^T$. Menurut Teorema 2.4.4, garis ini tunggal (kebetulan berimpit dengan garis $y = 2x$).</p>
+            </div>
+          </details>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 360 270" role="img" aria-label="Gambar 2.4.2: Garis y = 2x melalui (1,2) dan (4,8) di R^2">
+              <defs>
+                <marker id="arr-24" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="var(--text-secondary)"/>
+                </marker>
+              </defs>
+              <!-- Grid ringan (unit: 40px x, 24px y, origin (60,235)) -->
+              <g stroke="var(--border-subtle)" stroke-width="1">
+                <line x1="100" y1="20" x2="100" y2="235"/><line x1="140" y1="20" x2="140" y2="235"/>
+                <line x1="180" y1="20" x2="180" y2="235"/><line x1="220" y1="20" x2="220" y2="235"/>
+                <line x1="260" y1="20" x2="260" y2="235"/><line x1="300" y1="20" x2="300" y2="235"/>
+                <line x1="40" y1="187" x2="320" y2="187"/><line x1="40" y1="139" x2="320" y2="139"/>
+                <line x1="40" y1="91" x2="320" y2="91"/><line x1="40" y1="43" x2="320" y2="43"/>
+              </g>
+              <!-- Sumbu -->
+              <line x1="30" y1="235" x2="335" y2="235" stroke="var(--text-secondary)" stroke-width="1.4" marker-end="url(#arr-24)"/>
+              <line x1="60" y1="255" x2="60" y2="15" stroke="var(--text-secondary)" stroke-width="1.4" marker-end="url(#arr-24)"/>
+              <text x="342" y="239" font-size="12" fill="var(--text-secondary)">x</text>
+              <text x="67" y="20" font-size="12" fill="var(--text-secondary)">y</text>
+              <!-- Garis y = 2x: x=0 -> (60,235), x=4.5 -> (240, 19) -->
+              <line x1="50" y1="247" x2="242" y2="17" stroke="var(--accent-primary)" stroke-width="2.3"/>
+              <text x="248" y="26" font-size="12" font-weight="700" fill="var(--accent-primary)">y = 2x</text>
+              <!-- Titik v=(1,2) -> (100, 187) dan w=(4,8) -> (220, 43) -->
+              <circle cx="100" cy="187" r="4.5" fill="#dc2626"/>
+              <text x="108" y="194" font-size="11.5" font-weight="600" fill="#dc2626">v = (1, 2)</text>
+              <circle cx="220" cy="43" r="4.5" fill="#0d9488"/>
+              <text x="210" y="38" text-anchor="end" font-size="11.5" font-weight="600" fill="#0d9488">w = (4, 8)</text>
+            </svg>
+            <figcaption>Gambar 2.4.2: Gambaran visual garis afin $y = 2x$ yang melewati $\mathbf{v} = (1,2)$ dan $\mathbf{w} = (4,8)$.</figcaption>
+          </figure>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.4.7 (Pemetaan Afin &amp; Transformasi Afin)</span>
+            <p>
+              Misalkan $V$ dan $W$ ruang vektor atas lapangan $\mathbb{F}$. Sebuah <strong>pemetaan afin</strong> $A(L, \mathbf{w}) : V \to W$ adalah pemetaan berbentuk:
+            </p>
+            $$A(L, \mathbf{w}) = T_{\mathbf{w}} \circ L$$
+            <p>
+              dengan $L : V \to W$ adalah transformasi linier dan $T_{\mathbf{w}}(y) = y + \mathbf{w}$ adalah translasi sejauh $\mathbf{w} \in W$. Sebuah <strong>transformasi afin</strong> adalah pemetaan afin khusus $A(L, \mathbf{v}) : V \to V$ dengan $L \in \mathcal{L}(V)$ bersifat <strong>bijektif</strong>.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.4.8 &amp; 2.4.9 (Pemetaan &amp; Transformasi Afin).</strong> (a) $f(x) = 2x + 1$ pada $\mathbb{R}$ bukan pemetaan linier karena $f(0) = 1 \neq 0$, namun $f = T_1 \circ L$ dengan $L(x) = 2x$ bijektif sehingga $f$ adalah <strong>transformasi afin</strong>. (b) $f : \mathbb{R} \to \mathbb{R}^3$ dengan $f(t) = (2t+1, 3t-1, t+2)$ dapat ditulis sebagai $f = T_{\mathbf{w}} \circ L$ dengan $L(t) = (2t, 3t, t)$ dan $\mathbf{w} = (1, -1, 2)$, sehingga $f$ adalah <strong>pemetaan afin</strong>.
+          </p>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan Penting: Pelestarian Struktur</span>
+            <ul>
+              <li><strong>Transformasi linier</strong> memetakan subruang ke subruang.</li>
+              <li><strong>Pemetaan afin</strong> memetakan himpunan afin ke himpunan afin lainnya.</li>
+              <li><strong>Transformasi afin</strong> mempertahankan dimensi: memetakan $k$-ruang afin ke $k$-ruang afin.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.5: ISOMORFISMA DAN TEOREMA RANK
+             ================================================================ -->
+        <section id="isomorfisma-rank" aria-labelledby="heading-2-5">
+          <h2 id="heading-2-5">2.5 Isomorfisma dan Teorema Rank</h2>
+          <p>
+            Ketika dua ruang vektor memiliki <strong>struktur linier yang identik</strong>, keduanya disebut <strong>isomorfik</strong>.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.5.1 &amp; 2.5.4 (Isomorfisma Linier &amp; Ruang Vektor Isomorfik)</span>
+            <p>
+              Sebuah <strong>isomorfisma linier</strong> adalah transformasi linier $L : V \to W$ yang bersifat <strong>bijektif</strong> (injektif sekaligus surjektif). Jika $V = W$, maka $L$ disebut <strong>automorfisma linier</strong>.
+            </p>
+            <p>
+              Dua ruang vektor $V$ dan $W$ atas lapangan $\mathbb{F}$ dikatakan <strong>isomorfik</strong> (ditulis $V \cong W$ atau $V \cong_{\mathbb{F}} W$) jika terdapat isomorfisma $L : V \to W$.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.5.2 (Isomorfisma $\mathbb{R}[t]_2 \cong \mathbb{R}^3$).</strong> Tunjukkan bahwa $L : \mathbb{R}[t]_2 \to \mathbb{R}^3$ dengan $L(a + bt + ct^2) = (a, b, c)$ adalah isomorfisma linier!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Untuk sebarang polinomial $a_1+b_1t+c_1t^2, a_2+b_2t+c_2t^2 \in \mathbb{R}[t]_2$ dan $k \in \mathbb{R}$, berlaku aditivitas $L((a_1+a_2)+(b_1+b_2)t+(c_1+c_2)t^2) = (a_1,b_1,c_1)+(a_2,b_2,c_2)$ dan homogenitas $L(k(a+bt+ct^2)) = k(a,b,c)$, sehingga $L$ linier. Selanjutnya $L(a+bt+ct^2) = (0,0,0) \implies a=b=c=0$ (injektif), dan setiap $(x,y,z) \in \mathbb{R}^3$ adalah bayangan dari $x+yt+zt^2$ (surjektif). Jadi $\mathbb{R}[t]_2 \cong \mathbb{R}^3$.</p>
+            </div>
+          </details>
+
+          <p id="Contoh253">
+            <strong>Contoh 2.5.3 (Invers Transformasi Linier Injektif).</strong> Misalkan $L : V \to W$ adalah transformasi linier injektif. Definisikan $T : L[V] \to V$ oleh $T(L(\mathbf{v})) = \mathbf{v}$ untuk setiap $\mathbf{v} \in V$. Buktikan bahwa: (a) $T$ terdefinisi dengan baik dan linier; (b) $T \circ L = I_V$; (c) $L \circ T = I_{L[V]}$.
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>(a) <em>Well-defined</em> &amp; linier:</strong> Jika $\mathbf{w} = L(\mathbf{v}_1) = L(\mathbf{v}_2)$, maka injektivitas $L$ memaksa $\mathbf{v}_1 = \mathbf{v}_2$, sehingga $T(\mathbf{w})$ bernilai tunggal. Untuk $\mathbf{w}_1 = L(\mathbf{v}_1)$ dan $\mathbf{w}_2 = L(\mathbf{v}_2)$ serta $k \in F$:</p>
+              $$T(\mathbf{w}_1 + \mathbf{w}_2) = T(L(\mathbf{v}_1 + \mathbf{v}_2)) = \mathbf{v}_1 + \mathbf{v}_2 = T(\mathbf{w}_1) + T(\mathbf{w}_2), \qquad T(k\mathbf{w}_1) = T(L(k\mathbf{v}_1)) = k\mathbf{v}_1 = kT(\mathbf{w}_1).$$
+              <p><strong>(b) &amp; (c) Identitas:</strong> Untuk semua $\mathbf{v} \in V$, $(T \circ L)(\mathbf{v}) = T(L(\mathbf{v})) = \mathbf{v} = I_V(\mathbf{v})$. Untuk semua $\mathbf{w} = L(\mathbf{v}) \in L[V]$, $(L \circ T)(\mathbf{w}) = L(T(L(\mathbf{v}))) = L(\mathbf{v}) = \mathbf{w} = I_{L[V]}(\mathbf{w})$.</p>
+              <p>Khususnya, jika $L$ bijektif ($L[V] = W$), maka $L^{-1} = T$ juga merupakan isomorfisma linier.</p>
+            </div>
+          </details>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.5.5 (Isomorfisma, Basis, dan Klasifikasi Dimensi)</span>
+            <p>
+              Suatu transformasi linier merupakan <strong>isomorfisma</strong> jika dan hanya jika ia memetakan sebuah <strong>basis</strong> dari domain ke <strong>basis</strong> dari kodomain. Sebagai konsekuensinya, untuk ruang vektor berdimensi hingga $V$ dan $W$ atas lapangan $\mathbb{F}$:
+            </p>
+            $$V \cong W \iff \dim V = \dim W$$
+            <p>Selain itu, relasi isomorfisma ($\cong$) merupakan <strong>relasi ekuivalensi</strong> (refleksif, simetris, transitif) pada himpunan ruang vektor atas $\mathbb{F}$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.5.5.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Jika $T: V \to W$ isomorfisma dan $B = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ basis $V$, maka berdasarkan Teorema 2.1.9 ($T$ injektif) $T(B)$ bebas linier, dan berdasarkan Teorema 2.1.10 ($T$ surjektif) $\operatorname{Span}(T(B)) = W$. Jadi $T(B)$ adalah basis $W$.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Jika $T$ memetakan basis $B \subset V$ ke basis $T(B) \subset W$, maka berdasarkan Teorema 2.1.9 $T$ injektif dan berdasarkan Teorema 2.1.10 $T$ surjektif, sehingga $T$ isomorfisma.</p>
+            <p><strong>Akibat dimensi &amp; ekuivalensi:</strong> Jika $\dim V = \dim W = n$ dengan basis $B = \{\mathbf{v}_i\}$ dan $C = \{\mathbf{w}_i\}$, pemetaan $T(\sum a_i\mathbf{v}_i) = \sum a_i\mathbf{w}_i$ memetakan basis ke basis, sehingga $V \cong W$; sebaliknya isomorfisma mempertahankan ukuran basis. Sifat refleksif dijamin oleh $\operatorname{id}_V$, simetris oleh $T^{-1}$ (Contoh 2.5.3), dan transitif oleh komposisi isomorfisma.</p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema256">
+            <span class="math-box-title">Teorema 2.5.6 (Teorema Isomorfisma Pertama / Hasil Bagi)</span>
+            <p>Jika $L : V \to W$ adalah transformasi linier, maka ruang hasil (<em>image</em>) dari $L$ isomorfik terhadap ruang hasil bagi $V / \ker L$:</p>
+            $$\boxed{L[V] \cong V / \ker L}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.5.6.</span>
+            <p>Definisikan pemetaan kanonik $f : V \to V/\ker L$ oleh $f(\mathbf{v}) = \mathbf{v} + \ker L$, serta pemetaan terinduksi $\widetilde{L} : V/\ker L \to L[V]$ oleh $\widetilde{L}(\mathbf{v} + \ker L) := L(\mathbf{v})$.</p>
+            <ol>
+              <li><strong><em>Well-defined</em>:</strong> Jika $\mathbf{v} + \ker L = \mathbf{v}' + \ker L$, maka $\mathbf{v} - \mathbf{v}' \in \ker L \implies L(\mathbf{v} - \mathbf{v}') = \mathbf{0}_W \implies L(\mathbf{v}) = L(\mathbf{v}')$.</li>
+              <li><strong>Linear:</strong> $\widetilde{L}(a(\mathbf{v}+\ker L) + b(\mathbf{u}+\ker L)) = L(a\mathbf{v}+b\mathbf{u}) = aL(\mathbf{v}) + bL(\mathbf{u}) = a\widetilde{L}(\mathbf{v}+\ker L) + b\widetilde{L}(\mathbf{u}+\ker L)$.</li>
+              <li><strong>Injektif:</strong> $\widetilde{L}(\mathbf{v}+\ker L) = \mathbf{0}_W \implies L(\mathbf{v}) = \mathbf{0}_W \implies \mathbf{v} \in \ker L \implies \mathbf{v} + \ker L = \ker L = \mathbf{0}_{V/\ker L}$.</li>
+              <li><strong>Surjektif ke $L[V]$:</strong> Setiap $\mathbf{w} = L(\mathbf{v}) \in L[V]$ memenuhi $\mathbf{w} = \widetilde{L}(\mathbf{v} + \ker L)$.</li>
+            </ol>
+            <p>Dengan demikian $\widetilde{L}$ adalah isomorfisma linier dan $\widetilde{L} \circ f = L$.</p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 380 185" role="img" aria-label="Gambar 2.5.1: Diagram Komutatif Teorema Isomorfisma Pertama">
+              <defs>
+                <marker id="arr-iso-25" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="var(--accent-primary)"/>
+                </marker>
+              </defs>
+              <text x="65" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">V</text>
+              <text x="305" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">L[V] ⊆ W</text>
+              <text x="185" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">V / ker L</text>
+              <line x1="85" y1="36" x2="255" y2="36" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arr-iso-25)"/>
+              <line x1="75" y1="52" x2="155" y2="128" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arr-iso-25)"/>
+              <line x1="215" y1="128" x2="295" y2="52" stroke="var(--accent-primary)" stroke-width="2" marker-end="url(#arr-iso-25)"/>
+              <text x="170" y="24" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--text-secondary)">L</text>
+              <text x="102" y="102" text-anchor="end" font-size="13.5" font-weight="600" fill="var(--text-secondary)">f</text>
+              <text x="268" y="102" text-anchor="start" font-size="13.5" font-weight="600" fill="var(--text-secondary)">L̃</text>
+              <text x="185" y="84" text-anchor="middle" font-size="13" fill="var(--text-muted)">L̃ ∘ f = L</text>
+            </svg>
+            <figcaption>Gambar 2.5.1: $L[V] \cong V / \ker L$ dengan relasi komutatif $\widetilde{L} \circ f = L$.</figcaption>
+          </figure>
+
+          <p>
+            <strong>Contoh 2.5.7 (Pemetaan Evaluasi $\xi_{\sqrt{2}}$ pada $\mathbb{Q}[t]$).</strong> Tinjau pemetaan evaluasi $\xi_{\sqrt{2}} : \mathbb{Q}[t] \to \mathbb{Q}[\sqrt{2}]$ dengan $f(t) \mapsto f(\sqrt{2})$, di mana $\mathbb{Q}[\sqrt{2}] = \{a + b\sqrt{2} \mid a, b \in \mathbb{Q}\}$. Jelaskan bagaimana Teorema 2.5.6 memberikan $\mathbb{Q}[t]/\ker \xi_{\sqrt{2}} \cong \mathbb{Q}[\sqrt{2}]$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Sebagai contoh, $5t^3 + 3t^2 + 2t - 7 \mapsto 5(\sqrt{2})^3 + 3(\sqrt{2})^2 + 2\sqrt{2} - 7 = 12\sqrt{2} - 1 \in \mathbb{Q}[\sqrt{2}]$. Kernel $\ker \xi_{\sqrt{2}} = \{f(t) \in \mathbb{Q}[t] \mid f(\sqrt{2}) = 0\}$ adalah ideal utama $\langle t^2 - 2 \rangle$ yang dibentuk oleh polinomial minimal $t^2 - 2$. Berdasarkan Teorema 2.5.6:</p>
+              $$\mathbb{Q}[t] / \langle t^2 - 2 \rangle = \mathbb{Q}[t] / \ker \xi_{\sqrt{2}} \cong \operatorname{Im}(\xi_{\sqrt{2}}) = \mathbb{Q}[\sqrt{2}].$$
+            </div>
+          </details>
+
+          <div class="math-box theorem" id="Teorema258">
+            <span class="math-box-title">Teorema 2.5.8 (Teorema Rank–Nulitas untuk Transformasi Linier Umum)</span>
+            <p>Jika $V$ berdimensi hingga dan $L : V \to W$ adalah transformasi linier atas lapangan $F$, maka:</p>
+            $$\boxed{\dim V = \dim \ker L + \dim L[V]}$$
+            <p>Dengan <strong>nulitas</strong> $= \dim \ker L$ dan <strong>rank</strong> $= \dim L[V]$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.5.9 (Aplikasi Rank–Nulitas pada Ruang Polinomial).</strong> Diberikan $L : \mathbb{R}[t]_2 \to \mathbb{R}^3$ dengan $L(p(t)) = (p(0),\, p(1),\, p(0)+p(1))$. Tunjukkan $L$ linier, lalu tentukan basis serta dimensi dari $\ker L$ dan $\operatorname{Im}(L)$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>1. Linearitas:</strong> Karena evaluasi di titik adalah operasi linier:</p>
+              $$\begin{aligned}
+              L(p + q) &amp;= \bigl((p+q)(0),\; (p+q)(1),\; (p+q)(0)+(p+q)(1)\bigr) = L(p) + L(q), \\
+              L(\alpha p) &amp;= \bigl(\alpha p(0),\; \alpha p(1),\; \alpha[p(0)+p(1)]\bigr) = \alpha L(p).
+              \end{aligned}$$
+              <p><strong>2. Kernel ($\ker L$):</strong> Misalkan $p(t) = a_0 + a_1 t + a_2 t^2$. Syarat $L(p) = (0,0,0)$ memberi $p(0) = a_0 = 0$ dan $p(1) = a_0 + a_1 + a_2 = 0 \implies a_1 = -a_2$. Jadi $p(t) = a_1(t - t^2)$, sehingga basis $\ker L$ adalah $\{t - t^2\}$ dan $\dim \ker L = 1$.</p>
+              <p><strong>3. Rank–Nulitas &amp; Basis Image:</strong> $\dim L[\mathbb{R}[t]_2] = 3 - 1 = 2$. Evaluasi basis baku $\{1, t, t^2\}$ memberi $L(1) = (1,1,2)$, $L(t) = (0,1,1)$, dan $L(t^2) = (0,1,1)$, sehingga basis $\operatorname{Im}(L)$ adalah $\{(1,1,2), (0,1,1)\}$ dan $\operatorname{rank}(L) = 2$.</p>
+            </div>
+          </details>
+
+          <div class="math-box lemma">
+            <span class="math-box-title">Akibat 2.5.10 (Konsekuensi Teorema 2.5.8 pada Dimensi Hingga)</span>
+            <p>Misalkan $V, W$ berdimensi hingga atas $F$ dan $L : V \to W$ linier:</p>
+            <ol>
+              <li>$L$ injektif $\iff \dim V = \dim L[V]$.</li>
+              <li>$L$ surjektif $\iff \dim W = \dim V - \dim \ker L$.</li>
+              <li>Khususnya jika $\dim V = \dim W = n$, maka pernyataan berikut ekuivalen: (a) $L$ injektif, (b) $L$ surjektif, (c) $L$ isomorfisma. <em>(Catatan: Tidak berlaku pada dimensi tak hingga!)</em></li>
+            </ol>
+          </div>
+
+          <p>
+            <strong>Contoh 2.5.11 (Kontra-contoh pada Dimensi Tak Hingga).</strong> Pada ruang semua polinomial $F[t]$ (berdimensi tak hingga), operator geser $L : F[t] \to F[t]$ dengan $p(t) \mapsto t \cdot p(t)$ bersifat <strong>injektif</strong> ($\ker L = \{0\}$), tetapi <strong>tidak surjektif</strong> karena polinomial konstan $1 \notin L[F[t]]$.
+          </p>
+
+          <h3>2.5.12 Ruang Transformasi Linier $\mathcal{L}(V, W)$ &amp; Aljabar-$\mathbb{F}$</h3>
+          <p>
+            Himpunan semua transformasi linier dari $V$ ke $W$ dilambangkan $\mathcal{L}(V, W)$, dan $\mathcal{L}(V) := \mathcal{L}(V, V)$ menyatakan himpunan semua operator linier pada $V$.
+          </p>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.5.12 ($\mathcal{L}(V, W)$ adalah Subruang Vektor)</span>
+            <p>Jika $V$ dan $W$ ruang vektor atas lapangan $F$, maka $\mathcal{L}(V, W)$ adalah subruang dari $F(V, W)$ (kombinasi linier transformasi linier tetap merupakan transformasi linier).</p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.5.12.</span>
+            <p>Pemetaan nol $0(\mathbf{v}) = \mathbf{0}_W$ memenuhi $0(a\mathbf{v}_1 + \mathbf{v}_2) = \mathbf{0}_W = a\cdot 0(\mathbf{v}_1) + 0(\mathbf{v}_2)$, sehingga $0 \in \mathcal{L}(V, W)$. Untuk $L, T \in \mathcal{L}(V, W)$ dan $c, a \in F$:</p>
+            $$(cL+T)(a\mathbf{v}_1 + \mathbf{v}_2) = c\bigl(aL(\mathbf{v}_1)+L(\mathbf{v}_2)\bigr) + aT(\mathbf{v}_1)+T(\mathbf{v}_2) = a(cL+T)(\mathbf{v}_1) + (cL+T)(\mathbf{v}_2).$$
+            <p>Jadi $cL + T \in \mathcal{L}(V, W)$ dan $\mathcal{L}(V, W)$ adalah subruang vektor.</p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema2513">
+            <span class="math-box-title">Teorema 2.5.13 (Isomorfisma $\mathcal{L}(V, W) \cong M_{m \times n}(\mathbb{F})$)</span>
+            <p>
+              Misalkan $V \cong \mathbb{F}^n$ dan $W \cong \mathbb{F}^m$ atas lapangan $\mathbb{F}$. Jika $B$ basis terurut dari $V$ dan $C$ basis terurut dari $W$, maka pemetaan $L \mapsto [L]_B^C$ adalah isomorfisma ruang vektor dari $\mathcal{L}(V, W)$ ke $M_{m \times n}(\mathbb{F})$. Akibatnya:
+            </p>
+            $$\boxed{\dim \mathcal{L}(V, W) = mn}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.5.13.</span>
+            <p>Misalkan $B = \{\mathbf{b}_1, \dots, \mathbf{b}_n\}$ dan $C = \{\mathbf{c}_1, \dots, \mathbf{c}_m\}$.</p>
+            <ol>
+              <li><strong>Linearitas:</strong> Untuk $L, T \in \mathcal{L}(V, W)$ dan $c \in \mathbb{F}$, $[(cL+T)(\mathbf{b}_j)]_C = c[L(\mathbf{b}_j)]_C + [T(\mathbf{b}_j)]_C$, sehingga $[cL+T]_B^C = c[L]_B^C + [T]_B^C$.</li>
+              <li><strong>Injektif:</strong> Jika $[L]_B^C = [T]_B^C$, maka $L(\mathbf{b}_j) = T(\mathbf{b}_j)$ untuk semua $j$, yang memaksa $L = T$.</li>
+              <li><strong>Surjektif:</strong> Untuk sebarang $A = [a_{ij}] \in M_{m \times n}(\mathbb{F})$, definisikan $L \in \mathcal{L}(V, W)$ lewat $L(\mathbf{b}_j) := \sum_{i=1}^m a_{ij}\mathbf{c}_i$. Maka $[L]_B^C = A$.</li>
+            </ol>
+            <p>Karena basis standar $M_{m \times n}(\mathbb{F})$ terdiri atas matriks satuan $E_{ij}$ ($1 \le i \le m, 1 \le j \le n$) sebanyak $mn$ buah, maka $\dim \mathcal{L}(V, W) = mn$.</p>
+          </div>
+
+          <details class="exercise-spoiler">
+            <summary>Verifikasi Interaktif Teorema 2.5.13 dengan SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Program SageMath berikut menguji rekonstruksi matriks $[L]_B^C$ dari input matriks $A$ dan pasangan basis $B, C$:</p>
+<pre><code>@interact
+def isomorphism_test(
+    m=2, n=3,
+    A_input=input_box("1,2,0; 3,1,-1", label="Matriks A [m×n] (pisahkan baris dengan ';')", type=str),
+    B_input=input_box("1,0,0; 0,1,0; 0,0,1", label="Basis B (domain, n vektor)", type=str),
+    C_input=input_box("1,1; 0,1", label="Basis C (kodomain, m vektor)", type=str)
+):
+    F = QQ
+    def parse_vectors(input_str, dim_expected):
+        rows = input_str.strip().split(";")
+        vectors = [vector(F, [F(x) for x in row.strip().split(",")]) for row in rows]
+        if len(vectors) != dim_expected or any(len(v) != dim_expected for v in vectors):
+            raise ValueError(f"Harus ada {dim_expected} vektor berdimensi {dim_expected}")
+        return vectors
+
+    B = parse_vectors(B_input, n)
+    C = parse_vectors(C_input, m)
+    A_rows = [[F(x) for x in row.strip().split(",")] for row in A_input.strip().split(";")]
+    A = Matrix(F, A_rows)
+
+    C_mat = Matrix(F, C).transpose()
+    recon_cols = []
+    for j in range(n):
+        col_A = A.column(j)
+        L_bj = sum(col_A[i] * C[i] for i in range(m))
+        coord = C_mat.solve_right(L_bj)
+        recon_cols.append(coord)
+
+    A_recon = Matrix(F, recon_cols).transpose()
+    show(A)
+    show(A_recon)
+    print("Isomorfisma terverifikasi:", A == A_recon)</code></pre>
+            </div>
+          </details>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.5.14 &amp; 2.5.15 (Komposisi Transformasi Linier &amp; Sifat Bilinear Matriks)</span>
+            <ul>
+              <li><strong>Teorema 2.5.14:</strong> Jika $L \in \mathcal{L}(V, W)$ dan $T \in \mathcal{L}(W, X)$, maka komposisinya memenuhi $T \circ L \in \mathcal{L}(V, X)$. Khususnya, komposisi adalah operasi biner pada $\mathcal{L}(V)$.</li>
+              <li><strong>Teorema 2.5.15:</strong> Untuk $A \in M_{m,n}(F)$, $B, C \in M_{n,r}(F)$, dan $c \in F$, berlaku: (a) $c(AB) = (cA)B = A(cB)$, (b) $A(B+C) = AB + AC$, dan (c) $(B+C)A = BA + CA$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Ringkas Teorema 2.5.14 &amp; 2.5.15.</span>
+            <p>Untuk 2.5.14: $(T \circ L)(c\mathbf{v}_1 + \mathbf{v}_2) = T(cL(\mathbf{v}_1) + L(\mathbf{v}_2)) = c(T \circ L)(\mathbf{v}_1) + (T \circ L)(\mathbf{v}_2)$. Untuk 2.5.15: periksa entri $(i,j)$, misalnya $c\sum_k a_{ik}b_{kj} = \sum_k (ca_{ik})b_{kj} = \sum_k a_{ik}(cb_{kj})$ dan $\sum_k (b_{ik}+c_{ik})a_{kj} = \sum_k b_{ik}a_{kj} + \sum_k c_{ik}a_{kj}$.</p>
+          </div>
+
+          <div class="math-box definition" id="Definisi2516">
+            <span class="math-box-title">Definisi 2.5.16 &amp; 2.5.17 (Aljabar-$\mathbb{F}$ &amp; Homomorfisma Aljabar-$\mathbb{F}$)</span>
+            <p>
+              Ruang vektor $\mathcal{A}$ atas $\mathbb{F}$ dengan operasi perkalian biner adalah sebuah <strong>aljabar-$\mathbb{F}$</strong> jika untuk semua $c \in \mathbb{F}$ dan $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3 \in \mathcal{A}$ berlaku:
+            </p>
+            <ol type="a">
+              <li>$c(\mathbf{a}_1\mathbf{a}_2) = (c\mathbf{a}_1)\mathbf{a}_2 = \mathbf{a}_1(c\mathbf{a}_2)$,</li>
+              <li>$(\mathbf{a}_1 + \mathbf{a}_2)\mathbf{a}_3 = \mathbf{a}_1\mathbf{a}_3 + \mathbf{a}_2\mathbf{a}_3$,</li>
+              <li>$\mathbf{a}_1(\mathbf{a}_2 + \mathbf{a}_3) = \mathbf{a}_1\mathbf{a}_2 + \mathbf{a}_1\mathbf{a}_3$.</li>
+            </ol>
+            <p>
+              Sebuah <strong>homomorfisma aljabar-$\mathbb{F}$</strong> adalah transformasi linier $\varphi : A_1 \to A_2$ yang memenuhi $\varphi(a_1 a_2) = \varphi(a_1)\varphi(a_2)$ untuk semua $a_1, a_2 \in A_1$. Jika $\varphi$ juga bijektif, ia disebut <strong>isomorfisma aljabar-$\mathbb{F}$</strong>.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.5.18 &amp; 2.5.19 (Sifat Homomorfisma &amp; Isomorfisma Aljabar $\mathcal{L}(V) \cong M_n(\mathbb{F})$)</span>
+            <ul>
+              <li><strong>Teorema 2.5.18:</strong> Jika $\varphi : A_1 \to A_2$ homomorfisma aljabar-$\mathbb{F}$, maka: (a) $\varphi[A_1]$ adalah subaljabar dari $A_2$; (b) jika $A_1$ memiliki identitas $\iota$, maka $\varphi(\iota)$ adalah identitas di $\varphi[A_1]$; (c) jika $a \in A_1$ invertibel, maka $(\varphi(a))^{-1} = \varphi(a^{-1})$.</li>
+              <li><strong>Teorema 2.5.19:</strong> Jika $V \cong \mathbb{F}^n$ dengan basis terurut $B$, maka pemetaan $L \mapsto [L]_B$ adalah <strong>isomorfisma aljabar-$\mathbb{F}$</strong> dari $\mathcal{L}(V)$ ke $M_n(\mathbb{F})$, karena $[L \circ T]_B = [L]_B [T]_B$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.5.18 &amp; 2.5.19.</span>
+            <p>Untuk 2.5.18: $\varphi(a)\varphi(\iota) = \varphi(a\iota) = \varphi(a)$ dan $\varphi(a)\varphi(a^{-1}) = \varphi(\iota) = \varphi(a^{-1})\varphi(a)$. Untuk 2.5.19: dari Teorema 2.5.13 pemetaan $L \mapsto [L]_B$ adalah isomorfisma ruang vektor; kolom ke-$j$ dari $[L]_B[T]_B$ adalah $[L]_B[T(\mathbf{b}_j)]_B = [L(T(\mathbf{b}_j))]_B = [(L \circ T)(\mathbf{b}_j)]_B$, yaitu kolom ke-$j$ dari $[L \circ T]_B$.</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.6: EKUIVALENSI DAN SIMILARITAS
+             ================================================================ -->
+        <section id="ekuivalensi-similaritas" aria-labelledby="heading-2-6">
+          <h2 id="heading-2-6">2.6 Ekuivalensi dan Similaritas</h2>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.6.2 (Matriks <em>Ekuivalen</em>)</span>
+            <p>
+              Dua matriks $A, B \in M_{m,n}(\mathbb{F})$ dikatakan <em>ekuivalen</em> jika terdapat matriks invertibel $P \in M_m(\mathbb{F})$ dan $Q \in M_n(\mathbb{F})$ sedemikian sehingga:
+            </p>
+            $$B = P A Q$$
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.6.3 (<em>Ekuivalen</em> adalah Relasi Ekuivalensi)</span>
+            <p>Relasi <em>ekuivalen</em> pada $M_{m,n}(\mathbb{F})$ memenuhi sifat refleksif ($A = I_m A I_n$), simetris ($B = PAQ \implies A = P^{-1}BQ^{-1}$), dan transitif ($C = P_2(P_1AQ_1)Q_2 = (P_2P_1)A(Q_1Q_2)$).</p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema264">
+            <span class="math-box-title">Teorema 2.6.4 – 2.6.6 (Perubahan Basis Representasi Matriks &amp; Ekuivalensi)</span>
+            <ul>
+              <li><strong>Teorema 2.6.4:</strong> Jika $V \cong \mathbb{F}^n$ berbasis $B_1, B_2$ dan $W \cong \mathbb{F}^m$ berbasis $C_1, C_2$, serta $L : V \to W$ linier, maka:
+                $$[L]_{C_2}^{B_2} = [I]_{C_2}^{C_1} \cdot [L]_{C_1}^{B_1} \cdot [I]_{B_1}^{B_2}.$$
+              </li>
+              <li><strong>Teorema 2.6.5:</strong> Sebaliknya, jika $B = PAQ$ dengan $P \in M_m(\mathbb{F})$ dan $Q \in M_n(\mathbb{F})$ invertibel, maka terdapat $L : V \to W$ sehingga $A$ dan $B$ adalah representasi matriks dari $L$ pada pasangan basis tertentu.</li>
+              <li><strong>Teorema 2.6.6:</strong> Semua representasi matriks dari transformasi linier $L \in \mathcal{L}(V, W)$ yang sama saling <em>ekuivalen</em>.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.6.4 &amp; 2.6.5.</span>
+            <p>Untuk 2.6.4: Untuk sembarang $\mathbf{v} \in V$, $[L(\mathbf{v})]_{C_2} = [I]_{C_2}^{C_1}[L(\mathbf{v})]_{C_1} = [I]_{C_2}^{C_1}[L]_{C_1}^{B_1}[\mathbf{v}]_{B_1} = [I]_{C_2}^{C_1}[L]_{C_1}^{B_1}[I]_{B_1}^{B_2}[\mathbf{v}]_{B_2}$. Untuk 2.6.5: Ambil basis awal $\mathcal{B}_1, \mathcal{C}_1$, definisikan $L$ lewat $[L]_{\mathcal{C}_1}^{\mathcal{B}_1} = A$, lalu konstruksi basis baru $\mathcal{B}_2$ dari kolom-kolom $Q$ ($Q = [I]_{\mathcal{B}_1}^{\mathcal{B}_2}$) dan $\mathcal{C}_2$ dari kolom-kolom $P^{-1}$ ($P = [I]_{\mathcal{C}_2}^{\mathcal{C}_1}$), sehingga $B = PAQ = [L]_{\mathcal{C}_2}^{\mathcal{B}_2}$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.6.7 (Bentuk Kanonik Ekuivalensi Matriks)</span>
+            <p>Setiap matriks $A \in M_{m,n}(F)$ dengan $k = \dim(\operatorname{Col} A) = \operatorname{rank}(A)$ ekuivalen dengan matriks blok:</p>
+            $$\begin{bmatrix} I_k &amp; O_{k, n-k} \\ O_{m-k, k} &amp; O_{m-k, n-k} \end{bmatrix} \tag{2.6.1}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.6.7.</span>
+            <p>Ambil basis $B = \{v_1, \dots, v_n\}$ dari $\mathbb{F}^n$ sedemikian sehingga $\{v_{k+1}, \dots, v_n\}$ adalah basis dari $\operatorname{Nul}(A)$. Maka $\{Av_1, \dots, Av_k\}$ membentuk basis $\operatorname{Col}(A)$, yang dapat diperluas menjadi basis $C = \{Av_1, \dots, Av_k, w_{k+1}, \dots, w_m\}$ dari $\mathbb{F}^m$. Matriks representasi $[L]_B^C$ untuk $L(\mathbf{x}) = A\mathbf{x}$ memiliki bentuk blok (2.6.1), dan oleh Teorema 2.6.6 matriks ini ekuivalen dengan $A$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.6.8, 2.6.9 &amp; 2.6.11 (Ekuivalen Rank &amp; Similaritas)</span>
+            <ul>
+              <li><strong>Ekuivalen Rank (Matriks):</strong> $A, B \in M_{m,n}(F)$ dikatakan ekuivalen rank jika $\operatorname{rank}(A) = \operatorname{rank}(B)$.</li>
+              <li><strong>Similar (Matriks):</strong> $A, B \in M_n(F)$ dikatakan <strong>similar</strong> (ditulis $A \sim_s B$ atau $A \sim B$) jika terdapat matriks invertibel $P \in M_n(F)$ sehingga $B = P A P^{-1}$.</li>
+              <li><strong>Pada $\mathcal{L}(V, W)$ &amp; $\mathcal{L}(V)$:</strong> $L_1, L_2 \in \mathcal{L}(V, W)$ ekuivalen rank jika $\operatorname{rank}(L_1) = \operatorname{rank}(L_2)$; sedangkan $L_1, L_2 \in \mathcal{L}(V)$ <strong>similar</strong> jika terdapat $T \in \mathcal{L}(V)$ invertibel sehingga $L_2 = T L_1 T^{-1}$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.6.10, 2.6.12, 2.6.13 &amp; 2.6.14 (Sifat Similaritas &amp; Korespondensi Matriks)</span>
+            <ol>
+              <li><strong>Teorema 2.6.10 &amp; 2.6.12:</strong> Ekuivalensi rank pada $M_{m,n}(F)$ maupun $\mathcal{L}(V, W)$, serta <strong>similaritas</strong> pada $M_n(F)$ maupun $\mathcal{L}(V)$, masing-masing merupakan <strong>relasi ekuivalensi</strong>.</li>
+              <li><strong>Teorema 2.6.13:</strong> Untuk $V \cong \mathbb{F}^n$ dan $W \cong \mathbb{F}^m$, $L_1, L_2 \in \mathcal{L}(V, W)$ ekuivalen rank $\iff$ representasi matriksnya ekuivalen rank di $M_{m,n}(\mathbb{F})$.</li>
+              <li><strong>Teorema 2.6.14:</strong> Untuk $V \cong \mathbb{F}^n$, $L_1, L_2 \in \mathcal{L}(V)$ similar $\iff$ representasi matriksnya dalam $M_n(\mathbb{F})$ berada dalam kelas similaritas yang sama.</li>
+            </ol>
+          </div>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan: Ekuivalen Rank vs Similaritas</span>
+            <p>
+              Matriks yang similar pasti ekuivalen rank (karena $B = PAQ$ dengan $Q = P^{-1}$), tetapi dua matriks yang memiliki rank sama belum tentu similar. Similaritas mensyaratkan perubahan basis yang <em>sama</em> di domain dan kodomain untuk suatu operator linear pada $V$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.6.15 (Ekuivalensi Keterbalikan Operator dan Matriks Persegi)</span>
+            <p>Misalkan $V \cong \mathbb{F}^n$, $L \in \mathcal{L}(V)$, $B$ basis terurut dari $V$, dan $A = [L]_B$. Pernyataan berikut seluruhnya ekuivalen:</p>
+            <ol type="a">
+              <li>$A$ invertibel;</li>
+              <li>$L$ invertibel;</li>
+              <li>$\operatorname{Null}(A) = \{\mathbf{0}\}$;</li>
+              <li>$\ker(L) = \{\mathbf{0}\}$;</li>
+              <li>Ruang kolom $A$ adalah $\mathbb{F}^n$;</li>
+              <li>Kolom-kolom $A$ membentuk basis $\mathbb{F}^n$;</li>
+              <li>$\operatorname{Im}(L) = V$;</li>
+              <li>$L$ memiliki invers kanan ($L \circ T = \operatorname{id}_V$);</li>
+              <li>$A$ memiliki invers kanan ($AB = I_n$);</li>
+              <li>$L$ memiliki invers kiri ($T \circ L = \operatorname{id}_V$);</li>
+              <li>$A$ memiliki invers kiri ($BA = I_n$).</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.7: PENJUMLAHAN, PRODUK LANGSUNG, DAN PROYEKSI
+             ================================================================ -->
+        <section id="penjumlahan-proyeksi" aria-labelledby="heading-2-7">
+          <h2 id="heading-2-7">2.7 Penjumlahan Subruang, Produk Langsung, dan Proyeksi</h2>
+
+          <h3>2.7.1 Penjumlahan Subruang &amp; Jumlah Langsung Internal</h3>
+          <p>
+            Untuk dua subruang $W_1, W_2 \le V$, <strong>penjumlahan subruang</strong> didefinisikan sebagai:
+          </p>
+          $$W_1 + W_2 := \{ \mathbf{w}_1 + \mathbf{w}_2 \mid \mathbf{w}_1 \in W_1,\; \mathbf{w}_2 \in W_2 \}.$$
+          <p>
+            Himpunan $W_1 + W_2$ selalu merupakan <strong>subruang</strong> dari $V$: memuat $\mathbf{0} = \mathbf{0} + \mathbf{0}$, tertutup terhadap penjumlahan ($\mathbf{u}+\mathbf{v} = (\mathbf{w}_1+\mathbf{w}_1') + (\mathbf{w}_2+\mathbf{w}_2')$), dan tertutup terhadap perkalian skalar ($\alpha(\mathbf{w}_1+\mathbf{w}_2) = \alpha\mathbf{w}_1 + \alpha\mathbf{w}_2$).
+          </p>
+
+          <p>
+            <strong>Contoh 2.7.2 (Penjumlahan Dua Garis di $\mathbb{R}^3$).</strong> Diketahui garis $W_1 = \{(t, 2t, 0) \mid t \in \mathbb{R}\}$ dan $W_2 = \{(-t, t, -t) \mid t \in \mathbb{R}\}$ di $\mathbb{R}^3$. Tentukan bentuk himpunan $W_1 + W_2$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Dengan dua parameter bebas $s, t \in \mathbb{R}$:</p>
+              $$W_1 + W_2 = \{(s-t,\; 2s+t,\; -t) \mid s, t \in \mathbb{R}\}.$$
+              <p>Tetapkan $x = s-t$, $y = 2s+t$, $z = -t$. Substitusi $t = -z$ dan $s = x - z$ menghasilkan $y = 2(x-z) - z = 2x - 3z \iff 2x - y - 3z = 0$. Jadi $W_1 + W_2$ adalah <strong>bidang</strong> melalui titik asal dengan normal $(2, -1, -3)$ (bukan sekadar gabungan $W_1 \cup W_2$).</p>
+            </div>
+          </details>
+
+          <p>
+            <strong>Contoh 2.7.3 (Penjumlahan Bukan Jumlah Langsung di $P_2(\mathbb{R})$).</strong> Diketahui $W_1 = \operatorname{Span}\{1, t\}$ dan $W_2 = \operatorname{Span}\{1+t, t^2\}$ di $P_2(\mathbb{R})$. Tunjukkan $P_2(\mathbb{R}) = W_1 + W_2$ dan tentukan $W_1 \cap W_2$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Sembarang $p(t) = a + bt + ct^2 \in P_2(\mathbb{R})$ dapat ditulis sebagai $(a+bt) + (0(1+t)+ct^2) \in W_1 + W_2$, sehingga $P_2(\mathbb{R}) = W_1 + W_2$. Untuk irisan $p(t) \in W_1 \cap W_2$, samakan $a + bt = c + ct + dt^2$ sehingga $d = 0$ dan $a = b = c$. Diperoleh:</p>
+              $$W_1 \cap W_2 = \operatorname{Span}\{1 + t\} \neq \{0\},$$
+              <p>konsisten dengan rumus dimensi $\dim(W_1 \cap W_2) = 2 + 2 - 3 = 1$. Jadi $P_2(\mathbb{R}) = W_1 + W_2$ bukan merupakan jumlah langsung.</p>
+            </div>
+          </details>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.7.4 (Penjumlahan Langsung Internal)</span>
+            <p>
+              Ruang vektor $V$ disebut <strong>penjumlahan langsung internal</strong> (<em>internal direct sum</em>) dari subruang $W_1$ dan $W_2$, ditulis $\boxed{V = W_1 \oplus W_2}$, jika berlaku:
+            </p>
+            <ol>
+              <li>$V = W_1 + W_2$, dan</li>
+              <li>$W_1 \cap W_2 = \{\mathbf{0}\}$.</li>
+            </ol>
+            <p>$W_1$ dan $W_2$ disebut <strong>komplemen langsung</strong> (<em>complementary subspaces</em>) di $V$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.7.4 &amp; 2.7.5 (Ketunggalan Dekomposisi &amp; Partisi Basis)</span>
+            <ul>
+              <li><strong>Teorema 2.7.4:</strong> $V = W_1 \oplus W_2 \iff$ setiap $\mathbf{v} \in V$ memiliki <strong>dekomposisi tunggal</strong> $\mathbf{v} = \mathbf{w}_1 + \mathbf{w}_2$ dengan $\mathbf{w}_1 \in W_1$ dan $\mathbf{w}_2 \in W_2$.</li>
+              <li><strong>Teorema 2.7.5:</strong> Secara umum, jika $V = \bigoplus_{j \in J} W_j$ (dengan $W_j \neq \{\mathbf{0}\}$) dan $B_j$ adalah basis dari $W_j$, maka $B = \bigcup_{j \in J} B_j$ adalah basis bagi $V$ dan $\{B_j\}_{j \in J}$ mempartisi $B$. Sebaliknya, setiap partisi $\{B_j\}_{j \in J}$ dari suatu basis $B$ menghasilkan dekomposisi $V = \bigoplus_{j \in J} \operatorname{Span}(B_j)$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.7.4.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Jika $\mathbf{v} = \mathbf{w}_1 + \mathbf{w}_2 = \mathbf{w}_1' + \mathbf{w}_2'$, maka $\mathbf{w}_1 - \mathbf{w}_1' = \mathbf{w}_2' - \mathbf{w}_2 \in W_1 \cap W_2 = \{\mathbf{0}\}$, sehingga $\mathbf{w}_1 = \mathbf{w}_1'$ dan $\mathbf{w}_2 = \mathbf{w}_2'$.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Eksistensi dekomposisi memberi $V = W_1 + W_2$. Jika $\mathbf{v} \in W_1 \cap W_2$, maka $\mathbf{v} = \mathbf{v} + \mathbf{0} = \mathbf{0} + \mathbf{v}$ merupakan dua dekomposisi, sehingga ketunggalan memaksa $\mathbf{v} = \mathbf{0}$. Jadi $W_1 \cap W_2 = \{\mathbf{0}\}$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.7.6 (Ketidaktunggalan Komplemen Langsung).</strong> Di $\mathbb{R}^2$, misalkan $X = \{(t, -t) \mid t \in \mathbb{R}\}$, $W_1 = \{(t, t) \mid t \in \mathbb{R}\}$, dan $W_2 = \{(t, 0) \mid t \in \mathbb{R}\}$. Buktikan bahwa $\mathbb{R}^2 = X \oplus W_1$ dan sekaligus $\mathbb{R}^2 = X \oplus W_2$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>1. Untuk $X$ dan $W_1$:</strong> Setiap $(a,b) \in \mathbb{R}^2$ dapat ditulis secara tunggal sebagai $\bigl(\frac{a-b}{2}, -\frac{a-b}{2}\bigr) + \bigl(\frac{a+b}{2}, \frac{a+b}{2}\bigr) \in X + W_1$, dan $(s,-s) = (t,t) \implies s = t = 0$, sehingga $X \cap W_1 = \{\mathbf{0}\}$.</p>
+              <p><strong>2. Untuk $X$ dan $W_2$:</strong> $(a,b) = (-b, b) + (a+b, 0) \in X + W_2$, dan $(s,-s) = (t,0) \implies s = t = 0$, sehingga $X \cap W_2 = \{\mathbf{0}\}$. Ini menunjukkan komplemen langsung dari suatu subruang tidak harus tunggal.</p>
+            </div>
+          </details>
+
+          <h3>2.7.7 Produk Langsung &amp; Jumlah Langsung Eksternal</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.7.7, 2.7.9 &amp; 2.7.11 (Produk Kartesius, Produk Langsung, &amp; Jumlah Langsung Eksternal)</span>
+            <ul>
+              <li><strong>Produk Langsung:</strong> Untuk keluarga ruang vektor $\{V_j\}_{j \in J}$ atas lapangan $\mathbb{F}$, <strong>produk langsung</strong> $V = \prod_{j \in J} V_j$ adalah himpunan pemetaan $\mathbf{v}: J \to \bigcup_{j \in J} V_j$ dengan $\mathbf{v}(j) \in V_j$, dilengkapi operasi per-komponen $(\mathbf{v} + c\mathbf{w})(j) := \mathbf{v}(j) + c\mathbf{w}(j)$.</li>
+              <li><strong>Jumlah Langsung Eksternal ($\bigoplus_{j \in J} V_j$):</strong> subruang dari $\prod_{j \in J} V_j$ yang berisi vektor-vektor $\mathbf{v}$ dengan $\mathbf{v}(j) = \mathbf{0}_{V_j}$ untuk hampir semua $j \in J$ (kecuali sebanyak berhingga indeks $j$).</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.7.8 (Produk Langsung adalah Ruang Vektor)</span>
+            <p>Produk Kartesius $V = \prod_{j \in J} V_j$ dari keluarga ruang vektor atas $\mathbb{F}$ merupakan ruang vektor atas $\mathbb{F}$ terhadap operasi per-komponen, dengan vektor nol $\mathbf{0}(j) := \mathbf{0}_{V_j}$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 2.7.10 &amp; 2.7.12 (Deret Pangkat Formal vs Polinomial).</strong> Jika $J = \mathbb{Z}_{\ge 0}$ dan $V_j = \{ct^j \mid c \in \mathbb{R}\}$, maka produk langsung $\prod_{j \in J} V_j$ merepresentasikan ruang <strong>deret pangkat formal</strong> $\sum_{n=0}^\infty c_n t^n$, sedangkan jumlah langsung eksternal $\bigoplus_{j \in J} V_j$ merepresentasikan ruang <strong>polinomial</strong> $\mathbb{R}[t]$ (hanya berhingga banyak suku tak nol). Jika $J$ berhingga (misalnya $\mathbb{R}^3 = \mathbb{R} \oplus \mathbb{R} \oplus \mathbb{R}$), produk langsung dan jumlah langsung eksternal adalah identik.
+          </p>
+
+          <p>
+            <strong>Contoh 2.7.13 (Operator Linier via Dekomposisi Langsung).</strong> Di $\mathbb{R}^3 = W_1 \oplus W_2$ dengan $W_1 = \operatorname{Span}\{(1,1,1)\}$ dan $W_2 = \operatorname{Span}\{(1,0,1), (0,1,1)\}$, tulis $\mathbf{v} = \mathbf{v}^{(1)} + \mathbf{v}^{(2)}$. Jika $L$ didefinisikan oleh $L(\mathbf{v})^{(1)} = 2\mathbf{v}^{(1)} + \mathbf{v}^{(2)}$ dan $L(\mathbf{v})^{(2)} = \mathbf{v}^{(1)} - \mathbf{v}^{(2)}$, tentukan rumus ringkas $L(\mathbf{v})$ dan $\ker L$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Jumlahkan kedua komponen: $L(\mathbf{v}) = L(\mathbf{v})^{(1)} + L(\mathbf{v})^{(2)} = (2\mathbf{v}^{(1)}+\mathbf{v}^{(2)}) + (\mathbf{v}^{(1)}-\mathbf{v}^{(2)}) = 3\mathbf{v}^{(1)} \in W_1$. Jadi $L(\mathbf{v}) = \mathbf{0} \iff \mathbf{v}^{(1)} = \mathbf{0} \iff \mathbf{v} \in W_2$, sehingga $\ker L = W_2$. Secara geometris, $L$ adalah proyeksi miring ke $W_1$ sepanjang $W_2$ yang diskalakan $3$ kali.</p>
+            </div>
+          </details>
+
+          <h3>2.7.14 Pemetaan Proyeksi (Operator Idempoten)</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 2.7.14 (Proyeksi)</span>
+            <p>Sebuah <strong>proyeksi</strong> adalah operator linier tak-trivial $L : V \to V$ yang bersifat <strong>idempoten</strong>:</p>
+            $$L \circ L = L^2 = L$$
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 2.7.15 (Dekomposisi Ruang Vektor oleh Proyeksi)</span>
+            <p>Jika $L : V \to V$ adalah suatu proyeksi pada ruang vektor $V$, maka:</p>
+            $$\boxed{V = L[V] \oplus \ker L}$$
+            <p>Kita menyebut $L$ sebagai proyeksi <strong>ke $L[V]$</strong> (<em>image</em>) <strong>sepanjang $\ker L$</strong>.</p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 2.7.15.</span>
+            <p>Ambil $\mathbf{w} \in L[V] \cap \ker L$, sehingga $\mathbf{w} = L(\mathbf{v})$ dan $L(\mathbf{w}) = \mathbf{0}$. Maka $\mathbf{0} = L(\mathbf{w}) = L^2(\mathbf{v}) = L(\mathbf{v}) = \mathbf{w}$, sehingga $L[V] \cap \ker L = \{\mathbf{0}\}$. Selanjutnya, sembarang $\mathbf{v} \in V$ dapat ditulis sebagai $\mathbf{v} = L(\mathbf{v}) + (\mathbf{v} - L(\mathbf{v}))$, dengan $L(\mathbf{v}) \in L[V]$ dan $L(\mathbf{v} - L(\mathbf{v})) = L(\mathbf{v}) - L^2(\mathbf{v}) = \mathbf{0} \implies \mathbf{v} - L(\mathbf{v}) \in \ker L$. Jadi $V = L[V] \oplus \ker L$.</p>
+          </div>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan Konseptual: Proyeksi Ortogonal vs Proyeksi Miring</span>
+            <p>
+              Setiap dekomposisi $V = U \oplus W$ menentukan proyeksi $L(\mathbf{u}+\mathbf{w}) = \mathbf{u}$ ke $U$ sepanjang $W$. Dalam dimensi hingga dengan basis yang disesuaikan dengan $L[V] \oplus \ker L$, matriks proyeksi berbentuk blok diagonal $\begin{pmatrix} I &amp; 0 \\ 0 &amp; 0 \end{pmatrix}$, sehingga nilai eigennya hanya $1$ dan $0$ serta $\operatorname{rank}(L) = \dim L[V] = \operatorname{tr}(L)$. Pada <strong>proyeksi ortogonal</strong>, $\ker L \perp L[V]$; pada <strong>proyeksi miring</strong> (seperti Contoh 2.7.16: $L(a,b) = (a-b, 0)$ ke sumbu-$x$ sepanjang $\operatorname{Span}\{(1,1)\}$), keduanya tidak perlu tegak lurus.
+            </p>
+          </div>
+
+          <h3>Latihan 2.7.17–2.7.26: Proyeksi &amp; Aplikasi</h3>
+
+          <p><strong>Soal 1 (2.7.17).</strong> Diketahui $L : \mathbb{R}^2 \to \mathbb{R}^2$ dengan $L(x,y) = (x,0)$. Buktikan bahwa $L$ adalah proyeksi, lalu tentukan $L[\mathbb{R}^2]$ dan $\ker L$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>$L^2(x,y) = L(x,0) = (x,0) = L(x,y)$, jadi $L^2 = L$. $L[\mathbb{R}^2] = \operatorname{Span}\{(1,0)\}$ dan $\ker L = \operatorname{Span}\{(0,1)\}$, sehingga $\mathbb{R}^2 = \operatorname{Span}\{(1,0)\} \oplus \operatorname{Span}\{(0,1)\}$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 2 (2.7.18).</strong> Tunjukkan bahwa $A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix}$ adalah matriks proyeksi, lalu tentukan image dan kernelnya.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>$A^2 = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix}\begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 0 \end{pmatrix} = A$. Karena $A\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x+2y\\0\end{pmatrix}$, maka $\operatorname{Im}(A) = \operatorname{Span}\{(1,0)\}$ dan $\ker A = \operatorname{Span}\{(-2,1)\}$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 3 (2.7.19).</strong> Diketahui $L : \mathbb{R}^3 \to \mathbb{R}^3$ dengan $L(x,y,z) = (x,0,z)$. Buktikan $L$ proyeksi, lalu tentukan $L[\mathbb{R}^3]$ dan $\ker L$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>$L^2(x,y,z) = L(x,0,z) = (x,0,z) = L(x,y,z)$. Image-nya adalah bidang-$xz$: $\operatorname{Span}\{(1,0,0), (0,0,1)\}$, dan kernelnya sumbu-$y$: $\operatorname{Span}\{(0,1,0)\}$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 4 (2.7.20).</strong> Tentukan operator proyeksi $L : \mathbb{R}^2 \to \mathbb{R}^2$ dengan $L[\mathbb{R}^2] = \operatorname{Span}\{(1,1)\}$ dan $\ker L = \operatorname{Span}\{(1,-1)\}$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Tulis $(x,y) = a(1,1) + b(1,-1) \implies a = \frac{x+y}{2},\, b = \frac{x-y}{2}$. Maka $L(x,y) = a(1,1) = \bigl(\frac{x+y}{2}, \frac{x+y}{2}\bigr)$, dengan matriks $[L] = \begin{pmatrix} 1/2 &amp; 1/2 \\ 1/2 &amp; 1/2 \end{pmatrix}$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 5 (2.7.21).</strong> Jika $L$ adalah proyeksi, buktikan bahwa $I - L$ juga proyeksi, serta tunjukkan $\operatorname{Im}(I-L) = \ker L$ dan $\ker(I-L) = \operatorname{Im} L$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>$(I-L)^2 = I - 2L + L^2 = I - 2L + L = I - L$. Jika $v = (I-L)u$, maka $Lv = Lu - L^2u = 0 \implies v \in \ker L$; sebaliknya $w \in \ker L \implies w = (I-L)w \in \operatorname{Im}(I-L)$. Demikian pula $(I-L)v = 0 \iff v = Lv \iff v \in \operatorname{Im} L$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 6 (2.7.22 — Grafika Komputer).</strong> Sebuah titik 3D $(x,y,z)$ diproyeksikan ke lantai $z = 0$ sepanjang arah cahaya $\mathbf{d} = (1,2,1)$. Tentukan operator proyeksinya, buktikan idempoten, dan hitung bayangan titik $(3,4,2)$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Pada garis $(x,y,z) + t(1,2,1)$, syarat lantai $z + t = 0$ memberi $t = -z$, sehingga $L(x,y,z) = (x-z,\, y-2z,\, 0)$. Idempoten: $L^2(x,y,z) = L(x-z, y-2z, 0) = (x-z, y-2z, 0)$. Bayangan $(3,4,2)$ adalah $L(3,4,2) = (1, 0, 0)$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 7 (2.7.23 — Statistika).</strong> Data $v = (4,7,10,13) \in \mathbb{R}^4$ diproyeksikan secara ortogonal ke subruang konstan $W = \operatorname{Span}\{(1,1,1,1)\}$. Tentukan hasil proyeksi dan maknanya.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>$P(v) = \frac{v \cdot \mathbf{1}}{\mathbf{1}\cdot\mathbf{1}}\mathbf{1} = \bar{v}\mathbf{1}$. Dengan $\bar{v} = \frac{4+7+10+13}{4} = 8{,}5$, diperoleh $P(v) = (8{,}5,\, 8{,}5,\, 8{,}5,\, 8{,}5)$ sebagai level rata-rata (<em>baseline</em>) data, dan $v - P(v) = (-4{,}5, -1{,}5, 1{,}5, 4{,}5)$ sebagai fluktuasi sekitar rata-rata.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 8 (2.7.24 — Regresi / <em>Least Squares</em>).</strong> Cocokkan garis $y = a + bx$ pada data $(0,1), (1,2), (2,4)$ dengan proyeksi ke ruang kolom matriks desain $A$.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Dengan $A = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ 1 &amp; 2 \end{pmatrix}$ dan $v = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix}$, persamaan normal $A^T A \begin{pmatrix} a \\ b \end{pmatrix} = A^T v$ memberikan:</p>
+              $$\begin{pmatrix} 3 &amp; 3 \\ 3 &amp; 5 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 7 \\ 10 \end{pmatrix} \implies b = \frac{3}{2}, \quad a = \frac{5}{6}.$$
+              <p>Garis regresi terbaiknya adalah $y = \frac{5}{6} + \frac{3}{2}x$, dan vektor proyeksinya $p = A\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 5/6 &amp; 7/3 &amp; 23/6 \end{pmatrix}^T$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 9 (2.7.25 — Fisika).</strong> Gaya $\mathbf{F} = (6,8)\text{ N}$ diproyeksikan secara ortogonal ke arah horizontal $(1,0)$. Tentukan komponen horizontal dan vertikalnya.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Operator proyeksi $L(x,y) = (x,0)$ memenuhi $L^2 = L$. Diperoleh komponen horizontal $\mathbf{F}_{\parallel} = L(\mathbf{F}) = (6,0)\text{ N}$ dan komponen vertikal $\mathbf{F}_{\perp} = \mathbf{F} - L(\mathbf{F}) = (0,8)\text{ N}$.</p>
+            </div>
+          </details>
+
+          <p><strong>Soal 10 (2.7.26 — Pemrosesan Sinyal).</strong> Sinyal $x = (3,5,7,9)$ ingin dihilangkan komponen DC-nya dengan proyeksi $P$ ke vektor konstan $\mathbf{1}$ dan $Q = I - P$. Tentukan $Q(x)$ dan buktikan $Q$ proyeksi.</p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Rata-rata sinyal $\bar{x} = 6$, sehingga komponen DC adalah $P(x) = (6,6,6,6)$, dan komponen tanpa DC adalah $Q(x) = x - P(x) = (-3,-1,1,3)$. Karena $P^2 = P$, maka $Q^2 = (I-P)^2 = I - 2P + P^2 = I - P = Q$, sehingga $Q$ berperan sebagai <em>high-pass filter</em> yang membuang komponen DC. (<a href="https://colab.research.google.com/drive/1olqoTvHYG1NW-pT8YL4OWRDvulj4c2GP?usp=sharing" target="_blank" rel="noopener noreferrer">Lihat implementasi proyeksi pada kriptografi di Colab</a>.)</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 2.8: APLIKASI NYATA TRANSFORMASI LINIER
+             ================================================================ -->
+        <section id="aplikasi-nyata" aria-labelledby="heading-2-8">
+          <h2 id="heading-2-8">2.8 Aplikasi Nyata Transformasi Linier</h2>
+
+          <h3>2.8.1 Grafika Komputer: Rotasi 2D</h3>
+          <p>
+            Transformasi linier $R_\theta : \mathbb{R}^2 \to \mathbb{R}^2$ yang merotasi vektor berlawanan arah jarum jam sebesar sudut $\theta$ didefinisikan sebagai:
+          </p>
+          $$R_\theta(x, y) = (x \cos\theta - y \sin\theta,\; x \sin\theta + y \cos\theta).$$
+          <p>
+            Dengan mengevaluasi pada basis standar $\mathbf{e}_1 = (1,0)$ dan $\mathbf{e}_2 = (0,1)$, diperoleh $R_\theta(\mathbf{e}_1) = (\cos\theta, \sin\theta)$ dan $R_\theta(\mathbf{e}_2) = (-\sin\theta, \cos\theta)$, sehingga matriks rotasi standarnya adalah:
+          </p>
+          $$[R_\theta]_{E \leftarrow E} = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}.$$
+
+          <details class="exercise-spoiler">
+            <summary>Simulasi Interaktif Rotasi Vektor 2D dengan SageMath</summary>
+            <div class="exercise-spoiler-body">
+<pre><code>@interact
+def rotasi_vektor(theta_deg=slider(0, 360, 5, default=90, label="Sudut rotasi (derajat)"),
+                  x0=input_box(1, label="x vektor awal", width=20),
+                  y0=input_box(0, label="y vektor awal", width=20)):
+    theta = theta_deg * pi / 180
+    R = matrix([[cos(theta), -sin(theta)],
+                [sin(theta),  cos(theta)]])
+    v = vector([x0, y0])
+    v_rot = R * v
+
+    show(LatexExpr(r"R_\theta \approx %s" % latex(R.n(digits=4))))
+    show(LatexExpr(r"\vec{v} = %s,\quad R_\theta \vec{v} = %s" % (latex(v.n(digits=4).column()), latex(v_rot.n(digits=4).column()))))
+
+    p1 = arrow((0, 0), (v[0], v[1]), color='blue', legend_label="Vektor Awal", width=2)
+    p2 = arrow((0, 0), (v_rot[0], v_rot[1]), color='red', legend_label="Hasil Rotasi", width=2)
+    show(p1 + p2, aspect_ratio=1, gridlines=True, figsize=(4.5, 4.5), title="Rotasi Vektor 2D")</code></pre>
+            </div>
+          </details>
+
+          <h3>2.8.2 Model Dinamis Volatilitas Ekonomi (2D, 3D, &amp; Intervensi Adaptif)</h3>
+          <p>
+            Transformasi keadaan ekonomi dua sektor $\vec{v}_{t+1} = A\vec{v}_t$ dapat dimodelkan sebagai komposisi rotasi dan skala pertumbuhan:
+          </p>
+          $$A = \lambda R_\theta = \lambda \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}, \qquad \lambda \in \mathbb{R}^+.$$
+          <p>
+            Matriks $A$ memiliki nilai eigen kompleks $\lambda_{1,2} = \lambda e^{\pm i\theta}$. Saat $\lambda = 1$ dan $\theta \neq 0$, modulus $|\lambda_{1,2}| = 1$: tidak ada pertumbuhan atau kontraksi permanen, sistem hanya berosilasi (<strong>volatilitas murni</strong>), dan proyeksi terhadap arah pertumbuhan ideal $\vec{u} = (1,1)^T$, yakni $\operatorname{proj}_{\vec{u}}(\vec{v}_t) = \frac{x_t+y_t}{2}\begin{pmatrix}1\\1\end{pmatrix}$, ikut berosilasi.
+          </p>
+
+          <div class="table-wrapper">
+            <table class="math-table">
+              <thead>
+                <tr>
+                  <th>Aspek Sistem 2D</th>
+                  <th>Interpretasi Dinamika Ekonomi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$\lambda = 1$</td>
+                  <td>Tidak ada pertumbuhan maupun kontraksi struktural (sistem konservatif).</td>
+                </tr>
+                <tr>
+                  <td>$\theta \neq 0$</td>
+                  <td>Terjadi rotasi $\implies$ perpindahan dominasi antar sektor secara siklik.</td>
+                </tr>
+                <tr>
+                  <td>Nilai eigen $|\lambda_i| = 1$</td>
+                  <td>Sistem berosilasi permanen tanpa konvergensi; perlu intervensi agar $|\lambda| &gt; 1$.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>Pengembangan 3D &amp; Model Adaptif:</strong> Untuk ekonomi tiga sektor — <strong>Industri ($x$)</strong>, <strong>Jasa ($y$)</strong>, dan <strong>Pertanian ($z$)</strong> — dinamika diperluas menjadi:
+          </p>
+          $$\vec{v}_{t+1} = A_t \vec{v}_t, \qquad A_t = \Lambda_t \cdot R_z\!\left(\frac{\theta_t}{3}\right) R_y\!\left(\frac{\theta_t}{2}\right) R_x(\theta_t) + \operatorname{Noise}_t,$$
+          <p>
+            dengan $\theta_t = \theta_{\mathrm{deg}} + 2t$, gangguan acak $\epsilon_{ij} \in [-\eta, \eta]$, dan matriks pertumbuhan adaptif $\Lambda_t = \operatorname{diag}(\lambda_{x,t}, \lambda_{y,t}, \lambda_{z,t})$ yang menaikkan laju pertumbuhan sektor sebesar $\delta_x = 0{,}05$ (industri), $\delta_y = 0{,}03$ (jasa), atau $\delta_z = 0{,}02$ (pertanian) setiap kali sektor terkait mengalami kontraksi ($x_t &lt; 0$, $y_t &lt; 0$, atau $z_t &lt; 0$). Keselarasan terhadap arah pertumbuhan ideal $\vec{u} = \frac{1}{\sqrt{3}}(1,1,1)^T$ diukur dengan $\operatorname{Proj}_{\vec{u}}(\vec{v}_t) = (\vec{v}_t \cdot \vec{u})\,\vec{u}$.
+          </p>
+
+          <details class="exercise-spoiler">
+            <summary>Simulasi Interaktif Ekonomi 2D, 3D &amp; Adaptif dengan SageMath</summary>
+            <div class="exercise-spoiler-body">
+<pre><code>@interact
+def simulasi_ekonomi_realistik_adaptif(
+    theta_deg=slider(-90, 90, 5, default=20, label="Rotasi Awal (°)"),
+    x0=input_box(100, label="Industri Awal (x0)", width=20),
+    y0=input_box(50, label="Jasa Awal (y0)", width=20),
+    z0=input_box(25, label="Pertanian Awal (z0)", width=20),
+    T=slider(1, 20, 1, default=8, label="Jumlah Kuartal"),
+    noise_level=slider(0, 1/20, 1/200, default=1/100, label="Tingkat Gangguan"),
+    lamb_x=slider(9/10, 6/5, 1/100, default=51/50, label="Pertumbuhan Industri"),
+    lamb_y=slider(9/10, 6/5, 1/100, default=49/50, label="Pertumbuhan Jasa"),
+    lamb_z=slider(9/10, 6/5, 1/100, default=1, label="Pertumbuhan Pertanian")
+):
+    import math
+    v0 = vector(RDF, [x0, y0, z0])
+    u = vector(RDF, [1, 1, 1])
+    u_unit = u / u.norm()
+    data, proyeksi, total_komponen, intervensi_log = [], [], [], []
+    current_v = v0
+
+    for t in range(T + 1):
+        data.append(current_v)
+        proyeksi.append((current_v.dot_product(u_unit)) * u_unit)
+        total_komponen.append(sum(current_v))
+        if t == T:
+            break
+
+        theta_t = (theta_deg + 2 * t) * pi / 180
+        Rx = matrix(RDF, [[1, 0, 0], [0, math.cos(theta_t), -math.sin(theta_t)], [0, math.sin(theta_t), math.cos(theta_t)]])
+        Ry = matrix(RDF, [[math.cos(theta_t/2), 0, math.sin(theta_t/2)], [0, 1, 0], [-math.sin(theta_t/2), 0, math.cos(theta_t/2)]])
+        Rz = matrix(RDF, [[math.cos(theta_t/3), -math.sin(theta_t/3), 0], [math.sin(theta_t/3), math.cos(theta_t/3), 0], [0, 0, 1]])
+
+        dx = 0.05 if current_v[0] &lt; 0 else 0.0
+        dy = 0.03 if current_v[1] &lt; 0 else 0.0
+        dz = 0.02 if current_v[2] &lt; 0 else 0.0
+        lx, ly, lz = float(lamb_x) + dx, float(lamb_y) + dy, float(lamb_z) + dz
+        if dx + dy + dz &gt; 0:
+            intervensi_log.append((t, lx, ly, lz))
+
+        Lambda = diagonal_matrix(RDF, [lx, ly, lz])
+        gangguan = random_matrix(RDF, 3, 3, min=-1.0, max=1.0) * float(noise_level)
+        A = Lambda * Rz * Ry * Rx + gangguan
+        current_v = A * current_v
+
+    t_vals = list(range(len(data)))
+    p1 = line(zip(t_vals, [float(v[0]) for v in data]), color='red', legend_label='Industri', thickness=2)
+    p2 = line(zip(t_vals, [float(v[1]) for v in data]), color='green', legend_label='Jasa', thickness=2)
+    p3 = line(zip(t_vals, [float(v[2]) for v in data]), color='blue', legend_label='Pertanian', thickness=2)
+    p4 = line(zip(t_vals, total_komponen), color='black', legend_label='Total', linestyle='--', thickness=2)
+    (p1 + p2 + p3 + p4).show(legend_loc='upper left', figsize=[7, 4], axes_labels=["Kuartal t", "Kontribusi Sektor"])</code></pre>
+            </div>
+          </details>
+
+          <h3>2.8.3 Kompresi Gambar Berbasis Proyeksi &amp; PCA/SVD</h3>
+          <p>
+            Dalam pengolahan citra digital dan <em>machine learning</em> (seperti PCA), citra berukuran $m \times n$ (1 kanal untuk <em>grey-scale</em>, 3 kanal untuk RGB) diproyeksikan ke subruang berdimensi rendah $r \ll \min(m, n)$ menggunakan proyektor ortogonal $P = U_r U_r^T$ (di mana $P^2 = P$ dan $P = P^T$):
+          </p>
+          $$A \approx P A = U_r U_r^T A.$$
+          <p>
+            Sebagai ilustrasi sederhana, proyeksi $T : \mathbb{R}^3 \to \mathbb{R}^2$ dengan $T(x,y,z) = (x,y)$ memiliki matriks standar $\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$ yang mereduksi dimensi dengan membuang komponen ke-$z$. Kualitas citra terkompresi $\hat{I}$ terhadap citra asli $I$ dievaluasi dengan metrik:
+          </p>
+          $$\operatorname{PSNR} = 10 \cdot \log_{10}\!\left(\frac{255^2}{\operatorname{MSE}}\right), \qquad \operatorname{MSE} = \frac{1}{mn}\sum_{i=1}^m\sum_{j=1}^n \bigl(I(i,j) - \hat{I}(i,j)\bigr)^2,$$
+          $$\operatorname{SSIM}(x, y) = \frac{(2\mu_x\mu_y + C_1)(2\sigma_{xy} + C_2)}{(\mu_x^2 + \mu_y^2 + C_1)(\sigma_x^2 + \sigma_y^2 + C_2)}.$$
+
+          <div class="table-wrapper">
+            <table class="math-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>PSNR (<em>Peak Signal-to-Noise Ratio</em>)</th>
+                  <th>SSIM (<em>Structural Similarity Index</em>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Basis Evaluasi</td>
+                  <td>Galat kuadrat piksel (MSE)</td>
+                  <td>Luminans, kontras, dan struktur visual lokal</td>
+                </tr>
+                <tr>
+                  <td>Rentang Nilai</td>
+                  <td>$0 - \infty\text{ dB}$ (&gt; 30 dB umumnya baik)</td>
+                  <td>$0 - 1$ (mendekati 1 = sangat mirip)</td>
+                </tr>
+                <tr>
+                  <td>Karakteristik</td>
+                  <td>Mudah dihitung, kurang mencerminkan persepsi mata</td>
+                  <td>Lebih akurat secara perseptual, komputasi lebih kompleks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Simulasi kompresi citra Python/Colab tersedia pada <a href="https://colab.research.google.com/drive/13bKn5vSuTmp03_9lLs60z9Hl4ctSSV50?usp=sharing" target="_blank" rel="noopener noreferrer">notebook Google Colab</a>.
+          </p>
+
+          <div class="math-box note">
+            <span class="math-box-title">Ringkasan Bab 2</span>
+            <p>
+              Transformasi linier menjembatani ruang vektor melalui pemetaan yang melestarikan struktur linier. Kernel dan image mengukur informasi yang hilang dan dicapai (dikuantifikasi oleh Teorema Rank–Nulitas $\dim V = \dim \ker L + \dim L[V]$), representasi matriks mengubah pemetaan abstrak menjadi aljabar matriks ($[L(\mathbf{v})]_C = [L]_{C\leftarrow B}[\mathbf{v}]_B$), sementara ruang hasil bagi, isomorfisma, similaritas, dan proyeksi ($L^2 = L \implies V = L[V] \oplus \ker L$) menjadi pondasi langsung bagi teori dualitas dan analisis operator.
+            </p>
+          </div>
+        </section>
+
+        <!-- Navigasi Bawah Halaman -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-1-ruang-vektor.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 01: Ruang Vektor</span>
+          </a>
+
+          <a href="bab-3-ruang-dual.html" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Bab Selanjutnya →</span>
+            <span class="chapter-nav-title">Bab 03: Ruang Dual</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

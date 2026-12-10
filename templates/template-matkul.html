@@ -165,7 +165,7 @@
           <span class="page-badge">Bab 02 • Contoh Template Bab</span>
           <h1>Deret Taylor, Transformasi Fourier, dan Integral Tak Wajar</h1>
           <p class="page-subtitle">
-            Halaman ini adalah <em>Master Template</em> standar penulisan bab mata kuliah. Mendukung notasi inline seperti $f : \mathbb{R} \to \mathbb{C}$ maupun \(\forall \varepsilon > 0\), serta blok persamaan panjang yang dapat di-scroll horizontal pada layar ponsel (~393px).
+            Halaman ini adalah <em>Master Template</em> standar penulisan bab mata kuliah. Mendukung notasi inline seperti $f : \mathbb{R} \to \mathbb{C}$ maupun \(\forall \varepsilon &gt; 0\), serta blok persamaan panjang yang dapat di-scroll horizontal pada layar ponsel (~393px).
           </p>
         </header>
 
@@ -179,7 +179,7 @@
           <div class="math-box definition">
             <span class="math-box-title">Definisi 2.1 (Transformasi Fourier pada \(L^1(\mathbb{R})\))</span>
             <p>
-              Misalkan $f : \mathbb{R} \to \mathbb{C}$ adalah fungsi terintegral Lebesgue pada garis real sedemikian sehingga \(\int_{-\infty}^{\infty} |f(x)| \, dx < \infty\). Transformasi Fourier dari $f$, dinotasikan sebagai $\hat{f}(\xi)$, didefinisikan untuk setiap frekuensi $\xi \in \mathbb{R}$ oleh integral:
+              Misalkan $f : \mathbb{R} \to \mathbb{C}$ adalah fungsi terintegral Lebesgue pada garis real sedemikian sehingga \(\int_{-\infty}^{\infty} |f(x)| \, dx &lt; \infty\). Transformasi Fourier dari $f$, dinotasikan sebagai $\hat{f}(\xi)$, didefinisikan untuk setiap frekuensi $\xi \in \mathbb{R}$ oleh integral:
             </p>
             $$\hat{f}(\xi) = \int_{-\infty}^{\infty} f(x) \, e^{-2\pi i x \xi} \, dx$$
           </div>
@@ -206,7 +206,7 @@
             </p>
             $$f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^n = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f^{(3)}(0)}{3!}x^3 + \frac{f^{(4)}(0)}{4!}x^4 + \cdots + \frac{1}{(k-1)!} \int_{0}^{x} (x - t)^{k-1} f^{(k)}(t) \, dt$$
             <p>
-              Lebih lanjut, untuk deret Riemann $\zeta(s)$ dan integral Gaussian tergeneralisasi pada domain kompleks $\operatorname{Re}(s) > 1$, berlaku hubungan:
+              Lebih lanjut, untuk deret Riemann $\zeta(s)$ dan integral Gaussian tergeneralisasi pada domain kompleks $\operatorname{Re}(s) &gt; 1$, berlaku hubungan:
             </p>
             \[\Gamma(s)\,\zeta(s) = \int_{0}^{\infty} \frac{x^{s-1}}{e^x - 1} \, dx = \int_{0}^{\infty} x^{s-1} \left( \sum_{n=1}^{\infty} e^{-nx} \right) dx = \sum_{n=1}^{\infty} \int_{0}^{\infty} x^{s-1} e^{-nx} \, dx = \sum_{n=1}^{\infty} \frac{\Gamma(s)}{n^s}\]
           </div>

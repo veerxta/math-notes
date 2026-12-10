@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 3: Ruang Dual — Fungsional linear, basis dual, hiperruang dan hiperbidang, ruang bidual, pemetaan transposisi, bentuk bilinear, dekomposisi blok diagonal, grup matriks, dan matriks self-adjoint/Hermitian.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 3: Ruang Dual — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link active" aria-current="page">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#dualitas-bidual" class="nav-link"><span>§3.1</span><span>Dualitas &amp; Bidual</span></a></li>
+          <li><a href="#transposisi-dualitas" class="nav-link"><span>§3.2</span><span>Transposisi &amp; Dualitas</span></a></li>
+          <li><a href="#bentuk-bilinear" class="nav-link"><span>§3.3</span><span>Bentuk Bilinear</span></a></li>
+          <li><a href="#operator-jumlah-langsung" class="nav-link"><span>§3.4</span><span>Operator &amp; Blok Diagonal</span></a></li>
+          <li><a href="#grup-matriks" class="nav-link"><span>§3.5</span><span>Grup Matriks</span></a></li>
+          <li><a href="#matriks-self-adjoint" class="nav-link"><span>§3.6</span><span>Matriks Self-Adjoint</span></a></li>
+          <li><a href="#real-problem-dual" class="nav-link"><span>§3.7</span><span>Contoh Real Problem</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 3: Ruang Dual
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 3: Ruang Dual</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 03</span>
+          <h1>3. Ruang Dual</h1>
+          <p class="page-subtitle">
+            Kajian mengenai fungsional linear, ruang dual $V^*$ dan basis dual $B^*$, hiperruang &amp; hiperbidang, ruang bidual $V^{**}$ dan pemetaan kanonik, transposisi transformasi dual ($[L^*] = [L]^T$), bentuk bilinear &amp; kongruensi, dekomposisi blok diagonal, grup matriks ($\mathrm{GL}_n, O_n, U_n$), serta matriks Hermitian/self-adjoint.
+          </p>
+        </header>
+
+        <!-- ================================================================
+             SUB-BAB 3.1: DUALITAS DAN BIDUAL
+             ================================================================ -->
+        <section id="dualitas-bidual" aria-labelledby="heading-3-1">
+          <h2 id="heading-3-1">3.1 Dualitas dan Bidual</h2>
+          <p>
+            Pemetaan linear dari suatu ruang vektor $V$ langsung ke lapangan skalarnya $\mathbb{F}$ memainkan peran fundamental dalam aljabar linear maupun analisis fungsional. Pemetaan semacam ini disebut <strong>fungsional linear</strong>, dan koleksinya membentuk ruang vektor baru yang disebut <strong>ruang dual</strong> $V^* = \mathcal{L}(V, \mathbb{F})$.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.1.3 (Fungsional Linear &amp; Ruang Dual $V^*$)</span>
+            <p>
+              Sebuah <strong>fungsional linear</strong> pada ruang vektor $V$ atas lapangan $\mathbb{F}$ adalah pemetaan $\varphi : V \to \mathbb{F}$ yang memenuhi:
+            </p>
+            <ul>
+              <li><strong>Aditivitas:</strong> $\varphi(f + g) = \varphi(f) + \varphi(g)$,</li>
+              <li><strong>Homogenitas:</strong> $\varphi(\alpha f) = \alpha \varphi(f)$</li>
+            </ul>
+            <p>
+              untuk semua $f, g \in V$ dan $\alpha \in \mathbb{F}$. Himpunan semua fungsional linear pada $V$ disebut <strong>ruang dual</strong> dari $V$, dinotasikan $V^* = \mathcal{L}(V, \mathbb{F})$.
+            </p>
+          </div>
+
+          <p id="Contoh312">
+            <strong>Contoh 3.1.2 &amp; 3.1.4 (Fungsional Integral pada $C([0,1])$).</strong> Misalkan $V = C([0,1])$ adalah ruang vektor fungsi kontinu dari $[0,1]$ ke $\mathbb{R}$. Buktikan bahwa $\varphi(f) = \int_0^1 f(t)\,dt$ adalah fungsional linear pada $V$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <ul>
+                <li><strong>Aditivitas:</strong> $\varphi(f + g) = \int_0^1 (f(t) + g(t))\,dt = \int_0^1 f(t)\,dt + \int_0^1 g(t)\,dt = \varphi(f) + \varphi(g)$.</li>
+                <li><strong>Homogenitas:</strong> $\varphi(\alpha f) = \int_0^1 \alpha f(t)\,dt = \alpha \int_0^1 f(t)\,dt = \alpha\varphi(f)$.</li>
+              </ul>
+              <p>Jadi pemetaan integral $\varphi$ merupakan elemen di ruang dual $C([0,1])^*$.</p>
+            </div>
+          </details>
+
+          <div class="math-box note">
+            <span class="math-box-title">Catatan Dimensi Ruang Dual</span>
+            <p>
+              Berdasarkan Teorema 2.5.13 ($\dim \mathcal{L}(V, W) = mn$), karena $V^* = \mathcal{L}(V, \mathbb{F})$ dan $\dim \mathbb{F} = 1$, jika $\dim V = n$ berhingga maka $\dim V^* = n \times 1 = n$. Namun pada dimensi tak hingga, bisa terjadi $V \not\cong V^*$ (di mana $V^*$ sering disebut <em>ruang dual aljabar penuh</em>).
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.1.5 (Ruang Dual dari $\mathbb{F}^n$)</span>
+            <p>
+              Ruang dual dari ruang vektor kolom $\mathbb{F}^n$ isomorfik dengan ruang vektor baris $\mathbb{F}_n$:
+            </p>
+            $$(\mathbb{F}^n)^* \cong \mathbb{F}_n$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.1.5.</span>
+            <p>
+              Untuk setiap vektor baris $\mathbf{a} = (a_1, \dots, a_n) \in \mathbb{F}_n$ dan vektor kolom $\mathbf{x} = (x_1, \dots, x_n)^T \in \mathbb{F}^n$, definisikan $\varphi_{\mathbf{a}}(\mathbf{x}) = \mathbf{a}\cdot \mathbf{x} = \sum_{i=1}^n a_i x_i$. Pemetaan $\Phi : \mathbb{F}_n \to (\mathbb{F}^n)^*$ dengan $\Phi(\mathbf{a}) = \varphi_{\mathbf{a}}$ adalah isomorfisma karena linear, injektif ($\varphi_{\mathbf{a}} = 0 \implies a_i = \varphi_{\mathbf{a}}(\mathbf{e}_i) = 0 \implies \mathbf{a} = \mathbf{0}$), dan surjektif (setiap $\varphi \in (\mathbb{F}^n)^*$ ditentukan oleh $\mathbf{a} = (\varphi(\mathbf{e}_1), \dots, \varphi(\mathbf{e}_n))$).
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.1.6:</strong> Untuk $\mathbf{a} = (2, -1, 3) \in \mathbb{F}_3$ dan $\mathbf{x} = (x_1, x_2, x_3)^T \in \mathbb{F}^3$, pemetaan $\varphi(\mathbf{x}) = 2x_1 - x_2 + 3x_3$ adalah elemen $(\mathbb{F}^3)^*$.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.1.7 (Transpos &amp; Basis Dual $B^*$)</span>
+            <p>
+              <strong>Transpos</strong> dari matriks $A = [a_{ij}]$ adalah $A^T = [c_{ij}]$ dengan $c_{ij} = a_{ji}$. Pemetaan $v \mapsto v^T$ adalah isomorfisma kanonik $\mathbb{F}_n \to \mathbb{F}^n$.
+            </p>
+            <p>
+              Untuk ruang vektor $V$ dengan basis $B = \{b_j\}_{j \in J}$, setiap elemen $f_i$ dalam <strong>basis dual</strong> $B^* = \{f_i\}_{i \in J} \subseteq V^*$ didefinisikan dengan memperluas secara linear aturan delta Kronecker:
+            </p>
+            $$f_i(b_j) = \delta(i, j) = \begin{cases} 1, &amp; \text{jika } i = j, \\ 0, &amp; \text{jika } i \neq j. \end{cases} \tag{3.1.1}$$
+          </div>
+
+          <p>
+            <strong>Contoh 3.1.8 (Evaluasi Basis Dual dan Kebebasan Linier).</strong> Misalkan $V = \operatorname{Span}(B)$ dengan $B = \{b_1, b_2, b_3\} = \{\sin t, \cos t, e^t\} \subseteq C(\mathbb{R})$, dan $v = 2\sin t + 3\cos t - e^t$. Jika $B^* = \{f_1, f_2, f_3\}$, tentukan nilai $f_i(v)$ dan buktikan $B^*$ bebas linier di $V^*$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Berdasarkan $f_i(b_j) = \delta_{i,j}$, diperoleh $f_1(v) = 2$, $f_2(v) = 3$, dan $f_3(v) = -1$.</p>
+              <p>Untuk membuktikan kebebasan linier, misalkan $\alpha_1 f_1 + \alpha_2 f_2 + \alpha_3 f_3 = 0 \in V^*$. Evaluasi pada masing-masing vektor basis:</p>
+              <ul>
+                <li>Pada $b_1$: $\alpha_1(1) + \alpha_2(0) + \alpha_3(0) = \alpha_1 = 0$.</li>
+                <li>Pada $b_2$: $\alpha_1(0) + \alpha_2(1) + \alpha_3(0) = \alpha_2 = 0$.</li>
+                <li>Pada $b_3$: $\alpha_1(0) + \alpha_2(0) + \alpha_3(1) = \alpha_3 = 0$.</li>
+              </ul>
+              <p>Jadi $\alpha_1 = \alpha_2 = \alpha_3 = 0$, sehingga $B^*$ bebas linier di $V^*$.</p>
+            </div>
+          </details>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.1.9 (Basis Dual adalah Basis untuk $V^*$)</span>
+            <p>
+              Jika $B = \{b_1, \dots, b_n\}$ adalah basis bagi ruang vektor $V$ berdimensi $n$, maka $B^* = \{f_1, \dots, f_n\}$ yang memenuhi $f_i(b_j) = \delta_{i,j}$ merupakan <strong>basis untuk ruang dual $V^*$</strong>, dan setiap $\phi \in V^*$ dapat diekspresikan sebagai $\phi = \sum_{j=1}^n \phi(b_j) f_j$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.1.9.</span>
+            <p><strong>1. Bebas linier:</strong> Jika $\sum_{i=1}^n \alpha_i f_i = 0$, evaluasi di $b_j$ memberi $\alpha_j = 0$ untuk semua $j$.</p>
+            <p><strong>2. Merentang $V^*$:</strong> Ambil sembarang $\phi \in V^*$. Untuk setiap $v = \sum_{j=1}^n v_j b_j \in V$ (dengan $v_j = f_j(v)$):</p>
+            $$\phi(v) = \sum_{j=1}^n v_j \phi(b_j) = \sum_{j=1}^n \phi(b_j) f_j(v) \implies \phi = \sum_{j=1}^n \phi(b_j) f_j.$$
+            <p>Jadi $B^*$ adalah basis untuk $V^*$ dan $\dim V^* = \dim V = n$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.1.10 &amp; 3.1.11 (Basis Dual Standar &amp; Kasus Tak Hingga).</strong> (a) Untuk basis standar $E = \{e_1, \dots, e_n\}$ di $\mathbb{F}^n$, basis dualnya adalah $E^* = \{e_1^T, \dots, e_n^T\}$ di $\mathbb{F}_n$, dan koordinat baris $y = \sum_{i=1}^n a_i e_i^T$ relatif terhadap $E^*$ adalah $[y]_{E^*} = y^T$. (b) Pada ruang tak hingga $\mathbb{R}[t]$ dengan basis $B = \{1, t, t^2, \dots\}$ dan $B^* = \{f_0, f_1, \dots\}$, fungsional integral $f(p(t)) = \int_0^1 p(t)\,dt$ dapat ditulis sebagai jumlah formal:
+          </p>
+          $$f = f_0 + \frac{1}{2}f_1 + \frac{1}{3}f_2 + \dots + \frac{1}{n+1}f_n + \dots$$
+
+          <h3>3.1.12 Hiperruang, Hiperbidang, dan Ruang Bidual</h3>
+          <p>
+            Karena lapangan skalar $\mathbb{F}$ berdimensi $1$ atas dirinya sendiri, suatu fungsional linier $f \in V^*$ bernilai identik nol atau surjektif ke $\mathbb{F}$. Berdasarkan Teorema 2.5.6 ($L[V] \cong V/\ker L$), jika $f \in V^*$ tak nol maka $\dim(V/\ker f) = 1$.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.1.12 (Hiperruang &amp; Hiperbidang)</span>
+            <p>
+              <strong>Hiperruang</strong> (<em>hyperspace</em>) adalah subruang $W \le V$ dengan $\dim(V/W) = 1$ (subruang berkodimensi $1$, misalnya bidang di $\mathbb{R}^3$ atau garis melalui asal di $\mathbb{R}^2$). <strong>Hiperbidang</strong> (<em>hyperplane</em>) adalah <strong>koset</strong> $v + W$ dari suatu hiperruang $W$ (yang bersesuaian dengan himpunan solusi $f(v) = c$ untuk suatu $f \in V^* \setminus \{0\}$).
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.1.13 &amp; 3.1.14 (Karakterisasi Hiperruang &amp; Subruang Berkode-dimensi $k$)</span>
+            <ul>
+              <li><strong>Teorema 3.1.13:</strong> Suatu himpunan bagian $W \subseteq V$ adalah hiperruang jika dan hanya jika $W = \ker f$ untuk suatu fungsional tak nol $f \in V^*$.</li>
+              <li><strong>Teorema 3.1.14:</strong> Jika $W \le V$ memenuhi $\dim(V/W) = k$, maka $W$ adalah irisan dari $k$ hiperruang di $V$:
+                $$\boxed{W = \ker(f_1) \cap \ker(f_2) \cap \cdots \cap \ker(f_k)}$$
+                untuk $k$ fungsional bebas linier $f_1, \dots, f_k \in V^*$.
+              </li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.1.13 &amp; 3.1.14.</span>
+            <p><strong>Bukti 3.1.13:</strong> Jika $f \neq 0$, maka $V/\ker f \cong \mathbb{F}$ berdimensi $1$. Sebaliknya, jika $W$ hiperruang dengan komplemen berdimensi $1$ berbasiskan $\{b\}$, setiap $v \in V$ tertulis tunggal sebagai $v = w + cb$ ($w \in W$). Definisikan $f(w + cb) := c$; maka $f \in V^* \setminus \{0\}$ dan $W = \ker f$.</p>
+            <p><strong>Bukti 3.1.14:</strong> Dengan pemetaan kanonik $\pi : V \to V/W$, pemetaan $\Psi(\phi) = \phi \circ \pi$ mengisomorfkan $(V/W)^*$ dengan $\{f \in V^* \mid W \subseteq \ker f\}$, yang berdimensi $k$. Pilih basis $\{f_1, \dots, f_k\}$ dari subruang fungsional tersebut; karena kebebasan liniernya memberi $k$ kendala independen pada $V$ (dalam dimensi hingga $\dim(\bigcap_{i=1}^k \ker f_i) = \dim V - k = \dim W$), dan dalam dimensi umum setiap $v \notin W$ dapat dipisahkan oleh suatu $\phi \in (V/W)^*$ dengan $\phi(v + W) \neq 0$, maka $W = \bigcap_{i=1}^k \ker(f_i)$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.1.15 (Ruang Bidual $V^{**}$ &amp; Pemetaan Kanonik)</span>
+            <p>
+              <strong>Ruang bidual</strong> dari $V$ adalah ruang dual dari $V^*$, yaitu $V^{**} = (V^*)^*$. Pemetaan evaluasi $\varphi : V \to V^{**}$ didefinisikan oleh:
+            </p>
+            $$\varphi(v)(f) := f(v) \qquad \forall v \in V,\; f \in V^* \tag{3.1.2}$$
+          </div>
+
+          <div class="math-box theorem" id="Teorema3116">
+            <span class="math-box-title">Teorema 3.1.16 &amp; 3.1.17 (Injeksi Kanonik &amp; Isomorfisma Kanonik pada Dimensi Hingga)</span>
+            <ul>
+              <li><strong>Teorema 3.1.16:</strong> Untuk sembarang ruang vektor $V$, pemetaan $\varphi : V \to V^{**}$ adalah transformasi linier injektif, sehingga $V \cong \varphi[V] \subseteq V^{**}$ secara kanonik.</li>
+              <li><strong>Teorema 3.1.17:</strong> Jika $V$ berdimensi hingga, maka $\varphi : V \to V^{**}$ adalah isomorfisma kanonik ($V \cong V^{**}$).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.1.16 &amp; 3.1.17.</span>
+            <p><strong>1. $\varphi(v) \in V^{**}$ &amp; $\varphi$ linier:</strong> $\varphi(v)(cf_1+f_2) = (cf_1+f_2)(v) = c\varphi(v)(f_1) + \varphi(v)(f_2)$ dan $\varphi(cv_1+v_2)(f) = f(cv_1+v_2) = c\varphi(v_1)(f) + \varphi(v_2)(f)$.</p>
+            <p><strong>2. Injektif:</strong> Jika $v \neq 0$, perluas $\{v\}$ menjadi basis $B$ bagi $V$ dan definisikan $f \in V^*$ dengan $f(v) = 1$ dan $f(x) = 0$ untuk $x \in B \setminus \{v\}$. Maka $\varphi(v)(f) = f(v) = 1 \neq 0$, sehingga $\ker \varphi = \{0\}$.</p>
+            <p><strong>3. Dimensi hingga:</strong> Karena $\dim V = \dim V^* = \dim V^{**}$, pemetaan linier injektif $\varphi : V \to V^{**}$ otomatis bijektif (isomorfisma kanonik tanpa bergantung pada pemilihan basis).</p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.1.18 (Pemetaan Dual $L^*$)</span>
+            <p>
+              Untuk transformasi linier $L \in \mathcal{L}(V, W)$, <strong>pemetaan dual</strong> (<em>dual map</em>) dari $L$ adalah $L^* : W^* \to V^*$ yang didefinisikan oleh:
+            </p>
+            $$L^*(f)(v) := f(L(v)) \qquad \forall f \in W^*,\; v \in V.$$
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.1.19 (Kelinieran Pemetaan Dual $L \mapsto L^*$)</span>
+            <p>
+              Untuk setiap $L \in \mathcal{L}(V, W)$ berlaku $L^* \in \mathcal{L}(W^*, V^*)$, dan pemetaan $L \mapsto L^*$ merupakan transformasi linier dari $\mathcal{L}(V, W)$ ke $\mathcal{L}(W^*, V^*)$ (yaitu $(cL + T)^* = cL^* + T^*$).
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.1.19.</span>
+            <p>Untuk $f, g \in W^*$, $c \in \mathbb{F}$, dan $v \in V$:</p>
+            $$\begin{aligned}
+            L^*(cf + g)(v) &amp;= (cf+g)(L(v)) = cf(L(v)) + g(L(v)) = \bigl(cL^*(f) + L^*(g)\bigr)(v), \\
+            (cL + T)^*(f)(v) &amp;= f(cL(v) + T(v)) = c f(L(v)) + f(T(v)) = \bigl(cL^* + T^*\bigr)(f)(v).
+            \end{aligned}$$
+          </div>
+
+          <h3>3.1.20 Soal dan Pembahasan: Ruang Dual &amp; Fungsional Linear</h3>
+          <details class="exercise-spoiler">
+            <summary>Buka 10 Soal &amp; Pembahasan Lengkap (§3.1.20)</summary>
+            <div class="exercise-spoiler-body">
+              <ol>
+                <li><strong>Evaluasi fungsional pada $\mathbb{R}^3$:</strong> Untuk $\varphi(x, y, z) = 2x - y + 3z$, pemetaan ini linier dan vektor baris representasinya adalah $(2, -1, 3) \in \mathbb{R}_3$.</li>
+                <li><strong>Isomorfisma $v \mapsto v^T$:</strong> Pemetaan $\mathbb{F}^n \to \mathbb{F}_n$ linier, injektif (transpos tunggal), dan surjektif (setiap vektor baris adalah transpos vektor kolom), sehingga merupakan isomorfisma kanonik.</li>
+                <li><strong>Mengapa $f \in V^*$ selalu nol identik atau surjektif ke $\mathbb{F}$?</strong> Karena $\dim \mathbb{F} = 1$, maka $\dim(\operatorname{Im} f) \in \{0, 1\}$. Jika $0$, $f \equiv 0$; jika $1$, $\operatorname{Im} f = \mathbb{F}$ (surjektif).</li>
+                <li><strong>Sifat Trace pada $M_n(F)$:</strong> (a) $\operatorname{Tr}(cA+B) = \sum_i (ca_{ii} + b_{ii}) = c\operatorname{Tr}(A) + \operatorname{Tr}(B)$ (linier). (b) $\operatorname{Tr}(A^T) = \sum_i a_{ii} = \operatorname{Tr}(A)$. (c) $\operatorname{Tr}(AB) = \sum_i \sum_j a_{ij}b_{ji} = \sum_j \sum_i b_{ji}a_{ij} = \operatorname{Tr}(BA)$.</li>
+                <li><strong>$B^*$ adalah basis $V^*$:</strong> $\sum_i c_i f_i = 0 \implies \sum_i c_i f_i(b_j) = c_j = 0$, sehingga $B^*$ bebas linier dengan jumlah elemen $n = \dim V^*$.</li>
+                <li><strong>Nama pemetaan $v \mapsto (f_1(v), \dots, f_n(v))$:</strong> Pemetaan koordinat terhadap basis $B$, yaitu $[\cdot]_B : V \to \mathbb{F}^n$.</li>
+                <li><strong>Basis dual untuk $B = \{(1,1), (1,-1)\}$:</strong> Tulis $(x,y) = a(1,1) + b(1,-1) \implies a+b=x,\; a-b=y \implies f_1(x,y) = \frac{x+y}{2}$ dan $f_2(x,y) = \frac{x-y}{2}$.</li>
+                <li><strong>Basis dual untuk $B = \{1+t, 1+2t\} \subset \mathbb{R}[t]_1$:</strong> Dari $a+bt = c(1+t) + d(1+2t)$ diperoleh $c+d=a$ dan $c+2d=b$, sehingga $f_1(a+bt) = 2a - b$ dan $f_2(a+bt) = b - a$.</li>
+                <li><strong>Fungsional integral pada $\mathbb{R}[t]_1$:</strong> Diberikan $f_1(p) = \int_0^1 p(t)\,dt = a + \frac{b}{2}$ dan $f_2(p) = \int_0^2 p(t)\,dt = 2a + 2b$. (a) Matriks koefisien $\begin{bmatrix} 1 &amp; 1/2 \\ 2 &amp; 2 \end{bmatrix}$ berdeterminan $1 \neq 0$, sehingga $\{f_1, f_2\}$ basis dualnya. (b) Matriks inversnya $\begin{bmatrix} 2 &amp; -1/2 \\ -2 &amp; 1 \end{bmatrix}$ menghasilkan basis dual balik $v_1(t) = 2 - 2t$ dan $v_2(t) = -\frac{1}{2} + t$ (verifikasi: $f_i(v_j) = \delta_{ij}$).</li>
+                <li><strong>Apakah sebarang isomorfisma $\varphi : V \to V^*$ memetakan $B$ ke $B^*$?</strong> Tidak selalu. Sifat $\varphi(b_i)(b_j) = \delta_{ij}$ hanya dijamin jika $\varphi$ dibangun dari basis $B$ atau hasil kali dalam ortonormal $\langle \cdot, b_i \rangle$.</li>
+              </ol>
+            </div>
+          </details>
+
+          <p>
+            <strong>Masalah Nyata 3.1.21 (Rekonstruksi Sinyal ECG dari Evaluasi Fungsional &amp; Ruang Bidual).</strong> Dalam rekaman ECG atau telemetri, sinyal kontinu $f \in C([0,1])$ hanya terekam melalui sejumlah evaluasi fungsional linier $L_i(f) \in C([0,1])^*$, misalnya proyeksi $\langle f, t^k \rangle = \int_0^1 f(t)t^k\,dt$. Rekonstruksi polinomial $f_N(t) = \sum_{k=0}^{N-1} c_k t^k$ dengan $c_k = \frac{\langle f, t^k \rangle}{\langle t^k, t^k \rangle}$ memetakan kembali evaluasi dual menjadi fungsi hampiran di dalam ruang bidual $C([0,1])^{**}$ dengan ukuran galat $\operatorname{RMS} = \sqrt{\frac{1}{b-a}\int_a^b (f(t)-f_N(t))^2\,dt}$.
+          </p>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.2: TRANSPOSISI DAN DUALITAS
+             ================================================================ -->
+        <section id="transposisi-dualitas" aria-labelledby="heading-3-2">
+          <h2 id="heading-3-2">3.2 Transposisi dan Dualitas</h2>
+
+          <div class="math-box theorem" id="Teorema322">
+            <span class="math-box-title">Teorema 3.2.2 – 3.2.5 (Sifat Aljabar Transpos, Rank, dan Invers)</span>
+            <ul>
+              <li><strong>Teorema 3.2.2 &amp; 3.2.3:</strong> Pemetaan transpos $A \mapsto A^T$ adalah isomorfisma ruang vektor dari $M_{m,n}(\mathbb{F})$ ke $M_{n,m}(\mathbb{F})$ yang memenuhi $(cA+B)^T = cA^T + B^T$ dan $(A^T)^T = A$.</li>
+              <li id="Teorema324"><strong>Teorema 3.2.4:</strong> Jika $AB$ terdefinisi, maka $(AB)^T = B^T A^T$.</li>
+              <li id="Teorema325"><strong>Teorema 3.2.5:</strong> Untuk $A \in M_{m,n}(\mathbb{F})$: (a) transpos mengisomorfkan $\operatorname{Col}(A)$ ke $\operatorname{Row}(A^T)$ dan $\operatorname{Row}(A)$ ke $\operatorname{Col}(A^T)$; (b) $\operatorname{rank}(A) = \operatorname{rank}(A^T)$; (c) $A$ invertibel $\iff A^T$ invertibel, dengan $(A^T)^{-1} = (A^{-1})^T$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.2.4 &amp; 3.2.5.</span>
+            <p>Entri ke-$(i,j)$ dari $(AB)^T$ adalah $(AB)_{ji} = \sum_{k=1}^n a_{jk}b_{ki} = \sum_{k=1}^n (B^T)_{ik}(A^T)_{kj} = (B^T A^T)_{ij}$. Akibatnya, $\operatorname{rank}(A) = \dim\operatorname{Col}(A) = \dim\operatorname{Row}(A^T) = \operatorname{rank}(A^T)$, dan $AA^{-1} = I_n \implies (A^{-1})^T A^T = I_n = A^T (A^{-1})^T$, sehingga $(A^T)^{-1} = (A^{-1})^T$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.2.6 (Verifikasi Dualitas Ruang Baris &amp; Ruang Kolom).</strong> Diberikan $A = \begin{bmatrix} 1 &amp; 1 &amp; -2 &amp; 4 &amp; 5 \\ 2 &amp; 2 &amp; -3 &amp; 1 &amp; 3 \\ 3 &amp; 3 &amp; -4 &amp; -2 &amp; 1 \end{bmatrix}$. Bandingkan basis $\operatorname{Col}(A), \operatorname{Row}(A)$ dengan $\operatorname{Row}(A^T), \operatorname{Col}(A^T)$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Verifikasi SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Bentuk eselon baris tereduksi dari $A$ dan $A^T$ adalah:</p>
+              $$\operatorname{rref}(A) = \begin{bmatrix} 1 &amp; 1 &amp; 0 &amp; -10 &amp; -9 \\ 0 &amp; 0 &amp; 1 &amp; -7 &amp; -7 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}, \qquad \operatorname{rref}(A^T) = \begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}.$$
+              <p>Kolom pivot $A$ (kolom ke-1 dan ke-3) menghasilkan basis $\operatorname{Col}(A) = \{(1,2,3)^T, (-2,-3,-4)^T\}$, yang merupakan transpos dari baris-baris tak nol $\operatorname{rref}(A^T)$: $\{(1,0,-1), (0,1,2)\}$ (keduanya merentang ruang berdimensi $2$ yang sama di $\mathbb{R}^3$). Demikian pula $\operatorname{Row}(A)$ berdimensi $2$ sama dengan $\operatorname{Col}(A^T)$.</p>
+<pre><code>A = Matrix(QQ, [[1, 1, -2, 4, 5],
+                [2, 2, -3, 1, 3],
+                [3, 3, -4, -2, 1]])
+AT = A.transpose()
+assert A.row_space() == AT.column_space()
+assert A.column_space() == AT.row_space()
+print("Echelon A:\n", A.echelon_form())
+print("Echelon A^T:\n", AT.echelon_form())</code></pre>
+            </div>
+          </details>
+
+          <div class="math-box theorem" id="Teorema327">
+            <span class="math-box-title">Teorema 3.2.7 &amp; 3.2.8 (Representasi Matriks Transformasi Dual: $[L^*] = [L]^T$)</span>
+            <ul>
+              <li><strong>Teorema 3.2.7 (Basis Standar):</strong> Jika $L \in \mathcal{L}(\mathbb{F}^n, \mathbb{F}^m)$ direpresentasikan oleh $A_L$, maka representasi matriks dari $L^* : \mathbb{F}_m \to \mathbb{F}_n$ relatif terhadap basis dual standar adalah $A_{L^*} = A_L^T$.</li>
+              <li><strong>Teorema 3.2.8 (Basis Sembarang):</strong> Misalkan $V \cong \mathbb{F}^n$ dengan basis terurut $B$, dan $W \cong \mathbb{F}^m$ dengan basis terurut $C$. Jika $A = [L]_C^B$, maka representasi matriks $L^* : W^* \to V^*$ terhadap basis dual $C^*$ dan $B^*$ adalah:
+                $$\boxed{[L^*]_{B^*}^{C^*} = A^T}$$
+              </li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.2.8.</span>
+            <p>
+              Misalkan $B = \{b_j\}_{j=1}^n$, $C = \{c_i\}_{i=1}^m$, serta basis dualnya $B^* = \{f_j\}_{j=1}^n$ dan $C^* = \{g_i\}_{i=1}^m$. Entri baris-$i$, kolom-$j$ dari $A = [L]_C^B$ adalah $A_{ij} = g_i(L(b_j))$. Di pihak lain, menurut definisi transformasi dual:
+            </p>
+            $$L^*(g_i)(b_j) = g_i(L(b_j)) = A_{ij}.$$
+            <p>
+              Karena koordinat ke-$j$ dari $L^*(g_i)$ dalam basis dual $B^*$ adalah $L^*(g_i)(b_j)$ (sebab $\varphi(b_j)(f_k) = f_k(b_j) = \delta_{jk}$), maka entri baris-$j$, kolom-$i$ dari $[L^*]_{B^*}^{C^*}$ adalah $A_{ij}$. Jadi $[L^*]_{B^*}^{C^*} = A^T$.
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.2.9 (Verifikasi $[L^*]_{B^*}^{C^*} = ([L]_C^B)^T$).</strong> Diberikan $L : \mathbb{R}[t]_2 \to M_2(\mathbb{R})$ dengan $L(a + bt + ct^2) = \begin{bmatrix} a+b &amp; b+c \\ a-b &amp; a-c \end{bmatrix}$ terhadap basis $B = \{1, t, t^2\}$ dan $C = \{E_{11}, E_{12}, E_{21}, E_{22}\}$. Tentukan $[L]_C^B$ dan $[L^*]_{B^*}^{C^*}$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Kode SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Evaluasi pada basis $B$: $L(1) = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{bmatrix}$, $L(t) = \begin{bmatrix} 1 &amp; 1 \\ -1 &amp; 0 \end{bmatrix}$, $L(t^2) = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}$, sehingga:</p>
+              $$[L]_C^B = \begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; -1 \end{bmatrix}, \qquad [L^*]_{B^*}^{C^*} = ([L]_C^B)^T = \begin{bmatrix} 1 &amp; 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; -1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; -1 \end{bmatrix}.$$
+<pre><code>R2t = PolynomialRing(QQ, 't')
+B = [R2t.one(), R2t.gen(), R2t.gen()^2]
+def L(p):
+    coeffs = p.coefficients(sparse=False) + [0]*3
+    a, b, c = coeffs[0], coeffs[1], coeffs[2]
+    return matrix(QQ, 2, 2, [a + b, b + c, a - b, a - c])
+
+mat_rep = matrix(QQ, [L(p).list() for p in B]).transpose()
+show(mat_rep)
+show(mat_rep.transpose())</code></pre>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.3: BENTUK BILINEAR, MATRIKSNYA, DAN DUALITAS
+             ================================================================ -->
+        <section id="bentuk-bilinear" aria-labelledby="heading-3-3">
+          <h2 id="heading-3-3">3.3 Bentuk Bilinear, Matriksnya, dan Dualitas</h2>
+          <p>
+            Sebagai pengantar, perkalian matriks $(A, B) \mapsto AB$ pada $M_n(\mathbb{F})$ bersifat linier pada argumen pertama maupun argumen kedua secara terpisah, sehingga merupakan <strong>pemetaan bilinear</strong> $M_n(\mathbb{F}) \times M_n(\mathbb{F}) \to M_n(\mathbb{F})$. Ketika kodomainnya adalah lapangan skalar $\mathbb{F}$, pemetaan demikian disebut <strong>bentuk bilinear</strong>.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.3.2 (Bentuk Bilinear &amp; Representasi Matriks $[\sigma]_B$)</span>
+            <p>
+              Misalkan $V$ ruang vektor atas lapangan $\mathbb{F}$. Suatu <strong>bentuk bilinear</strong> pada $V$ adalah pemetaan $\sigma : V \times V \to \mathbb{F}$ yang linier pada masing-masing argumen:
+            </p>
+            <ol type="a">
+              <li>$\sigma(cv + w, x) = c\sigma(v, x) + \sigma(w, x)$,</li>
+              <li>$\sigma(v, cw + x) = c\sigma(v, w) + \sigma(v, x)$</li>
+            </ol>
+            <p>
+              untuk semua $v, w, x \in V$ dan $c \in \mathbb{F}$. Jika $V \cong \mathbb{F}^n$ dengan basis terurut $B = \{b_1, \dots, b_n\}$, maka <strong>representasi matriks</strong> dari $\sigma$ terhadap $B$ adalah $[\sigma]_B = [a_{ij}]$ dengan $a_{ij} = \sigma(b_i, b_j)$, dan untuk semua $v, x \in V$ berlaku:
+            </p>
+            $$\sigma(v, x) = [v]_B^{\mathsf{T}}\, [\sigma]_B\, [x]_B \tag{3.3.1}$$
+          </div>
+
+          <p>
+            <strong>Contoh 3.3.3 (Bentuk Bilinear pada $\mathbb{R}[t]_1$).</strong> Misalkan $V = \mathbb{R}[t]_1$ dengan basis $B = \{1, t\}$ dan $[\sigma]_B = \begin{bmatrix} -1 &amp; 2 \\ 1 &amp; 0 \end{bmatrix}$. Hitung $\sigma(2 - 3t,\, 1 + 4t)$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Dengan $\sigma(1,1)=-1,\; \sigma(1,t)=2,\; \sigma(t,1)=1,\; \sigma(t,t)=0$, perluasan bilinear memberikan:</p>
+              $$\begin{aligned}
+              \sigma(2 - 3t,\, 1 + 4t) &amp;= 2\sigma(1,1) + 8\sigma(1,t) - 3\sigma(t,1) - 12\sigma(t,t) \\
+              &amp;= 2(-1) + 8(2) - 3(1) - 12(0) = -2 + 16 - 3 = 11.
+              \end{aligned}$$
+            </div>
+          </details>
+
+          <p id="Contoh334">
+            <strong>Contoh 3.3.4 (Bentuk Bilinear Trace pada $M_2(\mathbb{R})$).</strong> Tinjau $\sigma : M_2(\mathbb{R}) \times M_2(\mathbb{R}) \to \mathbb{R}$ yang didefinisikan oleh $\sigma(A, B) = \operatorname{Tr}(AB)$ terhadap basis standar $B = \{E_{11}, E_{12}, E_{21}, E_{22}\}$. Tentukan $[\sigma]_B$ dan hitung $\sigma(A, B)$ untuk $A = \begin{bmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 &amp; 1 \\ 4 &amp; 5 \end{bmatrix}$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Karena $\operatorname{Tr}(E_{ij}E_{kl}) = 1$ hanya jika $(k, l) = (j, i)$ (yakni pasangan $(E_{11}, E_{11}), (E_{12}, E_{21}), (E_{21}, E_{12}), (E_{22}, E_{22})$), maka:</p>
+              $$[\sigma]_B = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}.$$
+              <p>Dengan $[A]_B = (1, 2, 0, 3)^T$ dan $[B]_B = (0, 1, 4, 5)^T$:</p>
+              $$\sigma(A, B) = [A]_B^{\mathsf{T}}[\sigma]_B[B]_B = \begin{bmatrix} 1 &amp; 2 &amp; 0 &amp; 3 \end{bmatrix} \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \\ 4 \\ 5 \end{bmatrix} = \begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; 3 \end{bmatrix} \begin{bmatrix} 0 \\ 1 \\ 4 \\ 5 \end{bmatrix} = 8 + 15 = 23,$$
+              <p>sama dengan perhitungan langsung $\operatorname{Tr}(AB) = \operatorname{Tr}\begin{bmatrix} 8 &amp; 11 \\ 12 &amp; 15 \end{bmatrix} = 23$.</p>
+            </div>
+          </details>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.3.5 &amp; 3.3.7 (Perubahan Basis &amp; Kongruensi Matriks Bentuk Bilinear)</span>
+            <ul>
+              <li><strong>Teorema 3.3.5:</strong> Jika $B$ dan $C$ basis terurut untuk $V \cong \mathbb{F}^n$ dengan matriks perubahan basis $P$ dari $B$ ke $C$ ($[v]_C = P[v]_B$), maka:
+                $$\boxed{[\sigma]_B = P^{\mathsf{T}}\, [\sigma]_C\, P}$$
+              </li>
+              <li><strong>Teorema 3.3.7:</strong> Matriks $A, B \in M_n(\mathbb{F})$ merepresentasikan bentuk bilinear yang sama pada $V \iff B = P^{\mathsf{T}} A P$ untuk suatu matriks invertibel $P \in M_n(\mathbb{F})$ (matriks $A$ dan $B$ disebut <strong>kongruen</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.3.5 &amp; 3.3.7.</span>
+            <p>Untuk setiap $u, v \in V$, $\sigma(u, v) = [u]_C^T [\sigma]_C [v]_C = (P[u]_B)^T [\sigma]_C (P[v]_B) = [u]_B^T (P^T [\sigma]_C P) [v]_B$. Karena berlaku untuk semua vektor, $[\sigma]_B = P^T [\sigma]_C P$. Sebaliknya, setiap $P$ invertibel berperan sebagai matriks perubahan basis antara dua basis terurut sehingga $B = P^T A P$ merepresentasikan bentuk bilinear yang sama pada basis baru.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.3.6 (Verifikasi Dot Product di $\mathbb{R}^2$ pada Dua Basis).</strong> Untuk bentuk bilinear hasil kali titik di $\mathbb{R}^2$ dengan $B = \{(-1,1), (1,2)\}$ dan $C = \{(1,0), (-1,2)\}$, tunjukkan bahwa $[\cdot]_B = P^T [\cdot]_C P$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Verifikasi SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Didapat $[\cdot]_B = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 5 \end{pmatrix}$, $[\cdot]_C = \begin{pmatrix} 1 &amp; -1 \\ -1 &amp; 5 \end{pmatrix}$, dan $P = \begin{pmatrix} -1/2 &amp; 2 \\ 1/2 &amp; 1 \end{pmatrix}$. Maka:</p>
+              $$P^T [\cdot]_C P = \begin{pmatrix} -1/2 &amp; 1/2 \\ 2 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; -1 \\ -1 &amp; 5 \end{pmatrix}\begin{pmatrix} -1/2 &amp; 2 \\ 1/2 &amp; 1 \end{pmatrix} = \begin{pmatrix} 2 &amp; 1 \\ 1 &amp; 5 \end{pmatrix} = [\cdot]_B.$$
+<pre><code>B = [vector([-1, 1]), vector([1, 2])]
+C = [vector([1, 0]), vector([-1, 2])]
+sigma_B = matrix([[B[i] * B[j] for j in range(2)] for i in range(2)])
+sigma_C = matrix([[C[i] * C[j] for j in range(2)] for i in range(2)])
+C_mat = matrix(C).transpose()
+P = matrix([C_mat.solve_right(B[i]) for i in range(2)]).transpose()
+assert P.transpose() * sigma_C * P == sigma_B
+show(P.transpose() * sigma_C * P)</code></pre>
+            </div>
+          </details>
+
+          <h3>3.3.8 Bentuk Bilinear Nondegeneratif, Simetris, Antisimetri, &amp; Karakteristik 2</h3>
+          <p>
+            Suatu bentuk bilinear $\sigma$ pada $V$ mendefinisikan dua pemetaan linier $f, g : V \to V^*$ melalui $f(v)(x) = \sigma(v, x)$ dan $g(v)(x) = \sigma(x, v)$. Bentuk $\sigma$ disebut <strong>nondegeneratif</strong> (tak terdegenerasi) jika $f$ dan $g$ keduanya injektif.
+          </p>
+
+          <div class="math-box theorem" id="Teorema338">
+            <span class="math-box-title">Teorema 3.3.8 – 3.3.10 (Karakterisasi Nondegenerasi &amp; Dualitas)</span>
+            <ul>
+              <li><strong>Teorema 3.3.8:</strong> Suatu bentuk bilinear $\sigma$ pada $V \cong \mathbb{F}^n$ bersifat nondegeneratif $\iff f : V \to V^*$ ($f(v)(x) = \sigma(v,x)$) injektif $\iff$ setiap representasi matriks $[\sigma]_B$ invertibel.</li>
+              <li><strong>Teorema 3.3.9:</strong> Pada ruang vektor $V$ berdimensi sembarang, bentuk bilinear tak terdegenerasi $\sigma$ menghasilkan pemetaan linier injektif $v \mapsto f_v$ ($f_v(x) := \sigma(v,x)$) dari $V \to V^*$; sebaliknya, setiap transformasi linier injektif $f : V \to V^*$ mendefinisikan bentuk bilinear tak terdegenerasi $\sigma(v,x) := f(v)(x)$ (pada argumen pertama).</li>
+              <li><strong>Teorema 3.3.10:</strong> Pemetaan $\sigma : \mathbb{F}^n \times \mathbb{F}^n \to \mathbb{F}$ dengan $\sigma(v, x) = v^T x$ adalah bentuk bilinear tak terdegenerasi pada $\mathbb{F}^n$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Ringkas Teorema 3.3.8 &amp; 3.3.10.</span>
+            <p>Untuk 3.3.8: Dengan $A = [\sigma]_B$, $f(v)(x) = [v]_B^T A [x]_B = (A^T[v]_B)^T [x]_B$. Maka $f$ injektif $\iff A^T[v]_B \neq \mathbf{0}$ untuk setiap $v \neq 0 \iff A^T$ invertibel $\iff A$ invertibel $\iff A[v]_B \neq \mathbf{0}$ untuk setiap $v \neq 0$. Untuk 3.3.10: jika $v^T x = 0$ untuk semua $x \in \mathbb{F}^n$, substitusi $x = e_i$ memberi $v_i = 0$ untuk tiap $i$, jadi $v = \mathbf{0}$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.3.11 (Bentuk &amp; Matriks Simetris serta Antisimetri)</span>
+            <ul>
+              <li>Bentuk bilinear $\sigma$ disebut <strong>simetris</strong> jika $\sigma(v, x) = \sigma(x, v)$, dan matriks $A \in M_n(\mathbb{F})$ disebut <strong>simetris</strong> jika $A^T = A$.</li>
+              <li>Bentuk bilinear $\sigma$ disebut <strong>antisimetri</strong> jika $\sigma(v, x) = -\sigma(x, v)$, dan matriks $A \in M_n(\mathbb{F})$ disebut <strong>antisimetri</strong> jika $A^T = -A$.</li>
+            </ul>
+            <p>
+              Ketika $\operatorname{char}\mathbb{F} \neq 2$, setiap $A \in M_n(\mathbb{F})$ terdekomposisi secara tunggal sebagai $A = \frac{1}{2}(A+A^T) + \frac{1}{2}(A-A^T)$. Jika $\operatorname{char}\mathbb{F} = 2$ (misalnya $\mathbb{F}_2$ atau $\mathbb{F}_{2^m}$, di mana $1 + 1 = 0$ sehingga $-a = a$), maka kondisi simetris dan antisimetri berimpit.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.3.12 (Dekomposisi Matriks pada Karakteristik 2)</span>
+            <p>Jika $\operatorname{char} F = 2$, setiap matriks $A \in M_n(F)$ tetap dapat ditulis sebagai jumlah matriks simetris dan matriks antisimetri (misalnya $A = S + K$ dengan $S = A$ atau $S = A + A^T$, dan $K = O$ atau $K = A - A^T$, tanpa memerlukan pembagian dengan $2$).</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.4: OPERATOR LINEAR DAN JUMLAH LANGSUNG
+             ================================================================ -->
+        <section id="operator-jumlah-langsung" aria-labelledby="heading-3-4">
+          <h2 id="heading-3-4">3.4 Operator Linear dan Jumlah Langsung</h2>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.4.1 ($L$-Dekomposisi &amp; Pembatasan Operator)</span>
+            <p>
+              Suatu <strong>$L$-dekomposisi</strong> dari ruang vektor $V$ adalah dekomposisi jumlah langsung internal $V = U \oplus W$ di mana $U$ dan $W$ keduanya <strong>$L$-invarian</strong> ($L[U] \subseteq U$ dan $L[W] \subseteq W$) untuk $L \in \mathcal{L}(V)$. Dengan pembatasan $L_U := L|_U \in \mathcal{L}(U)$ dan $L_W := L|_W \in \mathcal{L}(W)$, kita menulis:
+            </p>
+            $$L = L_U \oplus L_W.$$
+            <p>Jika $U$ dan $W$ keduanya nontrivial, dekomposisi ini disebut <strong>nontrivial</strong> (setiap proyeksi memberi $V = L[V] \oplus \ker L$).</p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.4.2 – 3.4.4 (Kapan Operator Tidak Memiliki Dekomposisi Nontrivial?).</strong>
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan Contoh 3.4.2, 3.4.3, dan 3.4.4</summary>
+            <div class="exercise-spoiler-body">
+              <p><strong>Contoh 3.4.2:</strong> Proyeksi di $\mathbb{R}^2$ ke sumbu-$y$ sepanjang $y=x$ menghasilkan $L$-dekomposisi nontrivial dengan $U = \ker L = \operatorname{Span}\{(1,1)\}$ ($L_U = 0$) dan $W = L[\mathbb{R}^2] = \operatorname{Span}\{(0,1)\}$ ($L_W = I_W$).</p>
+              <p><strong>Contoh 3.4.3 (Tidak ada dekomposisi nontrivial):</strong> Operator $L \in \mathcal{L}(\mathbb{R}^2)$ yang didefinisikan oleh $L(x,y) = (2x,\, x+2y)$ memiliki syarat subruang invarian $1$-dimensi $L(x,y) = c(x,y) \implies (2-c)x = 0$ dan $x + (2-c)y = 0$. Satu-satunya solusi nontrivial terjadi pada $c = 2, x = 0$, sehingga hanya ada satu subruang invarian $1$-dimensi, yaitu $\operatorname{Span}\{(0,1)\}$. Jadi $L$ tidak dapat didekomposisi sebagai jumlah langsung nontrivial.</p>
+              <p><strong>Contoh 3.4.4 (Kasus berdimensi tak hingga &amp; Matriks Vandermonde):</strong> Untuk operator diferensiasi $D(f) = f'$ pada $C^\infty(\mathbb{R})$, himpunan $C = \{e^{at} \mid a \in \mathbb{R}\}$ bebas linier (turunkan $\sum_{i=1}^n c_i e^{a_i t} \equiv 0$ sebanyak $n-1$ kali di $t=0$ menghasilkan matriks Vandermonde berdeterminan $\prod_{i&lt;j}(a_j - a_i) \neq 0 \implies \mathbf{c} = \mathbf{0}$) dan $U = \operatorname{Span} C$ adalah $D$-invarian. Namun $U$ tidak memiliki komplemen $D$-invarian $W$ di $C^\infty(\mathbb{R})$: jika ada, dekomposisi $g(t) = te^t$ memberi $f(t) = te^t - \sum c_i e^{a_i t} \in W$, sehingga $f' - f \in U \cap W = \{0\} \implies f' = f \implies f(t) = ce^t \in U$, kontradiksi.</p>
+            </div>
+          </details>
+
+          <p>
+            Dalam dimensi hingga $V \cong \mathbb{F}^n$, jika $V = U \oplus W$ adalah $L$-dekomposisi dengan basis terurut $B_U = \{b_1, \dots, b_k\}$ dan $B_W = \{b_{k+1}, \dots, b_n\}$, maka dalam basis gabungan $B = B_U \cup B_W$, representasi matriksnya berbentuk <strong>blok diagonal</strong>:
+          </p>
+          $$[L]_B = \left[\begin{array}{c|c} A_U &amp; O_{k, n-k} \\ \hline O_{n-k, k} &amp; A_W \end{array}\right] \tag{3.4.1}$$
+          <p>
+            dengan $A_U = [L_U]_{B_U} \in M_k(\mathbb{F})$ dan $A_W = [L_W]_{B_W} \in M_{n-k}(\mathbb{F})$. Secara umum matriks blok diagonal ditulis $A = \operatorname{diag}(A_1, \dots, A_k)$.
+          </p>
+
+          <div class="math-box theorem" id="Teorema345">
+            <span class="math-box-title">Teorema 3.4.5 (Representasi Blok Diagonal &amp; Dekomposisi Jumlah Langsung)</span>
+            <p>
+              Misalkan $V$ berdimensi hingga atas lapangan $\mathbb{F}$. Suatu operator linier $L \in \mathcal{L}(V)$ memiliki representasi matriks berbentuk blok diagonal (dalam suatu basis terurut) <strong>jika dan hanya jika</strong> $L$ memiliki dekomposisi jumlah langsung menjadi subruang-subruang $L$-invarian.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.4.5.</span>
+            <p><strong>Arah $(\Rightarrow)$:</strong> Jika $[L]_B = \operatorname{diag}(A_1, \dots, A_k)$ dengan ukuran blok $n_i$, partisi basis $B = B_1 \cup \dots \cup B_k$ dengan $|B_i| = n_i$ dan definisikan $U_i = \operatorname{Span} B_i$. Karena blok luar diagonal nol, $L(U_i) \subseteq U_i$ dan $V = \bigoplus_{i=1}^k U_i$.</p>
+            <p><strong>Arah $(\Leftarrow)$:</strong> Jika $V = \bigoplus_{i=1}^k U_i$ dengan tiap $U_i$ $L$-invarian, pilih basis terurut $B_i$ untuk tiap $U_i$ dan gabungkan menjadi $B = B_1 \cup \dots \cup B_k$. Karena $L[B_i] \subseteq U_i$, semua koordinat di luar blok $B_i$ bernilai nol sehingga $[L]_B = \operatorname{diag}([L|_{U_1}]_{B_1}, \dots, [L|_{U_k}]_{B_k})$.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.4.6:</strong> Untuk $[L]_B = \begin{pmatrix} 1 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 4 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 5 \end{pmatrix}$ pada $V = \mathbb{R}^4$ terhadap basis standar, subruang $U = \operatorname{Span}\{e_1, e_2\}$ dan $W = \operatorname{Span}\{e_3, e_4\}$ keduanya $L$-invarian serta $\mathbb{R}^4 = U \oplus W$, dengan $[L|_U] = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 3 \end{pmatrix}$ dan $[L|_W] = \begin{pmatrix} 4 &amp; 0 \\ 1 &amp; 5 \end{pmatrix}$.
+          </p>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.4.7 (Perkalian Matriks Blok Diagonal)</span>
+            <p>
+              Jika $A = \operatorname{diag}(A_1, \dots, A_k)$ dan $B = \operatorname{diag}(B_1, \dots, B_k)$ dengan $A_i, B_i \in M_{n_i}(F)$, maka:
+            </p>
+            $$AB = \operatorname{diag}(A_1 B_1,\; \dots,\; A_k B_k).$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.4.7.</span>
+            <p>
+              Blok $(i,j)$ dari hasil kali $AB$ adalah $(AB)_{ij} = \sum_{r=1}^k A_{ir}B_{rj}$. Karena $A_{ir} = O$ untuk $i \neq r$ dan $B_{rj} = O$ untuk $r \neq j$, maka $(AB)_{ij} = O$ untuk $i \neq j$ dan $(AB)_{ii} = A_{ii}B_{ii} = A_i B_i$. Secara umum, aturan perkalian blok berlaku untuk sembarang partisi matriks berdimensi kompatibel: $\begin{pmatrix} A_{11} &amp; A_{12} \\ A_{21} &amp; A_{22} \end{pmatrix}\begin{pmatrix} B_{11} &amp; B_{12} \\ B_{21} &amp; B_{22} \end{pmatrix} = \begin{pmatrix} A_{11}B_{11}+A_{12}B_{21} &amp; A_{11}B_{12}+A_{12}B_{22} \\ A_{21}B_{11}+A_{22}B_{21} &amp; A_{21}B_{12}+A_{22}B_{22} \end{pmatrix}$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.5: GRUP MATRIKS
+             ================================================================ -->
+        <section id="grup-matriks" aria-labelledby="heading-3-5">
+          <h2 id="heading-3-5">3.5 Grup Matriks</h2>
+          <p>
+            Meskipun himpunan matriks invertibel di $M_n(\mathbb{F})$ tidak membentuk subruang vektor, himpunan ini tertutup terhadap perkalian matriks dan memiliki struktur <strong>grup</strong>.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.5.1 &amp; 3.5.2 (Grup, Subgrup, &amp; Grup Linear Umum $\mathrm{GL}_n(\mathbb{F})$)</span>
+            <p>
+              Suatu <strong>grup</strong> $(G, \circ)$ adalah himpunan $G$ dengan operasi biner asosiatif $\circ$ sehingga: (a) terdapat elemen identitas $e \in G$, dan (b) setiap elemen $g \in G$ memiliki invers $g^{-1} \in G$. Grup disebut <strong>abelian</strong> bila operasinya komutatif, dan himpunan bagian $H \subseteq G$ yang juga membentuk grup terhadap $\circ$ disebut <strong>subgrup</strong>.
+            </p>
+            <p>
+              <strong>Grup linear umum</strong> (<em>general linear group</em>) $\mathrm{GL}_n(\mathbb{F})$ adalah himpunan semua matriks invertibel dalam $M_n(\mathbb{F})$ terhadap operasi perkalian matriks (dengan identitas $I_n$ dan $(AB)^{-1} = B^{-1}A^{-1}$).
+            </p>
+          </div>
+
+          <p>
+            <strong>Contoh 3.5.2 ($\mathrm{GL}_2(\mathbb{F}_2)$ dan Subgrupnya).</strong> Tuliskan seluruh elemen $\mathrm{GL}_2(\mathbb{F}_2)$ dan verifikasi subgrup $H$ dan $K$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Verifikasi SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Terdapat tepat $6$ matriks invertibel di $M_2(\mathbb{F}_2)$:</p>
+              $$\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix},\; \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix},\; \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix},\; \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix},\; \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix},\; \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}.$$
+              <p>Subgrup berorder $2$ adalah $H = \left\{\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}, \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}\right\}$, sedangkan $K = \left\{\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}, \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}, \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}\right\}$ membentuk subgrup siklik berorder $3$ karena $\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}^2 = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}^{-1} = \begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$.</p>
+<pre><code>G = GL(2, GF(2))
+print("Order GL_2(F_2):", G.order())
+g1 = gens(G)[1]
+g3 = [g for g in G if g.order() == 3][0]
+H = G.subgroup([g1])
+K = G.subgroup([g3])
+print("Order H:", H.order(), "Order K:", K.order())</code></pre>
+            </div>
+          </details>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.5.3 – 3.5.5 (Operator Ortogonal, Matriks Ortogonal, &amp; Grup Ortogonal $O_n(\mathbb{F})$)</span>
+            <ul>
+              <li><strong>Operator ortogonal</strong> pada $\mathbb{R}^n$ adalah $L \in \mathcal{L}(\mathbb{R}^n)$ yang mempertahankan <em>dot product</em> (panjang, jarak, dan sudut):
+                $$L(v) \cdot L(x) = v \cdot x \qquad \forall v, x \in \mathbb{R}^n.$$
+              </li>
+              <li><strong>Matriks ortogonal</strong> adalah matriks persegi $A \in M_n(\mathbb{F})$ yang memenuhi $A^T = A^{-1}$ (ekuivalen dengan $A^T A = I_n$).</li>
+              <li><strong>Grup ortogonal</strong> atas $\mathbb{F}^n$ adalah subgrup dari $\mathrm{GL}_n(\mathbb{F})$:
+                $$O_n(\mathbb{F}) := \{A \in \mathrm{GL}_n(\mathbb{F}) \mid A^T = A^{-1}\}.$$
+              </li>
+            </ul>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="math-table">
+              <thead>
+                <tr>
+                  <th>Operator Ortogonal $L \in \mathcal{L}(\mathbb{R}^n)$</th>
+                  <th>Matriks Ortogonal $A \in M_n(\mathbb{R})$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$L(v)\cdot L(x) = v \cdot x$ untuk semua $v, x \in \mathbb{R}^n$</td>
+                  <td>$A^T A = I_n \iff A^{-1} = A^T$</td>
+                </tr>
+                <tr>
+                  <td>Mempertahankan panjang ($\lVert L(v) \rVert = \lVert v \rVert$), jarak, dan sudut</td>
+                  <td>Kolom-kolom $A$ saling ortonormal</td>
+                </tr>
+                <tr>
+                  <td>Invertibel ($L^{-1}$ juga ortogonal), berupa rotasi atau refleksi</td>
+                  <td>$\det(A) = \pm 1$ ($+1$ rotasi murni, $-1$ refleksi)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            <strong>Contoh 3.5.6 (Klasifikasi $O_2(\mathbb{R})$).</strong> Tentukan bentuk umum semua matriks $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \in O_2(\mathbb{R})$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan</summary>
+            <div class="exercise-spoiler-body">
+              <p>Syarat $AA^T = I_2$ memberi $a^2 + b^2 = 1$, $c^2 + d^2 = 1$, dan $ac + bd = 0$. Tulis $a = \cos\varphi, b = \sin\varphi$ dan $c = \cos\psi, d = \sin\psi$ (dengan variasi tanda); diperoleh $\cos(\varphi \mp \psi) = 0$, sehingga hanya ada dua keluarga matriks di $O_2(\mathbb{R})$:</p>
+              <ol>
+                <li><strong>Refleksi ($\det A = -1$):</strong> $\begin{pmatrix} \cos\varphi &amp; \sin\varphi \\ \sin\varphi &amp; -\cos\varphi \end{pmatrix}$, misalnya $\begin{pmatrix} 0 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}$ dan $\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}$.</li>
+                <li><strong>Rotasi ($\det A = +1$):</strong> $\begin{pmatrix} \cos\varphi &amp; \sin\varphi \\ -\sin\varphi &amp; \cos\varphi \end{pmatrix}$, misalnya $\begin{pmatrix} 0 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}$.</li>
+              </ol>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.6: MATRIKS SELF-ADJOINT
+             ================================================================ -->
+        <section id="matriks-self-adjoint" aria-labelledby="heading-3-6">
+          <h2 id="heading-3-6">3.6 Matriks Self-Adjoint (Hermitian) dan Grup Unitari</h2>
+          <p>
+            Untuk ruang vektor kompleks $\mathbb{C}^n$, analog dari matriks simetris real adalah <strong>matriks self-adjoint (Hermitian)</strong> dan analog dari matriks ortogonal real adalah <strong>matriks unitari</strong>.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.6.1 (Adjoint / Transpos Konjugat $A^\dagger$)</span>
+            <p>
+              <strong>Transpos konjugat</strong> (atau <strong>adjoint</strong>) dari matriks kompleks $A \in M_{m,n}(\mathbb{C})$ adalah:
+            </p>
+            $$A^{\dagger} = \overline{A^{T}}.$$
+            <p>
+              Contoh: Jika $A = \begin{bmatrix} 2+i &amp; -3i &amp; 0 \\ 1 &amp; 4-2i &amp; -1 \\ i &amp; 1+i &amp; 0 \end{bmatrix}$, maka $A^\dagger = \begin{bmatrix} 2-i &amp; 1 &amp; -i \\ 3i &amp; 4+2i &amp; 1-i \\ 0 &amp; -1 &amp; 0 \end{bmatrix}$.
+            </p>
+          </div>
+
+          <div class="math-box theorem" id="Teorema362">
+            <span class="math-box-title">Teorema 3.6.2, Akibat 3.6.3 &amp; Teorema 3.6.4 (Sifat Konjugasi Kompleks Matriks)</span>
+            <ul>
+              <li><strong>Teorema 3.6.2:</strong> Untuk matriks kompleks $A, B$ dan skalar $c \in \mathbb{C}$: (a) $\overline{cA + B} = \overline{c}\,\overline{A} + \overline{B}$; (b) $\overline{AB} = \overline{A}\,\overline{B}$; (c) $\overline{A^T} = (\overline{A})^T$.</li>
+              <li><strong>Akibat 3.6.3:</strong> $(AB)^\dagger = \overline{(AB)}^T = (\overline{A}\,\overline{B})^T = \overline{B}^T \overline{A}^T = B^\dagger A^\dagger$.</li>
+              <li><strong>Teorema 3.6.4:</strong> Jika $A$ invertibel, maka $\overline{A}$ juga invertibel dengan $(\overline{A})^{-1} = \overline{A^{-1}}$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 3.6.2 &amp; 3.6.4.</span>
+            <p>
+              Pada entri $(i,j)$, $\overline{ca_{ij}+b_{ij}} = \overline{c}\,\overline{a_{ij}} + \overline{b_{ij}}$, $\overline{\sum_k a_{ik}b_{kj}} = \sum_k \overline{a_{ik}}\,\overline{b_{kj}}$, dan $(\overline{A^T})_{ij} = \overline{a_{ji}} = ((\overline{A})^T)_{ij}$. Selanjutnya dari $AA^{-1} = I = A^{-1}A$, mengonjugasikan kedua ruas memberi $\overline{A}\,\overline{A^{-1}} = \overline{I} = I = \overline{A^{-1}}\,\overline{A}$, sehingga $(\overline{A})^{-1} = \overline{A^{-1}}$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 3.6.5, 3.6.7 &amp; 3.6.8 (Anti-Linier, Matriks Hermitian, &amp; Grup Unitari)</span>
+            <ul>
+              <li><strong>Konjugat-linear (Anti-linier):</strong> Pemetaan $L : V \to W$ antar ruang vektor kompleks disebut anti-linier jika $L(cv + x) = \overline{c}\,L(v) + L(x)$ untuk semua $v, x \in V$ dan $c \in \mathbb{C}$ (contohnya $A \mapsto A^\dagger$).</li>
+              <li><strong>Matriks Self-Adjoint (Hermitian):</strong> $A \in M_n(\mathbb{C})$ yang memenuhi $A^\dagger = A$. Setiap matriks simetris real otomatis Hermitian, namun matriks simetris kompleks belum tentu Hermitian.</li>
+              <li><strong>Grup Unitari $U_n(\mathbb{C})$:</strong>
+                $$U_n(\mathbb{C}) := \{A \in \mathrm{GL}_n(\mathbb{C}) \mid A^\dagger = A^{-1}\}.$$
+                Sebagai contoh, $\begin{bmatrix} 0 &amp; i \\ 1 &amp; 0 \end{bmatrix} \in U_2(\mathbb{C})$.
+              </li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 3.6.6 (Sifat Aljabar Operasi Adjoint $A \mapsto A^\dagger$)</span>
+            <p>Untuk matriks kompleks $A, B$ dan skalar $c \in \mathbb{C}$:</p>
+            <ol type="a">
+              <li>$(A^\dagger)^T = \overline{A}$ dan $\overline{A^\dagger} = A^T$;</li>
+              <li>$(A^\dagger)^\dagger = A$;</li>
+              <li>$(cA + B)^\dagger = \overline{c}\,A^\dagger + B^\dagger$ (konjugat-linear);</li>
+              <li>$(AB)^\dagger = B^\dagger A^\dagger$;</li>
+              <li>Jika $A$ invertibel, maka $A^\dagger$ invertibel dengan $(A^\dagger)^{-1} = (A^{-1})^\dagger$.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 3.7: CONTOH REAL PROBLEM
+             ================================================================ -->
+        <section id="real-problem-dual" aria-labelledby="heading-3-7">
+          <h2 id="heading-3-7">3.7 Contoh-Contoh Real Problem Ruang Dual</h2>
+
+          <p>
+            <strong>Masalah Nyata 3.7.1 (SVM: Hiperbidang Pemisah sebagai Kernel Fungsional — Teorema 3.1.13).</strong> Dalam klasifikasi <em>Support Vector Machine</em> di $\mathbb{R}^2$, data positif $(2,2)$ dan data negatif $(0,0)$ dipisahkan oleh hiperbidang optimal. Tentukan fungsional $f \in (\mathbb{R}^2)^*$ dan hiperbidang pemisahnya!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Kode Python</summary>
+            <div class="exercise-spoiler-body">
+              <p>Pilih fungsional linier $f(x, y) = x + y \in (\mathbb{R}^2)^*$. Menurut Teorema 3.1.13, $\ker f = \{(x,y) \mid x+y=0\}$ adalah hiperruang berdimensi $1$. Karena $f(2,2) = 4$ dan $f(0,0) = 0$, garis pemisah tengah adalah koset $(1,1) + \ker f$, yaitu hiperbidang $f(x,y) = 2$ ($x + y = 2$). Evaluasi titik data $v \mapsto f(v)$ merupakan aksi ruang bidual $\varphi(v)(f) = f(v)$.</p>
+<pre><code>import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(-1, 3, 100)
+plt.plot(x, -x, 'r--', label='ker f: x+y=0 (hiperruang)')
+plt.plot(x, 2-x, 'g-', linewidth=2, label='hiperbidang f=2')
+plt.scatter([2, 0], [2, 0], c=['blue', 'red'], s=100)
+plt.legend(); plt.grid(True); plt.axis('equal'); plt.show()</code></pre>
+            </div>
+          </details>
+
+          <p>
+            <strong>Masalah Nyata 3.7.2 (Sistem Rekomendasi Netflix: Dualitas $A_{L^*} = A_L^T$ — Teorema 3.2.5 &amp; 3.2.7).</strong> Diberikan matriks rating $A = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 1 \end{pmatrix}$ yang memetakan vektor film ke skor pengguna. Jelaskan peran dual $A^T$ dan kesamaan rank $\operatorname{rank}(A) = \operatorname{rank}(A^T)$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Verifikasi SVD SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Berdasarkan Teorema 3.2.7, $[L^*] = A^T = \begin{pmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{pmatrix}$ memetakan ruang dual preferensi pengguna kembali ke profil film ideal (inti dari <em>collaborative filtering</em>). Teorema 3.2.5(b) menjamin $\operatorname{rank}(A) = \operatorname{rank}(A^T)$, sehingga jumlah faktor laten pada dekomposisi SVD $A = U\Sigma V^T$ tetap invarian.</p>
+<pre><code>A = matrix(QQ, [[1, 2], [3, 1]])
+AtA = A.transpose() * A
+evals_V = sorted(AtA.eigenvectors_right(), key=lambda x: x[0], reverse=True)
+V_cols, sigma_vals = [], []
+for val, vecs, _ in evals_V:
+    V_cols.append(vecs[0] / vecs[0].norm())
+    sigma_vals.append(sqrt(val))
+V = matrix(QQbar, V_cols).transpose()
+Sigma = diagonal_matrix(QQbar, sigma_vals)
+U = A.change_ring(QQbar) * V * Sigma.inverse()
+assert U * Sigma * V.transpose() == A.change_ring(QQbar)
+show(U * Sigma * V.transpose())</code></pre>
+            </div>
+          </details>
+
+          <p>
+            <strong>Masalah Nyata 3.7.3 (Fisika Mekanika: Bentuk Bilinear Energi Kinetik $T = \frac{1}{2}v^T M v$ — Teorema 3.3.5 &amp; 3.3.8).</strong> Dua partikel bermassa $m_1 = 1, m_2 = 2$ memiliki matriks massa $M = \operatorname{diag}(1, 2)$. Tunjukkan $\sigma(v, x) = v^T M x$ nondegeneratif dan hitung representasinya dalam basis baru $P = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Kode SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Karena $\det(M) = 2 \neq 0$, $M$ invertibel sehingga menurut Teorema 3.3.8 bentuk bilinear $\sigma$ bersifat nondegeneratif (tidak ada kecepatan tak nol dengan energi nol; transformasi momentum $p = Mv \in V^*$ bersifat injektif sesuai Teorema 3.3.9). Dalam basis baru, Teorema 3.3.5 memberi:</p>
+              $$[\sigma]_B = P^T M P = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix}\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 3 \end{pmatrix}, \qquad \det([\sigma]_B) = 2 \neq 0.$$
+<pre><code>M = matrix(QQ, [[1, 0], [0, 2]])
+P = matrix(QQ, [[1, 1], [0, 1]])
+sigma_B = P.transpose() * M * P
+v = vector(QQ, [1, 1])
+T = (1/2) * (v * M * v)
+print("sigma_B =\n", sigma_B, "\ndet =", sigma_B.det(), "\nT =", T)</code></pre>
+            </div>
+          </details>
+
+          <p>
+            <strong>Masalah Nyata 3.7.4 (Robotika &amp; Komputasi Kuantum: $O_2(\mathbb{R})$ dan $U_n(\mathbb{C})$ — §3.5 &amp; §3.6).</strong> Buktikan matriks rotasi $30^\circ$, $R = \begin{pmatrix} \cos 30^\circ &amp; -\sin 30^\circ \\ \sin 30^\circ &amp; \cos 30^\circ \end{pmatrix}$, berada di $O_2(\mathbb{R})$ ($\mathrm{SO}_2$) dan melestarikan panjang vektor!
+          </p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan &amp; Kode SageMath</summary>
+            <div class="exercise-spoiler-body">
+              <p>Perhitungan langsung memberi $R^T R = \begin{pmatrix} \cos^2 30^\circ + \sin^2 30^\circ &amp; 0 \\ 0 &amp; \sin^2 30^\circ + \cos^2 30^\circ \end{pmatrix} = I_2$, sehingga $R^T = R^{-1}$ dan $R \in O_2(\mathbb{R})$. Karena $\det(R) = 1$, $R \in \mathrm{SO}_2(\mathbb{R})$ adalah rotasi murni yang menjaga norma (berbeda dengan refleksi $\det = -1$). Secara analog pada mekanika kuantum, gerbang kuantum berada di grup unitari $U_n(\mathbb{C})$ ($U^\dagger U = I_n$) agar total probabilitas $|\psi|^2 = 1$ selalu terjaga.</p>
+<pre><code>theta = pi/6
+R = matrix(SR, [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]]).apply_map(lambda x: x.simplify_full())
+RtR = (R.transpose() * R).apply_map(lambda x: x.simplify_full())
+v = vector(QQ, [1, 0])
+Rv = R * v
+print("R^T R == I_2:", RtR == identity_matrix(2))
+print("det(R):", R.det().simplify_full(), "||Rv||:", Rv.norm().simplify_full())</code></pre>
+            </div>
+          </details>
+
+          <div class="math-box note">
+            <span class="math-box-title">Ringkasan Bab 3</span>
+            <p>
+              Ruang dual $V^* = \mathcal{L}(V, \mathbb{F})$ memperluas analisis ke fungsional linear, basis dual $B^*$, dan hiperbidang; pemetaan kanonik $\varphi : V \to V^{**}$ mengidentifikasikan $V \cong V^{**}$ pada dimensi hingga; pemetaan dual $L^*$ memiliki representasi matriks transpos $[L^*] = [L]^T$; bentuk bilinear direpresentasikan oleh kongruensi $P^T [\sigma]_C P$; sementara dekomposisi $L$-invarian berkorespondensi dengan bentuk blok diagonal, serta grup matriks $\mathrm{GL}_n, O_n, U_n$ dan matriks Hermitian menyiapkan fondasi bagi pemetaan multilinear dan teori operator.
+            </p>
+          </div>
+        </section>
+
+        <!-- Navigasi Bawah Halaman -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-2-transformasi-linier.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 02: Transformasi Linier</span>
+          </a>
+
+          <a href="bab-4-pemetaan-multilinear.html" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Bab Selanjutnya →</span>
+            <span class="chapter-nav-title">Bab 04: Pemetaan Multilinear</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

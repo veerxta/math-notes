@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 7: Similaritas — Bentuk segitiga bawah, Teorema Dekomposisi Primer, operator nilpoten dan indeks nilpotensi, subruang siklik dan matriks sub-1, Bentuk Kanonik Jordan, serta eksponensial matriks untuk sistem ODE dan kontrol.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 7: Similaritas — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link active" aria-current="page">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#bentuk-segitiga" class="nav-link"><span>§7.1</span><span>Bentuk Segitiga</span></a></li>
+          <li><a href="#dekomposisi-primer" class="nav-link"><span>§7.2</span><span>Dekomposisi Primer</span></a></li>
+          <li><a href="#nilpoten-1" class="nav-link"><span>§7.3</span><span>Operator Nilpoten I</span></a></li>
+          <li><a href="#nilpoten-2" class="nav-link"><span>§7.4</span><span>Operator Nilpoten II</span></a></li>
+          <li><a href="#kanonik-jordan" class="nav-link"><span>§7.5</span><span>Bentuk Kanonik Jordan</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 7: Similaritas
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 7: Similaritas</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 07</span>
+          <h1>7. Similaritas</h1>
+          <p class="page-subtitle">
+            Klasifikasi lengkap kelas similaritas operator linear berdimensi hingga atas lapangan tertutup secara aljabar: bentuk segitiga, Teorema Dekomposisi Primer, analisis operator nilpoten dan basis siklik, matriks blok sub-1, Bentuk Kanonik Jordan yang tunggal hingga permutasi blok, serta penerapannya melalui eksponensial matriks pada sistem ODE dan teknik kontrol.
+          </p>
+        </header>
+
+        <div class="math-box note">
+          <div class="math-box-title">🔍 Peta Klasifikasi Similaritas</div>
+          <p>
+            Jika <em>ekuivalensi baris</em> dikarakterisasi oleh RREF dan <em>ekuivalensi rank</em> dikarakterisasi oleh blok identitas rank-$k$, maka kelas <strong>similaritas</strong> (matriks-matriks yang merepresentasikan operator linear identik dalam basis berbeda) dikarakterisasi oleh <strong>Bentuk Kanonik Jordan</strong>. Jalur pembuktiannya menempuh empat tahap: (1) <em>Bentuk Segitiga</em>, (2) <em>Dekomposisi Primer</em> menjadi subruang invarian dengan satu nilai eigen, (3) <em>Bentuk Normal Operator Nilpoten</em> dari blok sub-1 dan nol, hingga (4) <em>Bentuk Kanonik Jordan</em>.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             §7.1 BENTUK SEGITIGA
+             ================================================================ -->
+        <section id="bentuk-segitiga" class="math-section">
+          <h2>7.1. Bentuk Segitiga</h2>
+          <p>
+            Tidak semua operator dapat didiagonalkan (terutama ketika nilai eigen memiliki multiplisitas $&gt; 1$ pada polinomial minimal, seperti Contoh 6.4.8). Namun, selama seluruh akar polinomial karakteristik/minimal $\mathcal{Z}(L)$ termuat dalam lapangan dasar $F$, $L$ selalu dapat direpresentasikan sebagai matriks segitiga. Di sini kita konsisten memakai <strong>segitiga bawah</strong> ($a_{ij} = 0$ untuk $i &lt; j$); hasil untuk segitiga atas bersifat simetris.
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">7.1.1. Lemma — Karakterisasi Bentuk Segitiga Bawah via Rantai Subruang</div>
+            <p>
+              Misalkan $V \cong F^n$. Operator $L \in \mathcal{L}(V)$ memiliki representasi matriks <strong>segitiga bawah</strong> <strong>jika dan hanya jika</strong> terdapat rantai subruang $L$-invarian
+            </p>
+            $$
+            V = H_1 \supseteq H_2 \supseteq \cdots \supseteq H_n \qquad \text{dengan } \dim H_j = n - j + 1.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>($\Rightarrow$)</strong> Jika $A = [L]_B = [a_{ij}]$ segitiga bawah terhadap basis $B = \{b_1, \dots, b_n\}$, definisikan $H_j := \operatorname{Span}\{b_j, \dots, b_n\}$. Karena $a_{ij} = 0$ untuk $i &lt; j$, $L(b_j) = \sum_{i=j}^n a_{ij} b_i \in H_j$, sehingga setiap $H_j$ bersifat $L$-invarian dan $\dim H_j = n - j + 1$.<br>
+              <strong>($\Leftarrow$)</strong> Mulai dari $\dim H_n = 1$: pilih basis $\{b_n\}$ untuk $H_n$. Secara induktif ke atas ($j = n-1, \dots, 1$), perluas basis $\{b_{j+1}, \dots, b_n\}$ dari $H_{j+1}$ dengan satu vektor $b_j \in H_j \setminus H_{j+1}$ menjadi basis $H_j$. Karena $H_j$ invarian oleh $L$, $L(b_j) \in \operatorname{Span}\{b_j, \dots, b_n\}$, sehingga entri $a_{ij} = 0$ untuk setiap $i &lt; j$.
+            </p>
+          </div>
+
+          <p>
+            Apabila polinomial minimal berbentuk $q(t) = (t-\lambda)^m$, rantai alami $V = \operatorname{Ker}((L-\lambda I)^m) \supseteq \cdots \supseteq \operatorname{Ker}(L-\lambda I)$ menjadi penghubung menuju dekomposisi yang lebih halus. Untuk bentuk segitiga umum, pembuktian langsung menggunakan ruang hasil bagi.
+          </p>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.1.2. Teorema — Triangularizability Atas Lapangan Memuat Akar</div>
+            <p>
+              Misalkan $V \cong F^n$ dan $L \in \mathcal{L}(V)$. Jika $\mathcal{Z}(L) \subseteq F$ (khususnya jika $F$ tertutup secara aljabar), maka $L$ memiliki representasi matriks <strong>segitiga bawah</strong>.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Induksi pada $n = \dim V$. Basis $n = 1$ jelas. Untuk $n &gt; 1$, ambil $\lambda \in \mathcal{Z}(L)$ dan vektor eigen $v$ dengan $L(v) = \lambda v$. Karena $\operatorname{Span}\{v\}$ adalah $L$-invarian, $L$ menginduksi operator $\overline{L}$ pada ruang hasil bagi $W := V / \operatorname{Span}\{v\}$ berdimensi $n - 1$. Polinomial minimal $\tilde{q}(t)$ dari $\overline{L}$ membagi polinomial minimal $q(t)$ dari $L$, sehingga $\mathcal{Z}(\overline{L}) \subseteq \mathcal{Z}(L) \subseteq F$.
+            </p>
+            <p>
+              Berdasarkan hipotesis induksi, terdapat basis $B_W = \{\overline{b}_1, \dots, \overline{b}_{n-1}\}$ sehingga $A = [\overline{L}]_{B_W}$ segitiga bawah. Pilih wakil koset $b_i \in V$; himpunan $B := \{b_1, \dots, b_{n-1}, v\}$ adalah basis $V$, dengan $L(b_i) \in \operatorname{Span}\{b_i, \dots, b_{n-1}, v\}$ dan $L(v) = \lambda v$. Dengan demikian
+            </p>
+            $$
+            [L]_B = \begin{bmatrix} A &amp; 0 \\ * &amp; \lambda \end{bmatrix}
+            $$
+            <p>berbentuk matriks segitiga bawah.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.1.3. Contoh — Rantai Subruang Invarian dan Blok Segitiga Bawah</div>
+            <p>
+              Untuk $A = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{bmatrix}$ di $\mathbb{R}^3$, polinomial karakteristik dan minimalnya sama-sama $(t-1)^3$, dan $N = A - I$ nilpoten berindeks $3$. Rantai subruang $L$-invarian di Lemma 7.1.1 adalah $H_1 = \mathbb{R}^3 \supset H_2 = \operatorname{Span}\{e_2, e_3\} \supset H_3 = \operatorname{Span}\{e_3\}$, sejalan dengan rantai kernel $\operatorname{Ker}(N^3) \supset \operatorname{Ker}(N^2) \supset \operatorname{Ker}(N)$.
+            </p>
+            <p>
+              Untuk $B = \operatorname{diag}\!\left(\begin{bmatrix} 2 &amp; 0 \\ 1 &amp; 2 \end{bmatrix}, \begin{bmatrix} 3 &amp; 0 \\ 1 &amp; 3 \end{bmatrix}\right)$ di $\mathbb{R}^4$, dekomposisi primer memisahkan $V = \operatorname{Ker}((B-2I)^2) \oplus \operatorname{Ker}((B-3I)^2)$, masing-masing berindeks nilpotensi $2$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §7.2 DEKOMPOSISI PRIMER
+             ================================================================ -->
+        <section id="dekomposisi-primer" class="math-section">
+          <h2>7.2. Dekomposisi Primer</h2>
+          <p>
+            Untuk merepresentasikan $L$ sebagai matriks blok diagonal persegi, ingat sifat dasar determinan blok diagonal:
+          </p>
+          $$
+          \det\operatorname{diag}(A_1, \dots, A_k) = \det(A_1)\cdots\det(A_k). \tag{7.2.1}
+          $$
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.2.1. Korolari — Polinomial Karakteristik Matriks Blok Diagonal</div>
+            <p>
+              Jika $A = \operatorname{diag}(A_1, \dots, A_k)$, maka polinomial karakteristik $A$ adalah hasil kali polinomial karakteristik blok-blok $A_i$, dan himpunan akar $\mathcal{Z}(A)$ adalah gabungan $\bigcup_{i=1}^k \mathcal{Z}(A_i)$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Karena $A - tI = \operatorname{diag}(A_1 - tI_{n_1}, \dots, A_k - tI_{n_k})$, persamaan (7.2.1) memberi $\det(A-tI) = \prod_{i=1}^k \det(A_i - tI_{n_i})$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">7.2.2. Definisi — Operator Nilpoten &amp; Indeks Nilpotensi</div>
+            <p>
+              Operator $L \in \mathcal{L}(V)$ disebut <strong>nilpoten</strong> apabila ada bilangan bulat positif $\ell$ sehingga $L^\ell = O$. Bilangan bulat positif terkecil $\ell$ dengan sifat ini disebut <strong>indeks nilpotensi</strong> dari $L$. Pemetaan nol berindeks nilpotensi $1$; $\begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$ berindeks $2$; sedangkan matriks idempoten singular $\begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}$ <em>tidak</em> nilpoten.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.2.3 – 7.2.4. Contoh — Nilpotensi $L - \lambda I$</div>
+            <ul>
+              <li><strong>7.2.3:</strong> Untuk $L(x,y,z) = (x+y+z,\, y+z,\, z)$, satu-satunya nilai eigen adalah $1$. Terlihat $(L-I)(x,y,z) = (y+z, z, 0)$, $(L-I)^2(x,y,z) = (z,0,0)$, dan $(L-I)^3 = O$, sehingga $L-I$ nilpoten dengan indeks $3$.</li>
+              <li><strong>7.2.4:</strong> Untuk $L(x,y,z) = (x+y+z, x+y+z, x+y+z)$ dengan nilai eigen $0$ dan $3$, baik $L$ maupun $L - 3I$ <em>tidak</em> nilpoten pada seluruh $\mathbb{R}^3$ (karena $L$ memiliki nilai eigen $3$ sementara $L-3I$ memiliki nilai eigen $-3$; masing-masing hanya nilpoten jika dibatasi ke komponen primernya).</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.2.5. Teorema &amp; 7.2.6. Definisi — Stabilisasi Rantai Kernel &amp; Indeks Kernel</div>
+            <p>
+              Misalkan $V \cong F^n$, $L \in \mathcal{L}(V)$, dan $K_i := \operatorname{Ker} L^i$. Terdapat bilangan bulat positif terkecil $\ell \in \mathbb{Z}^+$—disebut <strong>indeks kernel</strong> dari $L$—sedemikian sehingga rantai kernel membesar lalu stabil permanen:
+            </p>
+            $$
+            K_1 \subseteq K_2 \subseteq \cdots \subseteq K_\ell = K_{\ell+1} = K_{\ell+2} = \cdots
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jelas $L^j(x) = 0 \implies L^{j+1}(x) = 0$, jadi $K_j \subseteq K_{j+1}$. Karena $\dim K_j \le n &lt; \infty$, harus ada $\ell$ terkecil dengan $K_\ell = K_{\ell+1}$. Untuk $j \ge 2$ dan $x \in K_{\ell+j}$, berlaku $L^{\ell+1}(L^{j-1}x) = L^{\ell+j}(x) = 0 \implies L^{j-1}x \in K_{\ell+1} = K_\ell \implies L^{\ell+j-1}x = 0 \implies x \in K_{\ell+j-1}$. Induksi pada $j$ membuktikan $K_{\ell+j} = K_\ell$ untuk semua $j \ge 1$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.2.7. Contoh — Indeks Kernel vs Indeks Nilpotensi</div>
+            <p>
+              Operator pemetaan nol dan operator invertibel sama-sama berindeks kernel $\ell = 1$ (tetapi hanya pemetaan nol yang nilpoten). Untuk $A = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$ di $F^3$, $\operatorname{Ker} L = \operatorname{Span}\{e_1\}$, $\operatorname{Ker} L^2 = \operatorname{Span}\{e_1, e_2\}$, dan $\operatorname{Ker} L^3 = F^3$, sehingga indeks kernel sekaligus indeks nilpotensinya sama dengan $3$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.2.8. Teorema — Dekomposisi Fitting (Kernel–Citra pada Indeks Stabil)</div>
+            <p>Misalkan $V \cong F^n$ dan $L \in \mathcal{L}(V)$ berindeks kernel $\ell$. Maka</p>
+            $$
+            V = \operatorname{Ker} L^j \oplus L^j[V] \tag{7.2.2}
+            $$
+            <p><strong>jika dan hanya jika</strong> $\operatorname{Ker} L^j = \operatorname{Ker} L^\ell$ dan $L^j[V] = L^\ell[V]$ (yakni tepat bila $j \ge \ell$).</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Untuk $j = \ell$: menurut Teorema Rank–Nullitas, $\dim\operatorname{Ker} L^\ell + \dim L^\ell[V] = n$. Jika $x \in \operatorname{Ker} L^\ell \cap L^\ell[V]$, tulis $x = L^\ell(y)$; maka $0 = L^\ell(x) = L^{2\ell}(y) \implies y \in \operatorname{Ker} L^{2\ell} = \operatorname{Ker} L^\ell \implies x = L^\ell(y) = 0$. Jadi $V = \operatorname{Ker} L^\ell \oplus L^\ell[V]$.
+            </p>
+            <p>
+              Sebaliknya, jika (7.2.2) berlaku untuk $j &lt; \ell$, ada $y$ dengan $L^j(y) \ne 0$ dan $L^{j+1}(y) = 0$, sehingga $L(y) \ne 0$ berada pada $\operatorname{Ker} L^j \cap L^j[V]$, kontradiksi. Jadi $j \ge \ell$, yang langsung memberi $\operatorname{Ker} L^j = \operatorname{Ker} L^\ell$ dan $L^j[V] = L^\ell[V]$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">7.2.9. Lemma — Kebebasan Linier Rantai Siklik Operator Nilpoten</div>
+            <p>
+              Misalkan $L \in \mathcal{L}(V)$ nilpoten dengan indeks nilpotensi $\ell$. Jika $x \in V$ memenuhi $L^{\ell-1}(x) \ne 0$, maka himpunan
+            </p>
+            $$
+            \{x,\; L(x),\; \dots,\; L^{\ell-1}(x)\}
+            $$
+            <p>bebas linier di $V$, sehingga $\dim \operatorname{Ker} L^\ell \ge \ell$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Induksi pada $\ell$ ($\ell=1$ vakum benar). Untuk $\ell &gt; 1$, misalkan $\sum_{i=1}^\ell a_i L^{i-1}(x) = 0$ (<strong>7.2.3</strong>). Menerapkan $L$ melenyapkan suku $a_\ell L^\ell(x) = 0$, meninggalkan $a_1 L(x) + \cdots + a_{\ell-1} L^{\ell-1}(x) = 0$ (<strong>7.2.4</strong>). Karena $L$ pada $R = L[V]$ berindeks nilpotensi $\ell - 1$ dan $L^{\ell-2}(L(x)) = L^{\ell-1}(x) \ne 0$, hipotesis induksi pada $R$ memberi $a_1 = \cdots = a_{\ell-1} = 0$. Substitusi ke (7.2.3) menyisakan $a_\ell L^{\ell-1}(x) = 0 \implies a_\ell = 0$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.2.10. Teorema — Pemisahan Bagian Nilpoten dan Bagian Invertibel</div>
+            <p>
+              Jika $V \cong F^n$ dan $L \in \mathcal{L}(V)$ berindeks kernel $\ell$, maka dengan $K := \operatorname{Ker} L^\ell$ dan $R := L^\ell[V]$, operator $L$ terdekomposisi menjadi jumlah langsung $L = L_K \oplus L_R$, di mana $L_K$ nilpoten dan $L_R$ invertibel.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Dari Teorema 7.2.8, $V = K \oplus R$ dengan kedua subruang $L$-invarian. Jelas $L_K^\ell = O$ sehingga $L_K$ nilpoten. Jika $x \in \operatorname{Ker} L_R$, tulis $x = L^\ell(y)$; maka $L^{\ell+1}(y) = L(x) = 0 \implies y \in \operatorname{Ker} L^{\ell+1} = \operatorname{Ker} L^\ell \implies x = L^\ell(y) = 0$, sehingga $L_R$ injektif (dan karena berdimensi hingga, invertibel).
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.2.11. Teorema Dekomposisi Primer &amp; 7.2.12. Korolari</div>
+            <p>
+              Misalkan $V \cong F^n$, $L \in \mathcal{L}(V)$, dan $\mathcal{Z}(L) = \{\lambda_1, \dots, \lambda_k\} \subseteq F$. Jika $\ell_i$ adalah indeks kernel dari $(L - \lambda_i I)$, maka $V$ memiliki <strong>dekomposisi primer-$L$</strong>:
+            </p>
+            $$
+            V = \bigoplus_{i=1}^k \operatorname{Ker}(L - \lambda_i I)^{\ell_i},
+            $$
+            <p>
+              dengan $\dim \operatorname{Ker}(L - \lambda_i I)^{\ell_i}$ tepat sama dengan <strong>multiplisitas aljabar</strong> $\lambda_i$. Lebih lanjut (<strong>Korolari 7.2.12</strong>), eksponen $\ell_i$ tersebut adalah tepat eksponen pada faktorisasi polinomial minimal $L$:
+            </p>
+            $$
+            m_L(t) = \prod_{i=1}^k (t - \lambda_i)^{\ell_i}.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti (7.2.11 – 7.2.12)</div>
+            <p>
+              <strong>(7.2.11)</strong> Induksi pada $k = |\mathcal{Z}(L)|$. Untuk $k = 1$, $\mathcal{Z}(L) = \{\lambda\}$, terapkan Teorema 7.2.8 dan 7.2.10 pada $L - \lambda I$: $V = K \oplus R$ dengan $(L-\lambda I)_R$ invertibel, sehingga $\lambda \notin \mathcal{Z}(L_R)$. Karena $\mathcal{Z}(L) = \mathcal{Z}(L_K) \cup \mathcal{Z}(L_R) = \{\lambda\}$ (<strong>7.2.5</strong>, Korolari 7.2.1) dan $\mathcal{Z}(L_R) \subseteq F$, maka $\mathcal{Z}(L_R) = \varnothing \implies R = \{0\}$ dan $V = \operatorname{Ker}(L-\lambda I)^\ell$.
+            </p>
+            <p>
+              Untuk $k &gt; 1$, misalkan $K = \operatorname{Ker}(L-\lambda_1 I)^{\ell_1}$ dan $R = (L-\lambda_1 I)^{\ell_1}[V]$. Karena $\lambda_1 \notin \mathcal{Z}(L_R)$, hipotesis induksi pada $L_R$ memberi $R = \bigoplus_{i=2}^k \operatorname{Ker}(L-\lambda_i I)^{\ell_i}$ dengan dimensi tiap komponen sama dengan multiplisitas aljabar $r_i$. Dari $p(t) = \det(L-tI)_K \prod_{i=2}^k (\lambda_i - t)^{r_i}$, didapat $\det(L-tI)_K = (\lambda_1 - t)^{r_1}$ dan $\dim K = n - \sum_{i=2}^k r_i = r_1$.
+            </p>
+            <p>
+              <strong>(7.2.12)</strong> Polinomial $q_0(t) = \prod_{i=1}^k (t-\lambda_i)^{\ell_i}$ meniadakan tiap komponen $\operatorname{Ker}(L-\lambda_i I)^{\ell_i}$, sehingga $q_0(L) = O$. Sebaliknya, jika faktor $(t-\lambda_i)^{r_i}$ dalam polinomial minimal memiliki $r_i &lt; \ell_i$, ada $x \in \operatorname{Ker}(L-\lambda_i I)^{\ell_i}$ dengan $(L-\lambda_i I)^{r_i}(x) \ne 0$, sementara operator $\prod_{j \ne i}(L-\lambda_j I)^{r_j}$ invertibel pada komponen $\lambda_i$, sehingga polinomial berderajat lebih kecil tak mungkin meniadakan $x$. Jadi $r_i = \ell_i$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.2.13 – 7.2.16. Contoh &amp; Soal Terapan Dekomposisi Primer</div>
+            <ul>
+              <li><strong>7.2.13:</strong> $A = \begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{bmatrix}$ memiliki $\ell_2 = 2$ ($\operatorname{Ker}(A-2I)^2 = \operatorname{Span}\{e_1, e_2\}$) dan $\ell_3 = 1$ ($\operatorname{Ker}(A-3I) = \operatorname{Span}\{e_3\}$), sehingga $m_L(t) = (t-2)^2(t-3)$ dan $p_L(t) = (t-2)^2(t-3)$.</li>
+              <li><strong>7.2.14 (Kriteria Diagonalisasi):</strong> $A = \operatorname{diag}\!\left(\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{bmatrix}, \begin{bmatrix} -1 &amp; 1 \\ 0 &amp; -1 \end{bmatrix}\right)$ memiliki $m_L(t) = (t-1)^2(t+1)^2$. Karena $\ell_1 = \ell_{-1} = 2 &gt; 1$, $L$ <strong>tidak dapat didiagonalkan</strong>.</li>
+              <li><strong>7.2.15 (Basis Siklik):</strong> Untuk $L(x,y,z) = (2x+y+z, 2y+z, 2z)$, $A - 2I$ nilpoten berindeks $\ell = 3$. Memilih $x = e_3$ dengan $(L-2I)^2(e_3) = e_1 \ne 0$ menghasilkan basis terurut $\mathcal{B} = \{(0,0,1), (1,1,0), (1,0,0)\}$ yang memberi blok Jordan $\begin{bmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 2 \end{bmatrix}$.</li>
+              <li><strong>7.2.16 (Menentukan Dimensi dari $m_L(t)$):</strong> Diketahui $\dim V = 6$, $m_L(t) = (t-2)^2(t-5)$, dan $\dim\operatorname{Ker}(L-2I) = 2$. Karena $\ell_2 = 2$ dan $\ell_5 = 1$, $V = \operatorname{Ker}(L-2I)^2 \oplus \operatorname{Ker}(L-5I)$ memiliki $\dim\operatorname{Ker}(L-2I) = 2$ blok untuk $\lambda = 2$ dengan ukuran maksimum $2$. Jika kedua blok berukuran $2$ (yaitu $J_2(2) \oplus J_2(2)$), maka $d_2 = 4$, $d_5 = 2$, dan $p_L(t) = (t-2)^4(t-5)^2$ (secara teoretis bila ukurannya $2$ dan $1$, akan didapat $d_2 = 3, d_5 = 3$).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §7.3 OPERATOR NILPOTEN, BAGIAN I
+             ================================================================ -->
+        <section id="nilpoten-1" class="math-section">
+          <h2>7.3. Operator Nilpoten, Bagian I</h2>
+          <p>
+            Melalui Teorema Dekomposisi Primer, kajian struktur operator $L$ tereduksi ke masing-masing komponen invarian $K = \operatorname{Ker}(L - \lambda I)^\xi$, di mana pembatasan $(L - \lambda I)|_K$ bersifat nilpoten berindeks $\xi$. Karena itu kita kini fokus mengklasifikasikan suatu operator nilpoten $L \in \mathcal{L}(V)$ berindeks $\xi$ pada ruang berdimensi hingga $V$.
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">7.3.1. Lemma — Eksistensi Komplemen-$L$ bagi Subruang Siklik Maksimal</div>
+            <p>
+              Misalkan $V$ berdimensi hingga dan $L \in \mathcal{L}(V)$ nilpoten dengan indeks nilpotensi $\xi$. Untuk sembarang $x \in V$ yang memenuhi $L^{\xi-1}(x) \ne 0$, subruang siklik
+            </p>
+            $$
+            K := \operatorname{Span}\{x,\; L(x),\; \dots,\; L^{\xi-1}(x)\} \tag{7.3.1}
+            $$
+            <p>memiliki suatu <strong>komplemen-$L$</strong> $H$ di dalam $V$ (yakni $V = K \oplus H$ dengan $H$ invarian terhadap $L$).</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Induksi pada indeks nilpotensi $\xi$. Untuk $\xi = 1$, $L = O$ sehingga syarat $L^0(x) \ne 0$ hanya dapat dipenuhi secara trivial oleh sembarang vektor dan setiap subruang komplemen bersifat $O$-invarian. Asumsikan $\xi &gt; 1$ dan tetapkan $R := L[V]$, yang merupakan subruang $L$-invarian tempat $L|_R$ nilpoten berindeks $\xi - 1$ (karena $L^{\xi-2}(L(x)) = L^{\xi-1}(x) \ne 0$).
+            </p>
+            <p>
+              Oleh Lemma 7.2.9, $\{x, L(x), \dots, L^{\xi-1}(x)\}$ adalah basis bagi $K$. Terapkan hipotesis induksi pada $R$ dan $K_0 := L[K] = \operatorname{Span}\{L(x), \dots, L^{\xi-1}(x)\}$: terdapat komplemen-$L|_R$ bernama $H_0 \subseteq R$ sedemikian sehingga $R = K_0 \oplus H_0$.
+            </p>
+            <p>
+              Definisikan prapeta $H_1 := L^{-1}[H_0] \subseteq V$. Karena $L[H_0] \subseteq H_0$, berlaku $H_0 \subseteq H_1$. Untuk setiap $v \in V$, tulis $L(v) = k_0 + h_0 \in K_0 \oplus H_0$, lalu pilih $k \in K$ dengan $L(k) = k_0$; maka $L(v - k) = h_0 \in H_0 \implies v - k \in H_1$, sehingga $V = K + H_1$.
+            </p>
+            <p>
+              Akan tetapi $L^{\xi-1}(x) \in K \cap H_1$ (sebab $L(L^{\xi-1}(x)) = 0 \in H_0$), sehingga $H_1$ terlalu besar untuk menjadi komplemen langsung bagi $K$. Namun perhatikan bahwa $H_0 \cap (K \cap H_1) = H_0 \cap K$: jika $v = \sum_{i=1}^\xi a_i L^{i-1}(x) \in H_0 \cap K$, maka $L(v) = \sum_{i=1}^{\xi-1} a_i L^i(x) \in K_0 \cap H_0 = \{0\} \implies a_1 = \cdots = a_{\xi-1} = 0$, sehingga $v = a_\xi L^{\xi-1}(x) \in K_0 \cap H_0 = \{0\}$.
+            </p>
+            <p>
+              Oleh sebab itu kita dapat memperluas subruang $H_0 \oplus (K \cap H_1)$ di dalam $H_1$ dengan suatu komplemen ruang vektor $U$:
+            </p>
+            $$
+            H_1 = H_0 \oplus (K \cap H_1) \oplus U. \tag{7.3.4}
+            $$
+            <p>
+              Tetapkan $H := H_0 \oplus U$. Dari $V = K + H_1$ dan (7.3.4), setiap $v \in V$ dapat ditulis sebagai $k + k' + h_0 + u = (k+k') + (h_0+u) \in K + H$; dan karena $K \cap H_1$ telah dibuang, jelas $K \cap H = \{0\}$, sehingga $V = K \oplus H$. Akhirnya, karena $U \subseteq H_1 \implies L[U] \subseteq H_0$ dan $L[H_0] \subseteq H_0$, diperoleh $L[H] \subseteq H_0 \subseteq H$, jadi $H$ bersifat $L$-invarian.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.3.2 – 7.3.5. Contoh &amp; Soal Konstruksi Komplemen-$L$</div>
+            <ul>
+              <li><strong>7.3.2 (Kasus Trivial):</strong> Untuk $N = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}$ ($\xi = 3$) dan $x = e_3$, $K = \operatorname{Span}\{e_3, e_2, e_1\} = \mathbb{R}^3$, sehingga komplemen-$L$-nya $H = \{0\}$.</li>
+              <li><strong>7.3.3 (Komplemen Jelas):</strong> Untuk $N = \begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}$ ($\xi = 3$) dan $x = e_3$, diperoleh $K = \operatorname{Span}\{e_3, e_2, e_1\}$ dan komplemen-$L$ berupa $H = \operatorname{Span}\{e_4\}$.</li>
+              <li><strong>7.3.4 (Ketidaktunggalan Komplemen-$L$):</strong> Untuk $N = \operatorname{diag}\!\left(\begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}, \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}\right)$ di $\mathbb{R}^4$ ($\xi = 2$) dan $x = e_2$, $K = \operatorname{Span}\{e_2, e_1\}$. Baik $H_1 = \operatorname{Span}\{e_3, e_4\}$ maupun $H_2 = \operatorname{Span}\{e_1 + e_3, e_4\}$ sama-sama $L$-invarian dan memenuhi $\mathbb{R}^4 = K \oplus H_i$ (sebaliknya $\operatorname{Span}\{e_3, e_1+e_4\}$ gagal karena $L(e_3) = e_4$ tidak termuat di dalamnya).</li>
+              <li><strong>7.3.5 (Menentukan Blok Jordan di $\mathbb{R}^5$):</strong> Jika $L$ nilpoten di $\mathbb{R}^5$ dengan $\xi = 3$ dan $\dim\operatorname{Ker} L = 2$, Lemma 7.3.1 memisahkan subruang siklik $K_1$ berdimensi $3$ beserta komplemen-$L$ $H_1$ berdimensi $2$. Karena $\dim\operatorname{Ker} L = 2$ (jumlah blok = $2$), $H_1$ membentuk satu blok siklik $K_2$ berdimensi $2$, menghasilkan bentuk Jordan $J_3(0) \oplus J_2(0)$.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §7.4 OPERATOR NILPOTEN, BAGIAN II
+             ================================================================ -->
+        <section id="nilpoten-2" class="math-section">
+          <h2>7.4. Operator Nilpoten, Bagian II</h2>
+          <p>
+            Pada subruang siklik $K = \operatorname{Span}\{x, L(x), \dots, L^{\ell-1}(x)\}$ dengan basis terurut $B = (b_1, b_2, \dots, b_\ell)$ di mana $b_i := L^{i-1}(x)$, berlaku $L(b_i) = b_{i+1}$ untuk $1 \le i \le \ell-1$ dan $L(b_\ell) = 0$. Oleh karena itu representasi matriksnya ialah
+          </p>
+          $$
+          [L_K]_B = \begin{bmatrix}
+          0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+          1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+          0 &amp; 1 &amp; \ddots &amp; \vdots &amp; \vdots \\
+          \vdots &amp; \vdots &amp; \ddots &amp; 0 &amp; 0 \\
+          0 &amp; 0 &amp; \cdots &amp; 1 &amp; 0
+          \end{bmatrix}.
+          $$
+
+          <div class="math-box definition">
+            <div class="math-box-title">7.4.1. Definisi — Matriks Sub-1 dan Matriks Super-1</div>
+            <p>
+              Untuk matriks $A = [a_{ij}] \in M_n(F)$, <strong>subdiagonal</strong> adalah $(n-1)$-tupel $(a_{21}, \dots, a_{n, n-1})$ dan <strong>superdiagonal</strong> adalah $(n-1)$-tupel $(a_{12}, \dots, a_{n-1, n})$.
+            </p>
+            <ul>
+              <li>Sebuah <strong>matriks sub-1</strong> ($S_n$) memiliki entri $1$ di seluruh subdiagonal ($a_{ij} = \delta_{i, j+1}$) dan $0$ lainnya.</li>
+              <li>Sebuah <strong>matriks super-1</strong> ($T_n$) memiliki entri $1$ di seluruh superdiagonal ($a_{ij} = \delta_{i, j-1}$) dan $0$ lainnya.</li>
+            </ul>
+            <p>Misalnya, $S_3 = \begin{pmatrix} 0 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$ dan $T_3 = \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$.</p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">7.4.2. Lemma — Ketunggalan Dimensi Dekomposisi Siklik</div>
+            <p>
+              Jika $L \in \mathcal{L}(V)$ ($V \cong F^n$) nilpoten berindeks $\ell &gt; 1$, dekomposisi-$L$ berbentuk $V = K \oplus H$ dengan $K = \operatorname{Span}\{x, L(x), \dots, L^{\ell-1}(x)\}$ ($L^{\ell-1}(x) \ne 0$) adalah tunggal hingga isomorfisma ($\dim K = \ell$, $\dim H = n - \ell$).
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>Untuk setiap pilihan $x, y$ dengan $L^{\ell-1}(x) \ne 0$ dan $L^{\ell-1}(y) \ne 0$, $\dim K = \dim K' = \ell$ dan $\dim H = \dim H' = n - \ell$, sehingga $K \cong K'$ dan $H \cong H'$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.4.3. Teorema — Bentuk Normal Operator Nilpoten</div>
+            <p>
+              Misalkan $V \cong F^n$ dan $L \in \mathcal{L}(V)$ nilpoten. Terdapat basis $B$ untuk $V$ sedemikian sehingga
+            </p>
+            $$
+            [L]_B = \operatorname{diag}(A_1, \dots, A_k),
+            $$
+            <p>
+              di mana setiap blok persegi $A_i$ merupakan <strong>matriks sub-1</strong> (berukuran $\ge 2$) atau <strong>matriks nol</strong> ($1\times 1$). Representasi ini <strong>tunggal hingga permutasi blok-blok $A_i$</strong>.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>Eksistensi (Induksi pada $n = \dim V$):</strong> Jika $n = 1$ atau indeks nilpotensi $\ell = 1$, $L = O$ dan $[L]_B = O_n$ (terdiri atas $n$ blok nol $1\times 1$). Jika $\ell &gt; 1$, pilih $x$ dengan $L^{\ell-1}(x) \ne 0$, bentuk basis terurut $B_1 = (x, L(x), \dots, L^{\ell-1}(x))$ bagi $K$, lalu terapkan Lemma 7.3.1 untuk memperoleh $V = K \oplus H$ dengan $\dim H = n - \ell &lt; n$. Karena $L_H$ nilpoten, hipotesis induksi memberi basis pada $H$ dengan matriks $\operatorname{diag}(A_2, \dots, A_k)$, sementara $[L_K]_{B_1} = S_\ell$ adalah matriks sub-1 $\ell \times \ell$.<br>
+              <strong>Ketunggalan:</strong> Setiap blok berdimensi $m$ berkorelasi dengan subruang siklik berdimensi $m$; dimensi rantai kernel $\dim \operatorname{Ker} L^j$ bersifat invarian terhadap similaritas dan menentukan banyaknya blok untuk tiap ukuran secara tunggal, sehingga himpunan ukuran blok adalah invarian hingga permutasi.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.4.4. Contoh — Representasi Blok Sub-1 dan Blok Nol</div>
+            <ul>
+              <li><strong>Satu blok $2\times 2$ ($\mathbb{R}^2$, $\ell=2$):</strong> basis $(x, L(x))$ memberi matriks sub-1 $S_2 = \begin{bmatrix} 0 &amp; 0 \\ 1 &amp; 0 \end{bmatrix}$.</li>
+              <li><strong>Dua blok ($\mathbb{R}^4$, $\ell=3$):</strong> tersusun atas $S_3$ dan $O_1$, yakni
+                $$
+                [L]_B = \left[\begin{array}{ccc|c}
+                0 &amp; 0 &amp; 0 &amp; 0 \\
+                1 &amp; 0 &amp; 0 &amp; 0 \\
+                0 &amp; 1 &amp; 0 &amp; 0 \\ \hline
+                0 &amp; 0 &amp; 0 &amp; 0
+                \end{array}\right] = \operatorname{diag}(S_3, O_1).
+                $$
+              </li>
+              <li><strong>Tiga blok ($\mathbb{R}^7$, $\ell=3$):</strong> dapat terdekomposisi misalnya menjadi $\operatorname{diag}(S_3, S_3, O_1)$ ($7 = 3+3+1$).</li>
+              <li><strong>Ketunggalan blok ($\mathbb{R}^5$):</strong> $\operatorname{diag}(S_3, S_2)$ hanya mungkin terpermutasi menjadi $\operatorname{diag}(S_2, S_3)$—ukuran blok $(3, 2)$ tidak dapat berubah menjadi $(4, 1)$ karena indeks nilpotensi $\ell = 3$ dan $\dim \operatorname{Ker} L = 2$ adalah invarian.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §7.5 BENTUK KANONIK JORDAN
+             ================================================================ -->
+        <section id="kanonik-jordan" class="math-section">
+          <h2>7.5. Bentuk Kanonik Jordan</h2>
+          <p>
+            Kita kini memadukan Dekomposisi Primer (§7.2) dengan Bentuk Normal Operator Nilpoten (§7.4) untuk menghasilkan bentuk matriks paling sederhana bagi sembarang operator linear atas lapangan yang memuat semua nilai eigennya.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">7.5.1. Definisi — Matriks Blok Jordan</div>
+            <p>
+              Sebuah <strong>matriks blok Jordan</strong> adalah matriks $1 \times 1$ atau jumlah dari matriks skalar $\lambda I_m$ dan matriks sub-1 $m \times m$:
+            </p>
+            $$
+            J_{\text{sub}} = \lambda I_m + S_m = \begin{pmatrix}
+            \lambda &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+            1 &amp; \lambda &amp; \cdots &amp; 0 &amp; 0 \\
+            0 &amp; 1 &amp; \ddots &amp; \vdots &amp; \vdots \\
+            \vdots &amp; \ddots &amp; \ddots &amp; \lambda &amp; 0 \\
+            0 &amp; \cdots &amp; 0 &amp; 1 &amp; \lambda
+            \end{pmatrix}.
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">📌 Konvensi Sub-1 vs Super-1 (untuk ODE)</div>
+            <p>
+              Definisi 7.5.1 menggunakan konvensi <strong>sub-1</strong> (angka $1$ di subdiagonal). Dengan membalik urutan vektor basis, blok sub-1 selalu similar dengan blok <strong>super-1</strong> ($J_{\text{super}} = \lambda I_m + T_m$, angka $1$ di superdiagonal). Dalam literatur teknik, sistem persamaan diferensial linear (ODE), dan teori kontrol, konvensi super-1 lebih sering dipakai karena menghasilkan $e^{J_{\text{super}} t}$ berbentuk segitiga atas secara langsung:
+            </p>
+            $$
+            e^{J_{\text{super}} t} = e^{\lambda t}\begin{pmatrix} 1 &amp; t &amp; \frac{t^2}{2!} \\ 0 &amp; 1 &amp; t \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.5.2. Contoh — Mengenal Blok Jordan</div>
+            <p>
+              Matriks $A = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 1 &amp; 2 &amp; 0 \\ 0 &amp; 1 &amp; 2 \end{bmatrix} = 2I_3 + S_3$ adalah blok Jordan ber-nilai-eigen $2$ dengan ruang eigen berdimensi $1$. Sebaliknya, $B = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 2 \end{bmatrix}$ bukan blok Jordan karena diagonal utamanya bukan kelipatan skalar identitas. Matriks diagonal $n \times n$ adalah jumlah langsung dari $n$ blok Jordan $1\times 1$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">7.5.3. Definisi — Bentuk Kanonik Jordan</div>
+            <p>
+              Sebuah matriks blok diagonal persegi $J = \operatorname{diag}(J_1, \dots, J_k)$ berada dalam <strong>bentuk kanonik Jordan</strong> (atau <em>bentuk Jordan</em>) apabila setiap $J_i$ merupakan matriks blok Jordan. Untuk ukuran $2\times 2$, bentuknya ialah $\begin{bmatrix} \lambda_1 &amp; 0 \\ 0 &amp; \lambda_2 \end{bmatrix}$ (dua blok $1\times 1$) atau $\begin{bmatrix} \lambda &amp; 0 \\ 1 &amp; \lambda \end{bmatrix}$ (satu blok $2\times 2$).
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">7.5.4. Teorema — Eksistensi dan Ketunggalan Bentuk Kanonik Jordan</div>
+            <p>
+              Misalkan $V \cong F^n$ dan $L \in \mathcal{L}(V)$. Jika $\mathcal{Z}(L) \subseteq F$ (khususnya jika $F$ tertutup secara aljabar, seperti $\mathbb{C}$), maka $L$ memiliki representasi matriks dalam <strong>bentuk kanonik Jordan</strong>. Lebih jauh, bentuk Jordan tersebut <strong>tunggal hingga permutasi blok-blok Jordan-nya</strong>.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>Eksistensi:</strong> Menurut Teorema Dekomposisi Primer (7.2.11), $V = \bigoplus_{\lambda \in \mathcal{Z}(L)} K_\lambda$ dengan $K_\lambda = \operatorname{Ker}(L - \lambda I)^{\ell_\lambda}$ ($L$-invarian). Pada setiap komponen $K_\lambda$, tuliskan $L_{K_\lambda} = (L - \lambda I)_{K_\lambda} + \lambda I_{K_\lambda}$. Karena $(L - \lambda I)_{K_\lambda}$ adalah operator nilpoten dengan indeks nilpotensi $\ell_\lambda$, Teorema 7.4.3 menjamin adanya basis $B_\lambda$ bagi $K_\lambda$ sehingga matriks $[(L - \lambda I)_{K_\lambda}]_{B_\lambda}$ berbentuk blok diagonal dari matriks sub-1 dan nol. Penambahan $\lambda I_{m_\lambda}$ menghasilkan
+            </p>
+            $$
+            A_\lambda = [L_{K_\lambda}]_{B_\lambda} = \operatorname{diag}(B_1, B_2, \dots, B_t),
+            $$
+            <p>
+              di mana setiap $B_i$ adalah blok Jordan bernilai eigen $\lambda$. Menggabungkan seluruh basis $B = \bigsqcup_{\lambda \in \mathcal{Z}(L)} B_\lambda$ memberi representasi blok diagonal $[L]_B = \operatorname{diag}(A_{\lambda_1}, \dots, A_{\lambda_r})$ dalam bentuk kanonik Jordan.
+            </p>
+            <p>
+              <strong>Ketunggalan:</strong> Dua bentuk Jordan $J$ dan $J'$ dari $L$ selalu similar, sehingga berbagi nilai eigen dan dimensi $d_k(\lambda) := \dim \operatorname{Ker}(L - \lambda I)^k$ untuk semua $\lambda$ dan $k \ge 1$ ($d_0 = 0$). Untuk setiap $\lambda$:
+            </p>
+            <ul>
+              <li>Jumlah total blok Jordan untuk $\lambda$ adalah $d_1(\lambda)$.</li>
+              <li>Jumlah blok Jordan untuk $\lambda$ berukuran $\ge k$ adalah $d_k(\lambda) - d_{k-1}(\lambda)$.</li>
+              <li>Jumlah blok Jordan untuk $\lambda$ berukuran tepat $k$ adalah $2 d_k(\lambda) - d_{k-1}(\lambda) - d_{k+1}(\lambda)$.</li>
+            </ul>
+            <p>Karena bilangan-bilangan ini sepenuhnya ditentukan oleh $L$, ukuran dan jumlah blok Jordan adalah tunggal hingga permutasi urutan blok.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.5.5. Contoh — Matriks Dapat Didiagonalkan sebagai Bentuk Jordan</div>
+            <p>
+              Operator $L(x,y,z) = (2x+z, 2y+z, z)$ bermatriks $\begin{bmatrix} 2 &amp; 0 &amp; 1 \\ 0 &amp; 2 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$ memiliki polinomial karakteristik $(2-\lambda)^2(1-\lambda)$, dengan $V_2 = \operatorname{Span}\{(1,0,0), (0,1,0)\}$ ($\dim = 2$) dan $V_1 = \operatorname{Span}\{(-1,-1,1)\}$ ($\dim = 1$). Karena multiplisitas geometrik sama dengan aljabar, bentuk Jordannya adalah matriks diagonal $J = \operatorname{diag}(2, 2, 1)$.
+            </p>
+          </div>
+
+          <h3>Matriks Eksponensial dan Aplikasi pada Persamaan Diferensial</h3>
+
+          <div class="math-box definition">
+            <div class="math-box-title">7.5.6. Definisi — Eksponensial Matriks</div>
+            <p>
+              Untuk matriks $A \in M_n(\mathbb{C})$ dan $t \in \mathbb{R}$, <strong>eksponensial matriks</strong> didefinisikan melalui deret pangkat konvergen:
+            </p>
+            $$
+            e^{At} := \sum_{k=0}^\infty \frac{t^k A^k}{k!}.
+            $$
+            <p>
+              Jika $A = P J P^{-1}$ (dengan $J$ dalam konvensi super-1), maka $e^{At} = P e^{Jt} P^{-1}$. Untuk satu blok Jordan $J = \lambda I_m + N$ ($N^m = O$), deret berhenti pada suku $m - 1$:
+            </p>
+            $$
+            e^{Jt} = e^{\lambda t} \sum_{k=0}^{m-1} \frac{t^k}{k!} N^k = e^{\lambda t}\begin{pmatrix}
+            1 &amp; t &amp; \frac{t^2}{2!} &amp; \cdots &amp; \frac{t^{m-1}}{(m-1)!} \\
+            0 &amp; 1 &amp; t &amp; \cdots &amp; \frac{t^{m-2}}{(m-2)!} \\
+            0 &amp; 0 &amp; 1 &amp; \cdots &amp; \frac{t^{m-3}}{(m-3)!} \\
+            \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            0 &amp; 0 &amp; 0 &amp; \cdots &amp; 1
+            \end{pmatrix}. \tag{7.5.6.1}
+            $$
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.5.7 – 7.5.9. Contoh — Sistem ODE, Redaman Kritis, dan Rangkaian RLC</div>
+            <ul>
+              <li><strong>7.5.7 (Blok Jordan $2\times 2$):</strong> Sistem $\dot{\mathbf{x}} = \begin{pmatrix} 2 &amp; 1 \\ 0 &amp; 2 \end{pmatrix}\mathbf{x}$ mempunyai solusi $\mathbf{x}(t) = e^{2t}\begin{pmatrix} x_1(0) + t\, x_2(0) \\ x_2(0) \end{pmatrix}$.</li>
+              <li><strong>7.5.8 (ODE Orde-2 &amp; Redaman Kritis):</strong> Persamaan $\ddot{y} + 2\dot{y} + y = 0$ dalam bentuk sistem $\dot{\mathbf{x}} = \begin{pmatrix} 0 &amp; 1 \\ -1 &amp; -2 \end{pmatrix}\mathbf{x}$ memiliki $\lambda = -1$ kembar dengan $A = P J P^{-1}$ untuk $J = \begin{pmatrix} -1 &amp; 1 \\ 0 &amp; -1 \end{pmatrix}$, $P = \begin{pmatrix} 1 &amp; 1 \\ -1 &amp; 0 \end{pmatrix}$, dan $P^{-1} = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 1 \end{pmatrix}$. Untuk $y(0)=1, \dot{y}(0)=0$, diperoleh $\mathbf{x}(t) = P e^{Jt} P^{-1}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = e^{-t}\begin{pmatrix} 1+t \\ -t \end{pmatrix}$, sehingga $y(t) = (1+t)e^{-t}$.</li>
+              <li><strong>7.5.9 (Rangkaian Listrik RLC Seri):</strong> Pada $L\ddot{q} + R\dot{q} + \frac{1}{C}q = 0$ dengan $L=1\,\text{H}, R=2\,\Omega, C=1\,\text{F}$, muatan mengikuti $\ddot{q}+2\dot{q}+q=0$: untuk $q(0)=1, \dot{q}(0)=0$, diperoleh $q(t) = (1+t)e^{-t}$ dan arus $i(t) = \dot{q}(t) = -t e^{-t}$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">7.5.10. Contoh Real — Sistem Suspensi Aktif Kendaraan (Orde-3)</div>
+            <p>
+              Untuk menghasilkan respons bodi mobil $y(t)$ tanpa <em>overshoot</em>, pengendali menempatkan seluruh kutub sistem pada $s = -1$:
+            </p>
+            $$
+            \dddot{y} + 3\ddot{y} + 3\dot{y} + y = 0. \tag{7.5.10.1}
+            $$
+            <p>
+              Dengan peubah keadaan $x_1 = y, x_2 = \dot{y}, x_3 = \ddot{y}$, sistem $\dot{\mathbf{x}} = A\mathbf{x}$ memiliki matriks kompanion $A$ berpolinomial karakteristik $(\lambda + 1)^3$ dan bentuk Jordan $J_3(-1)$ ($A = P J P^{-1}$):
+            </p>
+            $$
+            A = \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ -1 &amp; -3 &amp; -3 \end{pmatrix}, \quad
+            J = \begin{pmatrix} -1 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; -1 \end{pmatrix}, \quad
+            P = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ -1 &amp; 1 &amp; 0 \\ 1 &amp; -2 &amp; 1 \end{pmatrix}, \quad
+            P^{-1} = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 1 &amp; 2 &amp; 1 \end{pmatrix},
+            $$
+            <p>
+              di mana kolom $P$ dibentuk dari rantai vektor eigen umum $\mathbf{v}_1 = (1,-1,1)^T$, $(A+I)\mathbf{v}_2 = \mathbf{v}_1$, $(A+I)\mathbf{v}_3 = \mathbf{v}_2$. Eksponensial blok Jordan memberi
+            </p>
+            $$
+            e^{Jt} = e^{-t}\begin{pmatrix} 1 &amp; t &amp; \frac{t^2}{2} \\ 0 &amp; 1 &amp; t \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.
+            $$
+            <p>
+              Untuk kondisi awal $y(0) = 1\text{ cm}$, $\dot{y}(0) = 0$, $\ddot{y}(0) = 0$ (yakni $\mathbf{x}(0) = (1,0,0)^T$), baik lewat $\mathbf{x}(t) = P e^{Jt} P^{-1}\mathbf{x}(0)$ maupun substitusi pada solusi umum $y(t) = (C_1 + C_2 t + C_3 t^2)e^{-t}$, diperoleh respons mulus tanpa osilasi:
+            </p>
+            $$
+            y(t) = \left(1 + t + \frac{1}{2}t^2\right) e^{-t} &gt; 0 \quad (\forall t \ge 0).
+            $$
+          </div>
+        </section>
+
+        <!-- Navigasi Antar Bab -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-6-riwayat-operator-linier.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 06: Riwayat Operator Linier</span>
+          </a>
+          <a href="index.html#daftar-isi" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Daftar Isi →</span>
+            <span class="chapter-nav-title">Lampiran: Pembahasan Soal-Soal (Segera)</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -8,7 +8,7 @@
 
 'use strict';
 
-const STATIC_CACHE = 'math-notes-static-v5';
+const STATIC_CACHE = 'math-notes-static-v7';
 const CDN_CACHE = 'math-notes-cdn-v1';
 const ACTIVE_CACHES = [STATIC_CACHE, CDN_CACHE];
 
@@ -23,6 +23,12 @@ const LOCAL_ASSETS = [
   './assets/icons/icon-512.png',
   './courses/linear-algebra/index.html',
   './courses/linear-algebra/bab-1-ruang-vektor.html',
+  './courses/linear-algebra/bab-2-transformasi-linier.html',
+  './courses/linear-algebra/bab-3-ruang-dual.html',
+  './courses/linear-algebra/bab-4-pemetaan-multilinear.html',
+  './courses/linear-algebra/bab-5-ruang-hasil-kali-dalam.html',
+  './courses/linear-algebra/bab-6-riwayat-operator-linier.html',
+  './courses/linear-algebra/bab-7-similaritas.html',
   './courses/multivariable-calculus/index.html',
   './courses/multivariable-calculus/bab-1-fungsi-dua-peubah-dan-limit.html',
   './courses/multivariable-calculus/bab-2-turunan-parsial-dan-aplikasinya.html',

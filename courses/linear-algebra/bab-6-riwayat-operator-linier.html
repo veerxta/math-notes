@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 6: Riwayat Operator Linier — Faktorisasi polinomial, polinomial minimal, nilai eigen &amp; vektor eigen, polinomial karakteristik &amp; Teorema Cayley–Hamilton, diagonalisasi, Teorema Spektral untuk operator swadjoin, bentuk kuadrat, dekomposisi QR, dekomposisi nilai singular (SVD), pseudo-invers, serta rotasi &amp; translasi.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 6: Riwayat Operator Linier — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link active" aria-current="page">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#faktorisasi-polinomial" class="nav-link"><span>§6.1</span><span>Faktorisasi Polinomial</span></a></li>
+          <li><a href="#polinomial-minimal" class="nav-link"><span>§6.2</span><span>Polinomial Minimal</span></a></li>
+          <li><a href="#nilai-eigen" class="nav-link"><span>§6.3</span><span>Nilai-Eigen</span></a></li>
+          <li><a href="#polinomial-karakteristik" class="nav-link"><span>§6.4</span><span>Polinomial Karakteristik</span></a></li>
+          <li><a href="#diagonalisasi" class="nav-link"><span>§6.5</span><span>Diagonalisasi</span></a></li>
+          <li><a href="#swadjoin-spektral" class="nav-link"><span>§6.6</span><span>Swadjoin &amp; Teorema Spektral</span></a></li>
+          <li><a href="#bentuk-kuadrat" class="nav-link"><span>§6.7</span><span>Bentuk Kuadrat</span></a></li>
+          <li><a href="#dekomposisi-qr" class="nav-link"><span>§6.8</span><span>Dekomposisi QR</span></a></li>
+          <li><a href="#svd-kanan" class="nav-link"><span>§6.9</span><span>Nilai Singular Kanan</span></a></li>
+          <li><a href="#svd-kiri" class="nav-link"><span>§6.10</span><span>Nilai Singular Kiri &amp; SVD</span></a></li>
+          <li><a href="#pseudo-invers" class="nav-link"><span>§6.11</span><span>SVD &amp; Pseudo-Invers</span></a></li>
+          <li><a href="#rotasi-translasi" class="nav-link"><span>§6.12</span><span>Rotasi dan Translasi</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 6: Riwayat Operator Linier
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 6: Riwayat Operator Linier</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 06</span>
+          <h1>6. Riwayat Operator Linier</h1>
+          <p class="page-subtitle">
+            Mengungkap hakikat esensial operator linear sebagai pemetaan individu: aljabar polinomial dalam operator, polinomial minimal dan karakteristik, Teorema Cayley–Hamilton, ruang eigen &amp; diagonalisasi, Teorema Spektral untuk operator swadjoin, bentuk kuadrat, dekomposisi QR dan SVD, pseudo-invers, hingga rotasi &amp; translasi afin.
+          </p>
+        </header>
+
+        <div class="math-box note">
+          <div class="math-box-title">🔍 Pendahuluan</div>
+          <p>
+            Paul Halmos pernah mencatat bahwa transformasi linear adalah "objek yang benar-benar membuat aljabar linear menarik." Meskipun koordinat memfasilitasi perhitungan ($\mathcal{L}(V) \cong M_n(F)$ bila $V \cong F^n$), koordinat terkadang mengaburkan hakikat geometris suatu pemetaan (rotasi, refleksi, proyeksi). Untuk menyingkap sifat intrinsik sebuah operator $L$, kita mengkaji subaljabar polinomial $F[L]$ serta ruang-ruang eigen dari $L$.
+          </p>
+        </div>
+
+        <!-- ================================================================
+             §6.1 FAKTORISASI POLINOMIAL
+             ================================================================ -->
+        <section id="faktorisasi-polinomial" class="math-section">
+          <h2>6.1. Faktorisasi Polinomial</h2>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.1.1. Definisi — Akar Polinomial</div>
+            <p>
+              Suatu <strong>akar</strong> (atau nol) dari polinomial $p(t) \in F[t]$ adalah skalar $c \in F$ sehingga $p(c) = 0$.
+            </p>
+          </div>
+
+          <p>
+            Dalam gelanggang polinomial $F[t]$, derajat bersifat aditif terhadap perkalian: $\deg(p(t)q(t)) = \deg p(t) + \deg q(t)$. Algoritma pembagian Euclid berlaku untuk sembarang lapangan $F$: jika $q(t) \ne 0$ dan $\deg q(t) \le \deg p(t)$, pembagian $p(t)$ oleh $q(t)$ menghasilkan sisa dengan derajat lebih kecil daripada $\deg q(t)$.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.1.2. Contoh — Pembagian Polinomial di $\mathbb{F}_5[t]$</div>
+            <p>
+              Bagi $f(t) = 3t^2 + t - 2$ oleh $g(t) = 2t - 1$ dalam $\mathbb{F}_5[t]$. Karena $2^{-1} \equiv 3 \pmod 5$, suku pertama hasil bagi adalah $(3 \cdot 3)t \equiv 4t \pmod 5$. Mengalikan $4t(2t-1) = 8t^2 - 4t \equiv 3t^2 + t \pmod 5$, lalu mengurangkan dari $f(t)$ memberi sisa $-2 \equiv 3 \pmod 5$. Jadi
+            </p>
+            $$
+            3t^2 + t - 2 = (2t - 1)(4t) + 3 \pmod 5.
+            $$
+          </div>
+
+          <p>
+            Suatu $c \in F$ adalah akar $p(t)$ $\iff$ $(t - c)$ membagi $p(t)$. Jika $(t-c)^k$ membagi $p(t)$ dan $k$ sebesar mungkin, $c$ disebut akar dengan <strong>kerangkapan (multiplisitas) $k$</strong>. Misalnya, $p(t) = t^3 - t^2 - t + 1 = (t-1)^2(t+1)$ memiliki akar $1$ bermultiplisitas $2$ dan akar $-1$ bermultiplisitas $1$.
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.1.3 – 6.1.4. Definisi — Lapangan Tertutup Aljabar &amp; Polinomial Tak-Tereduksi</div>
+            <ul>
+              <li><strong>6.1.3:</strong> Lapangan $F$ disebut <strong>tertutup secara aljabar</strong> apabila setiap polinomial berderajat $\ge 1$ dalam $F[t]$ memiliki akar di $F$ (ekuivalen: setiap polinomial berderajat $n &gt; 0$ terfaktor menjadi $n$ faktor linear di $F[t]$, dihitung dengan kerangkapan).</li>
+              <li><strong>6.1.4:</strong> Polinomial tak-konstan $p(t) \in F[t]$ disebut <strong>tak-tereduksi</strong> atas $F$ jika tidak memiliki faktor tak-konstan berderajat lebih kecil di $F[t]$; jika tidak demikian, ia disebut <strong>tereduksi</strong>.</li>
+            </ul>
+          </div>
+
+          <p>
+            Berdasarkan <strong>Teorema Dasar Aljabar</strong>, $\mathbb{C}$ tertutup secara aljabar dan merupakan penutupan aljabar ($\overline{\mathbb{R}}$) dari $\mathbb{R}$. Sebagai contoh, $t^2 + 1$ tak-tereduksi atas $\mathbb{R}$, namun tereduksi menjadi $(t - i)(t + i)$ atas $\mathbb{C}$. Setiap lapangan $F$ mempunyai penutupan aljabar $\overline{F}$ yang bersifat tak-hingga (khususnya $\mathbb{F}_p$ tidak tertutup secara aljabar).
+          </p>
+        </section>
+
+        <!-- ================================================================
+             §6.2 POLINOMIAL MINIMAL
+             ================================================================ -->
+        <section id="polinomial-minimal" class="math-section">
+          <h2>6.2. Polinomial Minimal</h2>
+          <p>
+            Misalkan $A$ adalah suatu $F$-aljabar asosiatif dengan identitas $\iota$. Untuk $a \in A$, pemetaan $p(t) \mapsto p(a)$ dengan $1 \mapsto \iota$ dan $t^k \mapsto a^k$ adalah homomorfisma $F$-aljabar dari $F[t]$ ke $A$. Citranya adalah subaljabar komutatif $F[a] \subseteq A$, sedangkan kernelnya disebut <strong>annihilator</strong> dari $a$: setiap $p(t)$ dengan $p(a) = 0_A$ dikatakan meniadakan (<em>annihilates</em>) $a$. Misalnya, operator proyeksi ($L^2 = L$) dianihilasi oleh $t^2 - t$.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.2.1 – 6.2.4. Contoh — Annihilator Matriks &amp; Operator Diferensiasi</div>
+            <ul>
+              <li><strong>6.2.1 &amp; 6.2.3:</strong> Matriks $A = \begin{bmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{bmatrix} \in M_2(\mathbb{R})$ (representasi operator $L(x,y) = (y,0)$) memenuhi $A - cI \ne O$ untuk semua $c$, tetapi $A^2 = O$. Annihilator $A$ (dan $L$) adalah $\{t^2 q(t) \mid q(t) \in \mathbb{R}[t]\}$.</li>
+              <li><strong>6.2.4:</strong> Untuk operator diferensiasi $D$ pada $C^\infty(\mathbb{R})$ dan $p(t) = t^2 - 5t + 6$, berlaku $p(D) = D^2 - 5D + 6I$, dengan $p(D)(e^{-t}) = 12e^{-t}$ dan $p(D)(e^{2t}) = 0$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.2.2 &amp; 6.2.5. Lemma — Homomorfisma Aljabar &amp; Konjugasi</div>
+            <ul>
+              <li><strong>6.2.2:</strong> Jika $f$ adalah homomorfisma $F$-aljabar pada $A$ dan $p(t) \in F[t]$, maka $f(p(a)) = p(f(a))$ untuk semua $a \in A$.</li>
+              <li><strong>6.2.5:</strong> Jika $a \in A$ invertibel, maka pemetaan konjugasi $\varphi(x) := a x a^{-1}$ adalah automorfisma aljabar pada $A$ (dengan invers $\psi(y) = a^{-1} y a$).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti (6.2.2 &amp; 6.2.5)</div>
+            <p>
+              <strong>(6.2.2)</strong> Homomorfisma aljabar mengawetkan penjumlahan, perkalian skalar, perkalian unsur, dan identitas, sehingga langsung mengawetkan evaluasi polinomial.<br>
+              <strong>(6.2.5)</strong> $\varphi(x+y) = a(x+y)a^{-1} = \varphi(x)+\varphi(y)$, $\varphi(\lambda x) = \lambda\varphi(x)$, $\varphi(xy) = ax(a^{-1}a)ya^{-1} = \varphi(x)\varphi(y)$, dan $\varphi(1)=1$. Karena $\psi(\varphi(x)) = a^{-1}(axa^{-1})a = x$ dan $\varphi(\psi(y)) = y$, $\varphi$ bijektif sehingga merupakan automorfisma.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.2.6. Teorema — Invariansi Annihilator terhadap Similaritas</div>
+            <p>
+              Jika $L \in \mathcal{L}(V)$, maka annihilator $L$ dalam $F[t]$ sama untuk seluruh operator dalam kelas similaritas $L$. Apabila $V \cong F^n$, $L$ dan seluruh representasi matriksnya memiliki annihilator yang sama.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jika $S = T L T^{-1}$ dengan $T$ invertibel, maka oleh Lemma 6.2.2 dan 6.2.5 berlaku $p(S) = T\,p(L)\,T^{-1}$, sehingga $p(S) = O \iff p(L) = O$. Argumen yang sama berlaku untuk $[L]_B = P^{-1} A P$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.2.7. Contoh — Verifikasi Annihilator pada Operator &amp; Matriks</div>
+            <p>
+              Untuk $L(x,y,z) = (-x,\, x-y,\, -z)$ di $\mathbb{R}^3$, diperoleh $L^2(x,y,z) = (x,\, -2x+y,\, z)$, sehingga $(L^2 + 2L + I) = O$. Matriks standarnya $A = \begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 1 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{bmatrix}$ juga memenuhi $A^2 + 2A + I_3 = O$. Karena $L$ bukan operator skalar ($L \ne cI$), $t^2 + 2t + 1 = (t+1)^2$ adalah polinomial monik berderajat paling kecil yang meniadakan $L$.
+            </p>
+          </div>
+
+          <p>
+            Apabila $V \cong F^n$, $\dim\mathcal{L}(V) = n^2$, sehingga $\{I, L, \dots, L^k\}$ pasti bergantung linear untuk suatu $k \le n^2$. Polinomial monik berderajat minimal $q(t)$ sedemikian sehingga $q(L) = O$ disebut <strong>polinomial minimal</strong> bagi $L$ (sering dinotasikan $m_L(t)$).
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.2.8 – 6.2.9. Lemma &amp; Korolari — Ketunggalan dan Invariansi Polinomial Minimal</div>
+            <ul>
+              <li><strong>6.2.8 (Ketunggalan):</strong> Jika $V$ berdimensi hingga dan $L \in \mathcal{L}(V)$, maka polinomial minimal dari $L$ adalah <strong>tunggal</strong>.</li>
+              <li><strong>6.2.9 (Invariansi):</strong> Operator yang saling similar dan seluruh representasi matriks dari $L$ memiliki polinomial minimal yang sama.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(6.2.8)</strong> Andaikan $q_1(t) \ne q_2(t)$ sama-sama monik dan berderajat minimal meniadakan $L$; maka $q_1(t) - q_2(t) \ne 0$ memiliki derajat lebih kecil namun tetap meniadakan $L$, kontradiksi.<br>
+              <strong>(6.2.9)</strong> Dari Teorema 6.2.6, kelas similaritas dan representasi matriks berbagi annihilator yang sama dalam $F[t]$, sehingga polinomial monik berderajat terkecil di dalamnya juga sama.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.2.10. Contoh — Polinomial Minimal Sama Tidak Menjamin Similaritas</div>
+            <p>
+              Matriks $A = \begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{bmatrix}$ sama-sama mempunyai polinomial minimal $t^2$, namun tidak similar karena $\operatorname{rank} A = 1 \ne 2 = \operatorname{rank} B$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.2.11. Teorema — Invariansi terhadap Perluasan Lapangan Skalar</div>
+            <p>
+              Misalkan $V$ atas $F$, $\hat{F} \supseteq F$ adalah perluasan lapangan, serta $\hat{V}$ dan $\hat{L} \in \mathcal{L}(\hat{V})$ adalah perluasan skalar dari $V$ dan $L$. Untuk setiap $p(t) \in F[t]$, berlaku
+            </p>
+            $$
+            p(L) = O \iff p(\hat{L}) = O.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $V$ membentang $\hat{V}$ atas $\hat{F}$ dan $\hat{L}^j(v) = L^j(v)$ untuk semua $v \in V$, maka $p(L)(v) = 0$ untuk semua $v \in V \iff p(\hat{L})(x) = 0$ untuk semua $x \in \hat{V}$. Jadi annihilator atas $F$ tidak berubah ketika lapangan diperluas.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.3 NILAI-EIGEN
+             ================================================================ -->
+        <section id="nilai-eigen" class="math-section">
+          <h2>6.3. Nilai-Eigen</h2>
+
+          <div class="math-box note">
+            <div class="math-box-title">Motivasi Fisika — Sistem Pegas-Massa Berkopel</div>
+            <p>
+              Dua massa identik $m$ dihubungkan tiga pegas identik berkonstanta $k$ di antara dua dinding tetap dengan simpangan $x_1, x_2$. Hukum Hooke dan Hukum II Newton memberi sistem persamaan gerak:
+            </p>
+            $$
+            \begin{aligned}
+            -k x_1 + k(x_2 - x_1) &amp;= m \frac{d^2 x_1}{dt^2}, \\
+            -k(x_2 - x_1) - k x_2 &amp;= m \frac{d^2 x_2}{dt^2}.
+            \end{aligned}
+            $$
+            <p>
+              Dengan ansatz $x_1 = a e^{pt}$ dan $x_2 = b e^{pt}$ serta $\lambda := \frac{mp^2}{k}$, sistem menjadi masalah nilai eigen $A\mathbf{x} = \lambda \mathbf{x}$:
+            </p>
+            $$
+            \begin{bmatrix} -2 &amp; 1 \\ 1 &amp; -2 \end{bmatrix} \begin{bmatrix} a \\ b \end{bmatrix} = \lambda \begin{bmatrix} a \\ b \end{bmatrix},
+            $$
+            <p>yang menentukan frekuensi osilasi alami $p$ sistem mekanik tersebut.</p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 460 130" width="460" height="130" role="img" aria-label="Sistem dua massa terhubung tiga pegas di antara dua dinding">
+              <!-- Dinding kiri & kanan -->
+              <rect x="20" y="25" width="10" height="80" fill="var(--border-color)"/>
+              <rect x="430" y="25" width="10" height="80" fill="var(--border-color)"/>
+              <line x1="20" y1="105" x2="440" y2="105" stroke="var(--text-muted)" stroke-width="1.5"/>
+
+              <!-- Pegas 1 (30..120) -->
+              <polyline points="30,65 45,65 52,52 64,78 76,52 88,78 100,52 108,65 120,65" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+              <text x="75" y="42" fill="var(--text-muted)" font-size="12" text-anchor="middle">k</text>
+
+              <!-- Massa 1 (120..170) -->
+              <rect x="120" y="42" width="50" height="46" rx="6" fill="var(--def-bg)" stroke="var(--def-border)" stroke-width="2"/>
+              <text x="145" y="70" fill="var(--def-title)" font-size="14" font-weight="700" text-anchor="middle">m₁</text>
+              <line x1="145" y1="30" x2="180" y2="30" stroke="var(--accent-primary)" stroke-width="1.8"/>
+              <polygon points="180,30 173,26 173,34" fill="var(--accent-primary)"/>
+              <text x="160" y="23" fill="var(--accent-primary)" font-size="12" font-weight="600">x₁</text>
+
+              <!-- Pegas 2 (170..290) -->
+              <polyline points="170,65 190,65 198,52 212,78 226,52 240,78 254,52 268,78 276,65 290,65" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+              <text x="230" y="42" fill="var(--text-muted)" font-size="12" text-anchor="middle">k</text>
+
+              <!-- Massa 2 (290..340) -->
+              <rect x="290" y="42" width="50" height="46" rx="6" fill="var(--def-bg)" stroke="var(--def-border)" stroke-width="2"/>
+              <text x="315" y="70" fill="var(--def-title)" font-size="14" font-weight="700" text-anchor="middle">m₂</text>
+              <line x1="315" y1="30" x2="350" y2="30" stroke="var(--accent-primary)" stroke-width="1.8"/>
+              <polygon points="350,30 343,26 343,34" fill="var(--accent-primary)"/>
+              <text x="330" y="23" fill="var(--accent-primary)" font-size="12" font-weight="600">x₂</text>
+
+              <!-- Pegas 3 (340..430) -->
+              <polyline points="340,65 352,65 360,52 372,78 384,52 396,78 408,52 415,65 430,65" fill="none" stroke="var(--text-secondary)" stroke-width="2"/>
+              <text x="385" y="42" fill="var(--text-muted)" font-size="12" text-anchor="middle">k</text>
+            </svg>
+            <figcaption>Gambar 6.3.0: Sistem dua massa-pegas berkopel dengan perpindahan $x_1$ dan $x_2$ yang melahirkan masalah nilai eigen $A\mathbf{x} = \lambda\mathbf{x}$.</figcaption>
+          </figure>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.3.1. Definisi — Nilai-Eigen dan Vektor-Eigen</div>
+            <p>
+              Misalkan $L \in \mathcal{L}(V)$ pada ruang vektor $V$ atas $F$. Skalar $\lambda \in F$ disebut <strong>$L$-nilai-eigen</strong> apabila terdapat vektor tak nol $v \in V$ sedemikian sehingga
+            </p>
+            $$
+            L(v) = \lambda v. \tag{6.3.1}
+            $$
+            <p>Setiap vektor tak nol $v \ne 0$ yang memenuhi (6.3.1) disebut <strong>$L$-vektor-eigen</strong> (atau $\lambda$-vektor-eigen). Catatan: vektor nol $0$ tidak pernah dianggap sebagai vektor eigen.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.3.2. Contoh — Proyeksi Miring di $\mathbb{R}^2$</div>
+            <p>
+              Pandang $L \in \mathcal{L}(\mathbb{R}^2)$ dengan $L(x, y) = \left(\frac{-x-4y}{3},\; \frac{x+4y}{3}\right)$, bermatriks $A = \frac{1}{3}\begin{pmatrix} -1 &amp; -4 \\ 1 &amp; 4 \end{pmatrix}$. Karena $A^2 = \frac{1}{9}\begin{pmatrix} -3 &amp; -12 \\ 3 &amp; 12 \end{pmatrix} = A$, maka $L^2 = L$ ($L$ adalah proyeksi).
+            </p>
+            <ul>
+              <li><strong>$\lambda = 0$ ($\operatorname{Ker} L$):</strong> $Av = 0 \iff x + 4y = 0 \implies E_0 = \operatorname{Span}\{(4, -1)\}$.</li>
+              <li><strong>$\lambda = 1$ ($\operatorname{Im} L$):</strong> $Av = v \iff x + y = 0 \implies E_1 = \operatorname{Span}\{(1, -1)\}$.</li>
+            </ul>
+            <p>Karena $E_1 \cap E_0 = \{0\}$ dan $\dim E_1 + \dim E_0 = 2$, berlaku dekomposisi $\mathbb{R}^2 = E_1 \oplus E_0$: $L$ memproyeksikan $\mathbb{R}^2$ ke garis $x+y=0$ sepanjang garis $x+4y=0$.</p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 220" width="420" height="220" role="img" aria-label="Proyeksi miring di R2 ke garis x+y=0 sepanjang garis x+4y=0">
+              <defs>
+                <marker id="arr-p6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arr-d6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--def-border)"/>
+                </marker>
+              </defs>
+              <!-- Origin at (210, 115), 1 unit = 25px -->
+              <line x1="40" y1="115" x2="380" y2="115" stroke="var(--border-subtle)" stroke-width="1"/>
+              <line x1="210" y1="15" x2="210" y2="210" stroke="var(--border-subtle)" stroke-width="1"/>
+
+              <!-- Garis x + y = 0 (E_1, slope -1 in math -> +1 in SVG y-down!) -->
+              <line x1="120" y1="25" x2="300" y2="205" stroke="var(--def-border)" stroke-width="2.2"/>
+              <text x="305" y="200" fill="var(--def-title)" font-size="11.5" font-weight="600">E₁ : x + y = 0 (λ = 1)</text>
+
+              <!-- Garis x + 4y = 0 (E_0, slope -1/4 -> +1/4 in SVG) -->
+              <line x1="50" y1="75" x2="370" y2="155" stroke="var(--text-secondary)" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <text x="52" y="68" fill="var(--text-secondary)" font-size="11.5">E₀ : x + 4y = 0 (λ = 0)</text>
+
+              <!-- Titik v = (3, 1) -> (210+75, 115-25) = (285, 90) -->
+              <!-- L(v) = (-7/3, 7/3) -> (210 - 58.3, 115 - 58.3) = (151.7, 56.7) -->
+              <line x1="285" y1="90" x2="152" y2="57" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="3,3"/>
+              <line x1="210" y1="115" x2="281" y2="91" stroke="var(--accent-primary)" stroke-width="2.5" marker-end="url(#arr-p6)"/>
+              <line x1="210" y1="115" x2="155" y2="60" stroke="var(--def-border)" stroke-width="2.6" marker-end="url(#arr-d6)"/>
+              <text x="292" y="88" fill="var(--accent-primary)" font-size="12" font-weight="600">v = (3, 1)</text>
+              <text x="148" y="48" fill="var(--def-border)" font-size="12" font-weight="600" text-anchor="end">L(v) = (−7/3, 7/3)</text>
+            </svg>
+            <figcaption>Gambar 6.3.1: Operator $L$ memproyeksikan vektor $v$ ke subruang eigen $E_1$ ($x+y=0$) secara sejajar dengan kernel $E_0$ ($x+4y=0$).</figcaption>
+          </figure>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.3.3. Lemma — Kelipatan Skalar Vektor-Eigen</div>
+            <p>
+              Vektor tak nol $v \in V$ adalah $\lambda$-vektor-eigen untuk $L \in \mathcal{L}(V)$ <strong>jika dan hanya jika</strong> setiap kelipatan tak nol $cv$ juga merupakan $\lambda$-vektor-eigen bagi $L$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jika $L(v) = \lambda v$ dan $c \ne 0$, maka $L(cv) = cL(v) = c(\lambda v) = \lambda(cv)$ dengan $cv \ne 0$. Sebaliknya, memilih $c = 1$ memberi $L(v) = \lambda v$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.3.4 – 6.3.5. Contoh — Geseran (Shear) dan Operator Diferensiasi</div>
+            <ul>
+              <li><strong>Shear di $\mathbb{R}^2$ (6.3.4):</strong> Matriks $A = \begin{pmatrix} 1 &amp; 2 \\ 0 &amp; 1 \end{pmatrix}$ menggeser ke arah sumbu-$x$: $Ae_1 = e_1$ (sehingga $c e_1$ adalah $1$-vektor-eigen untuk $c \ne 0$) dan $Ae_2 = (2, 1)^T$.</li>
+              <li><strong>Diferensiasi (6.3.5):</strong> Pada $C^\infty(\mathbb{R})$, $D(e^{\lambda t}) = \lambda e^{\lambda t}$, sehingga setiap bilangan real $\lambda$ menjadi nilai eigen bagi $D$ dengan fungsi eigen $e^{\lambda t}$.</li>
+            </ul>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 420 170" width="420" height="170" role="img" aria-label="Transformasi shear mempertahankan e1=(1,0) dan memetakan e2=(0,1) ke (2,1)">
+              <defs>
+                <marker id="arr-sh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+              </defs>
+              <!-- Origin (80, 130), scale 70px -->
+              <line x1="40" y1="130" x2="380" y2="130" stroke="var(--border-subtle)" stroke-width="1.2"/>
+              <line x1="80" y1="20" x2="80" y2="155" stroke="var(--border-subtle)" stroke-width="1.2"/>
+
+              <!-- Persegi satuan asal -->
+              <rect x="80" y="60" width="70" height="70" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <!-- Jajar genjang hasil shear: (0,0)-(1,0)-(3,1)-(2,1) -> (80,130)-(150,130)-(290,60)-(220,60) -->
+              <polygon points="80,130 150,130 290,60 220,60" fill="var(--def-bg)" stroke="var(--def-border)" stroke-width="2"/>
+
+              <line x1="80" y1="130" x2="146" y2="130" stroke="var(--accent-primary)" stroke-width="2.6" marker-end="url(#arr-sh)"/>
+              <line x1="80" y1="130" x2="216" y2="62" stroke="var(--accent-primary)" stroke-width="2.4" marker-end="url(#arr-sh)"/>
+
+              <text x="115" y="148" fill="var(--accent-primary)" font-size="12" font-weight="600" text-anchor="middle">e₁ = Ae₁ = (1,0)</text>
+              <text x="68" y="64" fill="var(--text-muted)" font-size="11.5" text-anchor="end">e₂=(0,1)</text>
+              <text x="225" y="48" fill="var(--accent-primary)" font-size="12" font-weight="600">Ae₂ = (2, 1)</text>
+            </svg>
+            <figcaption>Gambar 6.3.2: Pemetaan geser (<em>shear</em>) mempertahankan vektor basis $e_1$ dan memetakan $e_2$ ke $(2,1)$.</figcaption>
+          </figure>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.3.6. Lemma — Karakterisasi Nilai Eigen via Kernel</div>
+            <p>
+              Skalar $\lambda \in F$ adalah nilai eigen dari $L \in \mathcal{L}(V)$ <strong>jika dan hanya jika</strong> $\operatorname{Ker}(L - \lambda I) \ne \{0\}$. (Pada dimensi hingga, ini setara dengan $\det(L - \lambda I) = 0$.)
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>$L(v) = \lambda v$ untuk $v \ne 0 \iff (L - \lambda I)(v) = 0$ untuk $v \ne 0 \iff \operatorname{Ker}(L - \lambda I) \ne \{0\}$.</p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.3.7. Definisi — Ruang Eigen &amp; Multiplisitas Geometrik</div>
+            <p>
+              Untuk nilai eigen $\lambda$ dari $L \in \mathcal{L}(V)$, <strong>ruang $\lambda$-eigen</strong> didefinisikan sebagai
+            </p>
+            $$
+            V_\lambda := \operatorname{Ker}(L - \lambda I),
+            $$
+            <p>dan <strong>multiplisitas geometrik</strong> dari $\lambda$ adalah $\dim V_\lambda$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.3.8. Contoh — Refleksi Non-Ortogonal</div>
+            <p>
+              Misalkan $V$ atas $F$ ($\operatorname{char} F \ne 2$), $W$ suatu <em>hyperspace</em>, dan $W'$ komplemennya ($V = W \oplus W'$). Operator refleksi $L(w) = w$ ($\forall w \in W$) dan $L(w') = -w'$ ($\forall w' \in W'$) memiliki nilai eigen $1$ (ruang eigen $W$) dan $-1$ (ruang eigen $W'$). Polinomial yang meniadakan $L$ adalah $(t-1)(t+1) = t^2 - 1$, dan karena $L \ne \pm I$, polinomial minimalnya adalah $t^2 - 1$.
+            </p>
+          </div>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 380 200" width="380" height="200" role="img" aria-label="Refleksi non-ortogonal terhadap garis l sepanjang arah W prime">
+              <defs>
+                <marker id="arr-rf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-primary)"/>
+                </marker>
+                <marker id="arr-rfd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--def-border)"/>
+                </marker>
+              </defs>
+              <!-- Garis l (W) melalui (190,115) -->
+              <line x1="60" y1="150" x2="320" y2="80" stroke="var(--def-border)" stroke-width="2.2"/>
+              <!-- Garis W' miring -->
+              <line x1="160" y1="185" x2="220" y2="45" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <!-- Refleksi v=(245,48) sejajar W' ke l di (220,107) lalu L(v)=(195,166) -->
+              <line x1="245" y1="48" x2="195" y2="166" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="190" y1="115" x2="242" y2="51" stroke="var(--accent-primary)" stroke-width="2.5" marker-end="url(#arr-rf)"/>
+              <line x1="190" y1="115" x2="195" y2="162" stroke="var(--def-border)" stroke-width="2.5" marker-end="url(#arr-rfd)"/>
+              <circle cx="190" cy="115" r="3" fill="var(--text-primary)"/>
+
+              <text x="324" y="80" fill="var(--def-title)" font-size="12" font-weight="600">ℓ = W (λ=1)</text>
+              <text x="226" y="44" fill="var(--text-muted)" font-size="11.5">W' (λ=−1)</text>
+              <text x="253" y="54" fill="var(--accent-primary)" font-size="12" font-weight="600">v</text>
+              <text x="206" y="175" fill="var(--def-border)" font-size="12" font-weight="600">L(v)</text>
+            </svg>
+            <figcaption>Gambar 6.3.3: Refleksi non-ortogonal pada $\mathbb{R}^2$ melalui garis $\ell = W$ sepanjang komplemen langsung $W'$.</figcaption>
+          </figure>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.3.9. Lemma — Invariansi terhadap $p(L)$</div>
+            <p>
+              Untuk setiap $L \in \mathcal{L}(V)$, skalar $\lambda \in F$, dan polinomial $p(t) \in F[t]$, baik $\operatorname{Ker}(L - \lambda I)$ maupun $(L - \lambda I)[V]$ bersifat <strong>$p(L)$-invarian</strong>.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $p(L)$ komutatif dengan $L - \lambda I$: (1) jika $v \in \operatorname{Ker}(L-\lambda I)$, maka $(L-\lambda I)(p(L)v) = p(L)((L-\lambda I)v) = 0$, sehingga $p(L)v \in \operatorname{Ker}(L-\lambda I)$; (2) jika $w = (L-\lambda I)u$, maka $p(L)w = (L-\lambda I)(p(L)u) \in (L-\lambda I)[V]$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.3.10. Contoh — Aksi $p(L)$ pada Ruang Eigen</div>
+            <p>
+              Untuk $L(x,y) = (3x-y, 2x)$ di $\mathbb{R}^2$, ruang eigen untuk $\lambda = 2$ adalah $\operatorname{Span}\{(1,1)\}$. Dengan $p(t) = t^2 + 3t - 5$, diperoleh $p(L)(1,1) = L^2(1,1) + 3L(1,1) - 5(1,1) = (4 + 6 - 5)(1,1) = (5, 5)$, yang tetap berada dalam $\operatorname{Span}\{(1,1)\}$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.3.11 – 6.3.12. Teorema &amp; Korolari — Kebebasan Linier Vektor Eigen</div>
+            <ul>
+              <li><strong>6.3.11 (Teorema):</strong> Jika $\lambda \ne \mu$ adalah nilai eigen berbeda bagi $L$, maka $V_\lambda \cap V_\mu = \{0\}$.</li>
+              <li><strong>6.3.12 (Korolari):</strong> Setiap himpunan vektor eigen dari $L$ yang berasosiasi dengan nilai eigen yang berbeda-beda adalah <strong>bebas linier</strong> (karena jumlah ruang eigennya adalah jumlah langsung).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti (6.3.11 – 6.3.12)</div>
+            <p>
+              Jika $w \in V_\lambda \cap V_\mu$, maka $\lambda w = L(w) = \mu w \implies (\lambda - \mu)w = 0$. Karena $\lambda \ne \mu$, haruslah $w = 0$. Akibatnya penjumlahan ruang-ruang eigen untuk nilai eigen berbeda bersifat langsung, sehingga vektor-vektor eigen dari ruang-ruang eigen berbeda selalu bebas linier.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.3.13 – 6.3.14. Teorema — Invariansi Nilai Eigen &amp; Akar Polinomial Minimal</div>
+            <ul>
+              <li><strong>6.3.13 (Similaritas):</strong> Operator yang saling similar $M = T^{-1} L T$ mempunyai himpunan nilai eigen yang sama, dan $T$ menginduksi isomorfisma ruang eigen $V_\lambda(M) \xrightarrow{\sim} V_\lambda(L)$ via $v \mapsto Tv$.</li>
+              <li><strong>6.3.14 (Polinomial Minimal):</strong> Jika $V \cong F^n$ dan $L \in \mathcal{L}(V)$, akar-akar polinomial minimal $q(t)$ atas $F$ adalah tepat <strong>nilai-nilai eigen</strong> dari $L$ atas $F$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti Teorema 6.3.14</div>
+            <p>
+              <strong>($\Rightarrow$)</strong> Jika $q(c) = 0$, tulis $q(t) = (t - c)p(t)$ dengan $\deg p &lt; \deg q$. Andaikan $\operatorname{Ker}(L - cI) = \{0\}$; karena $\dim V &lt; \infty$, $L - cI$ bijektif. Dari $p(L)(L - cI) = q(L) = O$, mengalikan dengan $(L - cI)^{-1}$ memberi $p(L) = O$, kontradiksi dengan minimalitas $\deg q$. Jadi $c$ adalah nilai eigen.<br>
+              <strong>($\Leftarrow$)</strong> Misalkan $Lv = \lambda v$ ($v \ne 0$). Tuliskan $q(t) = t^d + a_{d-1}t^{d-1} + \cdots + a_0$ (atau faktorisasi $q(t) = \prod_i (t - c_i)^{r_i}$). Maka $0 = q(L)v = q(\lambda)v$, dan karena $v \ne 0$, haruslah $q(\lambda) = 0$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.4 POLINOMIAL KARAKTERISTIK
+             ================================================================ -->
+        <section id="polinomial-karakteristik" class="math-section">
+          <h2>6.4. Polinomial Karakteristik</h2>
+          <p>
+            Sementara nilai eigen dan vektor eigen terdefinisi pada ruang sebarang, polinomial minimal hanya dijamin ada ketika ruang berdimensi hingga ($V \cong F^n$). Pada kasus ini, determinan menjadi alat utama untuk menemukan nilai eigen secara algoritmis.
+          </p>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.4.1. Lemma — Derajat Polinomial Karakteristik</div>
+            <p>Jika $V \cong F^n$, $L \in \mathcal{L}(V)$, dan $t$ peubah bebas, maka $\det(L - tI)$ adalah polinomial berderajat $n$ di $F[t]$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Untuk matriks representasi $A = [a_{ij}] = [L]_B$, dalam rumus Leibniz $\det(A - tI_n) = \sum_{\sigma \in S_n} \operatorname{sgn}(\sigma)\prod_{i=1}^n (A - tI_n)_{i,\sigma(i)}$, permutasi identitas menyumbang suku $(a_{11} - t)\cdots(a_{nn} - t)$ berderajat tepat $n$, sedangkan setiap permutasi lain memuat paling banyak $n-2$ faktor diagonal sehingga berderajat $\le n-2$ (atau paling tinggi $n-1$). Oleh sebab itu koefisien $t^n$ ialah $(-1)^n \ne 0$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.4.2. Definisi — Polinomial dan Persamaan Karakteristik</div>
+            <p>
+              Untuk $V \cong F^n$ dan $L \in \mathcal{L}(V)$, <strong>polinomial karakteristik</strong> dari $L$ adalah $p(t) = \det(L - tI)$ (sering juga didefinisikan sebagai $\det(tI - L)$ atau ditulis dalam peubah $\lambda$), dan $p(t) = 0$ disebut <strong>persamaan karakteristik</strong>.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.4.3. Teorema — Akar Polinomial Karakteristik = Nilai Eigen</div>
+            <p>Nilai-nilai eigen dari $L \in \mathcal{L}(V)$ ($V \cong F^n$) tepat merupakan akar-akar polinomial karakteristiknya di $F$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>$\lambda \in F$ nilai eigen $L \iff \operatorname{Ker}(L - \lambda I) \ne \{0\} \iff \det(L - \lambda I) = 0$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.4.4. Teorema Cayley–Hamilton</div>
+            <p>Jika $L \in \mathcal{L}(V)$ ($V \cong F^n$) dan $p(t) = \det(L - tI)$ adalah polinomial karakteristiknya, maka $p(L) = O$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Pilih basis $B$ dengan matriks $A = [L]_B$, sehingga $p(t) = \det(A - tI_n)$. Dalam $M_n(F[t])$, berlaku identitas matriks adjungat untuk $M = A - tI_n$:
+            </p>
+            $$
+            \operatorname{adj}(A - tI_n)\,(A - tI_n) = \det(A - tI_n)\, I_n = p(t)\,I_n.
+            $$
+            <p>
+              Karena entri $\operatorname{adj}(A - tI_n)$ berupa polinomial dalam $t$, tuliskan $\operatorname{adj}(A - tI_n) = \sum_{k=0}^{n-1} C_k t^k$ dengan $C_k \in M_n(F)$. Membandingkan koefisien $t^k$ pada kedua ruas dan mengevaluasi substitusi formal dari kiri/kanan pada $t \mapsto A$ memberi
+            </p>
+            $$
+            p(A) = \sum_{k=0}^{n-1} C_k A^k (A - A I_n) = O,
+            $$
+            <p>sehingga $p(L) = O$.</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.4.5. Korolari — Keterbagian Polinomial Minimal</div>
+            <p>Jika $V \cong F^n$ dan $L \in \mathcal{L}(V)$, maka polinomial minimal $m(t)$ dari $L$ membagi polinomial karakteristik $p(t)$.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $F[t]$ adalah domain Euclid (sehingga daerah ideal utama / PID), ideal annihilator $I = \{f(t) \in F[t] \mid f(L) = O\}$ dibangun oleh polinomial minimal monik $m(t)$: $I = \langle m(t) \rangle$. Oleh Teorema Cayley–Hamilton, $p(L) = O \implies p(t) \in I \implies m(t) \mid p(t)$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.4.6. Contoh — Menentukan Polinomial Minimal dari Polinomial Karakteristik</div>
+            <p>
+              Untuk $L(x, y, z) = (x, y+z, z)$ di $\mathbb{R}^3$, polinomial karakteristiknya adalah $p(t) = (1-t)^3$. Oleh Korolari 6.4.5, kandidat polinomial minimal monik hanyalah $(t-1)$, $(t-1)^2$, atau $(t-1)^3$. Karena $(L-I)(x,y,z) = (0,z,0) \ne 0$ dan $(L-I)^2(x,y,z) = (0,0,0)$, polinomial minimalnya adalah $q(t) = (t-1)^2$.
+            </p>
+            <p>
+              <em>Catatan:</em> Dua operator dengan polinomial karakteristik sama belum tentu similar; misalnya $L_1(x,y) = (2x, 2y)$ dan $L_2(x,y) = (2x+y, 2y)$ sama-sama memiliki $p(t) = (2-t)^2$, tetapi polinomial minimalnya berbeda ($t-2$ vs $(t-2)^2$), sehingga tidak similar.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.4.7. Definisi — Multiplisitas Aljabar</div>
+            <p>
+              Notasikan $\mathcal{Z}(L)$ sebagai himpunan seluruh akar polinomial karakteristik $L$ (di $F$ atau perluasannya). <strong>Multiplisitas aljabar</strong> dari $\lambda \in \mathcal{Z}(L)$ adalah kerangkapannya sebagai akar polinomial karakteristik $L$. Jika $F$ tertutup secara aljabar, jumlah multiplisitas aljabar semua nilai eigen tepat $n = \dim V$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.4.8 – 6.4.9. Contoh — Multiplisitas Aljabar vs Geometrik &amp; Matriks Kompanion</div>
+            <ul>
+              <li><strong>Contoh 6.4.8:</strong> Untuk $L(x,y,z) = (x+y+z,\, y+z,\, z)$ bermatriks segitiga atas $\begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$, diperoleh $p(t) = (1-t)^3$, sehingga $\lambda = 1$ memiliki <strong>multiplisitas aljabar $3$</strong>. Namun $\operatorname{Ker}(L-I) = \{(x,0,0) \mid x \in \mathbb{R}\}$ hanya berdimensi $1$, jadi <strong>multiplisitas geometriknya adalah $1$</strong>.</li>
+              <li><strong>Contoh 6.4.9:</strong> Untuk $A = \begin{bmatrix} 1 &amp; -1 \\ 2 &amp; -2 \end{bmatrix}$, $\det(\lambda I - A) = \lambda^2 + \lambda = \lambda(\lambda+1)$ memberi $\lambda = 0$ (vektor eigen $(1,1)^T$) dan $\lambda = -1$ (vektor eigen $(1,2)^T$).</li>
+              <li><strong>Matriks Kompanion:</strong> Untuk polinomial monik $p(x)$ berderajat $n$, keempat bentuk matriks kompanion (kiri, kanan, atas, bawah) mempunyai polinomial karakteristik, determinan, dan trace yang sama, dan saling similar satu sama lain.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.5 DIAGONALISASI
+             ================================================================ -->
+        <section id="diagonalisasi" class="math-section">
+          <h2>6.5. Diagonalisasi</h2>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.5.1. Definisi — Operator Dapat Didiagonalkan</div>
+            <p>
+              Misalkan $V \cong F^n$. Operator $L \in \mathcal{L}(V)$ disebut <strong>dapat didiagonalkan atas $F$</strong> ($F$-<em>diagonalizable</em>) apabila terdapat suatu basis terurut $B$ dari $V$ sedemikian sehingga matriks representasinya $[L]_B$ berbentuk diagonal $\operatorname{diag}(a_1, \dots, a_n)$.
+            </p>
+            <p>
+              Sebagai contoh, rotasi $90^\circ$ $L(x,y) = (-y,x)$ memiliki polinomial karakteristik $t^2 + 1$: ia <strong>tidak</strong> $\mathbb{R}$-dapat didiagonalkan, namun <strong>$\mathbb{C}$-dapat didiagonalkan</strong>.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.5.2. Teorema — Kriteria Ekuivalen Diagonalisasi</div>
+            <p>Untuk $V \cong F^n$ dan $L \in \mathcal{L}(V)$, pernyataan berikut saling ekuivalen:</p>
+            <ol>
+              <li>$L$ dapat didiagonalkan atas $F$.</li>
+              <li>$V$ mempunyai basis yang terdiri atas vektor-vektor eigen dari $L$.</li>
+              <li>Jumlah multiplisitas geometris seluruh nilai eigen $L$ di $F$ sama dengan $n$: $\sum_{\lambda \in \mathcal{Z}(L)\cap F} \dim V_\lambda = n$.</li>
+              <li>$V = \bigoplus_{\lambda} V_\lambda$ (jumlah langsung seluruh ruang eigen $L$).</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(1) $\iff$ (2):</strong> Kolom ke-$i$ dari $[L]_B = \operatorname{diag}(a_1, \dots, a_n)$ berarti $L(b_i) = a_i b_i$, yakni setiap $b_i \in B$ adalah vektor eigen.<br>
+              <strong>(2) $\implies$ (3):</strong> Jika $B$ basis vektor eigen $V$, maka himpunan $B_\lambda := B \cap V_\lambda$ mempartisi $B$. Lebih jauh, setiap $v = \sum_{b \in B} c_b b \in V_\lambda$ memenuhi $0 = \sum c_b (\mu_b - \lambda)b$, sehingga hanya koefisien untuk $\mu_b = \lambda$ yang dapat tak-nol; maka $B_\lambda$ adalah basis bagi $V_\lambda$, dan $\sum_\lambda \dim V_\lambda = \sum_\lambda |B_\lambda| = |B| = n$.<br>
+              <strong>(3) $\implies$ (4):</strong> Karena penjumlahan ruang-ruang eigen untuk nilai eigen berbeda selalu langsung (Teorema 6.3.11) dan jumlah dimensinya sama dengan $\dim V = n$, maka $\bigoplus_\lambda V_\lambda = V$.<br>
+              <strong>(4) $\implies$ (1):</strong> Menggabungkan basis tiap $V_\lambda$ menghasilkan basis $V$ beranggotakan $n$ vektor eigen, sehingga matriks $L$ menjadi diagonal.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.5.3. Contoh — Pendiagonalan Matriks Rank-1 di $\mathbb{R}^3$</div>
+            <p>
+              Untuk $A = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 1 \end{bmatrix} \in M_3(\mathbb{R})$, $\operatorname{rank} A = 1$ sehingga $\dim\operatorname{Ker} A = 2$ (basis $B_0 = \{(1,0,-1), (1,-1,0)\}$ dengan $\lambda = 0$). Sementara $A(1,1,1)^T = 3(1,1,1)^T$ memberi $B_3 = \{(1,1,1)\}$ dengan $\lambda = 3$. Dalam basis vektor eigen $B = B_0 \cup B_3$, matriks representasinya adalah $\operatorname{diag}(0, 0, 3)$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.5.4 – 6.5.7. Karakterisasi Melalui Polinomial Minimal Bebas-Kuadrat</div>
+            <ul>
+              <li><strong>6.5.4 (Lemma):</strong> Untuk $\lambda \in \mathcal{Z}(L) \cap F$, $\operatorname{Ker}(L-\lambda I) \oplus (L-\lambda I)[V] = V \iff \lambda$ bermultiplisitas $1$ dalam polinomial minimal $L$.</li>
+              <li><strong>6.5.5 (Teorema):</strong> Apabila $\mathcal{Z}(L) \subseteq F$, polinomial minimal $q(t)$ terfaktor menjadi faktor-faktor linear berbeda $\prod_{\lambda \in \mathcal{Z}(L)} (t - \lambda) \iff \operatorname{Ker}(L-\lambda I) \oplus (L-\lambda I)[V] = V$ untuk setiap $\lambda \in \mathcal{Z}(L)$.</li>
+              <li><strong>6.5.6 &amp; 6.5.7 (Lemma &amp; Korolari):</strong> Jika $\lambda$ bermultiplisitas $1$ pada polinomial minimal $L$ dan $W := (L-\lambda I)[V]$, maka $\mathcal{Z}(L|_W) = \mathcal{Z}(L) \setminus \{\lambda\}$, dan $\operatorname{Ker}(L - \mu I) \subseteq W$ untuk setiap $\mu \in \mathcal{Z}(L) \setminus \{\lambda\}$.</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti Ringkas (6.5.4 – 6.5.7)</div>
+            <p>
+              <strong>(6.5.4)</strong> Berdasarkan Teorema Rank, $\dim \operatorname{Ker}(L-\lambda I) + \dim (L-\lambda I)[V] = n$, sehingga jumlah langsung berlaku $\iff$ irisannya trivial. Faktor $(t-\lambda)^r$ dengan $r &gt; 1$ membagi $q(t)$ $\iff$ ada $v \in V$ dengan $(L-\lambda I)^{r-1}(v) \ne 0$ dan $(L-\lambda I)^r(v) = 0$; namun $(L-\lambda I)^{r-1}(v)$ tepat berada pada irisan tak-trivial $(L-\lambda I)[V] \cap \operatorname{Ker}(L-\lambda I)$.<br>
+              <strong>(6.5.5)</strong> Mengulang 6.5.4 untuk setiap $\lambda \in \mathcal{Z}(L)$ dan mengingat $q(t)$ monik.<br>
+              <strong>(6.5.6 – 6.5.7)</strong> Jika $v \in V_\mu$ ($\mu \ne \lambda$) diuraikan sebagai $v = w + v_\lambda$ menurut $V = W \oplus V_\lambda$, maka $L(v) = \mu w + \mu v_\lambda$ dan $L(w) + \lambda v_\lambda$ menyamakan menjadi $(\lambda - \mu)v_\lambda = \mu w - L(w) \in W \cap V_\lambda = \{0\} \implies v_\lambda = 0 \implies v = w \in W$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.5.8. Teorema — Kriteria Polinomial Minimal untuk Diagonalisasi</div>
+            <p>
+              Misalkan $V \cong F^n$, $L \in \mathcal{L}(V)$, dan seluruh akar polinomial karakteristiknya berada di $F$: $\mathcal{Z}(L) = \{\lambda_1, \dots, \lambda_k\} \subseteq F$. Maka $L$ <strong>dapat didiagonalkan atas $F$</strong> <strong>jika dan hanya jika</strong> polinomial minimal $L$ berbentuk
+            </p>
+            $$
+            q(t) = \prod_{i=1}^k (t - \lambda_i).
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>($\Rightarrow$)</strong> Jika $B$ basis vektor eigen $L$, setiap $b \in B$ dimatikan oleh faktor $(L - \lambda I)$ yang bersesuaian, sehingga $\prod_{i=1}^k (L - \lambda_i I)$ memusnahkan seluruh $B$ (dan oleh karenanya seluruh $V$). Karena setiap $\lambda_i$ juga harus menjadi akar polinomial minimal (Teorema 6.3.14), maka $q(t) = \prod_{i=1}^k (t - \lambda_i)$.<br>
+              <strong>($\Leftarrow$)</strong> Induksi pada $k$. Jika $k=1$, $q(t) = t - \lambda_1 \implies L = \lambda_1 I$, jelas diagonal. Untuk $k &gt; 1$, pilih $\mu \in \mathcal{Z}(L)$ dan tetapkan $W = (L - \mu I)[V]$. Dari Lemma 6.5.6, $L|_W$ berpolinomial minimal $\prod_{\lambda \ne \mu}(t - \lambda)$, sehingga menurut hipotesis induksi $L|_W$ dapat didiagonalkan dengan basis vektor eigen $B_W$. Menggabungkan $B_W$ dengan basis $B_\mu$ dari $\operatorname{Ker}(L - \mu I)$ menghasilkan basis vektor eigen bagi $V = W \oplus V_\mu$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.5.9 – 6.5.12. Diagonalisasi Matriks Persegi &amp; Nilai Eigen Berbeda</div>
+            <ul>
+              <li><strong>6.5.9 (Teorema):</strong> Matriks $A \in M_n(\mathbb{F})$ similar dengan matriks diagonal $\bar{A} = Q^{-1} A Q$ $\iff$ $A$ memiliki $n$ vektor eigen bebas linier $\mathbf{x}_1, \dots, \mathbf{x}_n$ (disusun menjadi kolom-kolom $Q = [\mathbf{x}_1 \mid \cdots \mid \mathbf{x}_n]$).</li>
+              <li><strong>6.5.11 (Teorema):</strong> Jika $A \in M_n(\mathbb{F})$ mempunyai $n$ nilai eigen yang berbeda $\lambda_1, \dots, \lambda_n$, maka vektor-vektor eigen pasangannya selalu bebas linier.</li>
+              <li><strong>6.5.12 (Kesimpulan):</strong> Setiap matriks $n \times n$ dengan $n$ nilai eigen yang semuanya berbeda pasti dapat didiagonalkan.</li>
+            </ul>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.5.10 &amp; 6.5.13. Contoh — Pendiagonalan Matriks $2\times 2$ dan $3\times 3$</div>
+            <ul>
+              <li><strong>Contoh 6.5.10:</strong> $A = \begin{bmatrix} 0 &amp; 1 \\ -2 &amp; 3 \end{bmatrix}$ memiliki $\lambda_1 = 2$ ($\mathbf{X}_1 = (1, 2)^T$) dan $\lambda_2 = 1$ ($\mathbf{X}_2 = (1, 1)^T$). Dengan $Q = \begin{bmatrix} 1 &amp; 1 \\ 2 &amp; 1 \end{bmatrix}$, diperoleh $Q^{-1} A Q = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$.</li>
+              <li><strong>Contoh 6.5.13:</strong> Matriks kompanion $A = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 6 &amp; -11 &amp; 6 \end{bmatrix}$ berpolinomial karakteristik $(\lambda-3)(\lambda-2)(\lambda-1)$ memiliki vektor eigen $\mathbf{X}_1 = (1,3,9)^T$, $\mathbf{X}_2 = (1,2,4)^T$, $\mathbf{X}_3 = (1,1,1)^T$ (matriks Vandermonde $Q$), sehingga $Q^{-1} A Q = \operatorname{diag}(3, 2, 1)$.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.6 SETIAP MATRIKS SWADJOIN DAPAT DIDIAGONALKAN
+             ================================================================ -->
+        <section id="swadjoin-spektral" class="math-section">
+          <h2>6.6. Setiap Matriks Swadjoin Dapat Didiagonalkan</h2>
+          <p>
+            Pada ruang hasil kali dalam berdimensi hingga $(V, \sigma)$ atas $F \in \{\mathbb{R}, \mathbb{C}\}$, sifat <strong>swadjoin</strong> ($\sigma(L(v), w) = \sigma(v, L(w))$; dalam representasi basis ortonormal $A = A^\dagger$, atau $A = A^T$ di $\mathbb{R}$) memberikan jaminan diagonalisabilitas paling kuat dalam aljabar linear.
+          </p>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.6.1. Teorema — Nilai Eigen Operator Swadjoin Selalu Real</div>
+            <p>Setiap nilai eigen dari operator swadjoin $L$ pada ruang hasil kali dalam $(V, \sigma)$ adalah bilangan real.</p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Misalkan $L(v) = \lambda v$ ($v \ne 0$). Maka $\overline{\lambda}\,\sigma(v,v) = \sigma(\lambda v, v) = \sigma(L(v), v) = \sigma(v, L(v)) = \lambda\,\sigma(v, v)$. Karena $\sigma(v,v) &gt; 0$, diperoleh $\overline{\lambda} = \lambda$, yakni $\lambda \in \mathbb{R}$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.6.2 – 6.6.3. Contoh — Matriks Hermitian vs Ruang Berdimensi Tak-Hingga</div>
+            <ul>
+              <li><strong>Contoh 6.6.2:</strong> Matriks swadjoin $A = \begin{bmatrix} 1 &amp; 1-i \\ 1+i &amp; 2 \end{bmatrix} \in M_2(\mathbb{C})$ memiliki polinomial karakteristik $t^2 - 3t = t(t-3)$, dengan nilai eigen real $0$ dan $3$, serta basis vektor eigen <strong>ortogonal</strong> $\{(-2, 1+i)^T,\, (1, 1+i)^T\}$.</li>
+              <li><strong>Contoh 6.6.3 (Kontra-contoh dimensi tak-hingga):</strong> Pada $C([a, b])$ ($a &lt; b$) dengan $\sigma(f, g) = \int_a^b \overline{f(t)}g(t)\,dt$, operator multiplikasi $(T_n f)(t) = t^n f(t)$ ($n \ge 1$) bersifat swadjoin karena $t^n \in \mathbb{R}$, namun <strong>tidak memiliki nilai eigen sama sekali</strong> (persamaan $t^n f(t) = \lambda f(t)$ pada himpunan terbuka tempat $f(t) \ne 0$ memaksa $t^n = \lambda$ konstan, mustahil kecuali $f \equiv 0$).</li>
+            </ul>
+          </div>
+
+          <div class="math-box lemma">
+            <div class="math-box-title">6.6.4. Lemma — Ortogonalitas Ruang Eigen Berbeda</div>
+            <p>
+              Jika $L \in \mathcal{L}(V)$ adalah operator swadjoin, maka vektor-vektor eigen yang bersesuaian dengan nilai eigen berbeda selalu saling ortogonal. Lebih jauh, jika subruang $W$ bersifat $L$-invarian, maka $W^\perp$ juga bersifat $L$-invarian.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Jika $L(v) = \lambda_1 v$ dan $L(x) = \lambda_2 x$ dengan $\lambda_1 \ne \lambda_2$ (keduanya real), maka $\lambda_1 \sigma(v, x) = \sigma(L(v), x) = \sigma(v, L(x)) = \lambda_2 \sigma(v, x) \implies \sigma(v, x) = 0$. Untuk invarian komplemen ortogonal: bila $v \in W^\perp$ dan $w \in W$, maka $L(w) \in W$, sehingga $\sigma(L(v), w) = \sigma(v, L(w)) = 0 \implies L(v) \in W^\perp$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.6.5. Teorema Spektral Dimensi Hingga</div>
+            <p>
+              Untuk setiap operator swadjoin pada ruang hasil kali dalam berdimensi hingga $(V, \sigma)$, terdapat sebuah <strong>basis ortonormal</strong> bagi $V$ yang seluruh anggotanya merupakan vektor-vektor eigen dari $L$.
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Kita gunakan induksi pada $n = \dim V$. Kasus $n = 1$ jelas (setiap vektor satuan adalah vektor eigen). Untuk $n \ge 2$, polinomial karakteristik $L$ memiliki akar kompleks $\lambda$ yang oleh argumen swadjoin harus real ($\lambda \in \mathbb{R}$), sehingga selalu terdapat sekurang-kurangnya satu vektor eigen tak-nol $v$ (atas $\mathbb{R}$ maupun $\mathbb{C}$). Normalisasikan menjadi $e_1 := v / \|v\|$ dan definisikan $W := \operatorname{Span}\{e_1\}$. Berdasarkan Lemma 6.6.4, $W^\perp$ bersifat $L$-invarian dan berdimensi $n - 1$, serta $L|_{W^\perp}$ tetap swadjoin. Menurut hipotesis induksi, $W^\perp$ memiliki basis ortonormal vektor eigen $\{e_2, \dots, e_n\}$, sehingga $\{e_1, e_2, \dots, e_n\}$ adalah basis ortonormal vektor eigen untuk seluruh $V$.
+            </p>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.6.6. Definisi — Ekuivalensi Uniter dan Ekuivalensi Ortogonal</div>
+            <p>
+              Matriks $A, B \in M_n(F)$ disebut <strong>ekuivalen uniter</strong> apabila terdapat matriks uniter $P$ sehingga $B = P A P^\dagger$. Di ruang real ($\mathbb{F} = \mathbb{R}$), istilahnya adalah <strong>ekuivalen ortogonal</strong> ($B = P A P^T$ dengan $P^T P = I$).
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.6.7 – 6.6.8. Korolari — Diagonalisasi Uniter / Ortogonal &amp; Dekomposisi Spektral</div>
+            <ul>
+              <li><strong>6.6.7:</strong> Setiap matriks swadjoin $A \in M_n(\mathbb{C})$ ekuivalen uniter dengan matriks diagonal berentri real: $P^\dagger A P = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$.</li>
+              <li><strong>6.6.8:</strong> Setiap matriks simetris $A \in M_n(\mathbb{R})$ ekuivalen ortogonal dengan matriks diagonal: $Q^T A Q = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$.</li>
+            </ul>
+            <p>
+              Jika $P = [\mathbf{u}_1 \ \cdots \ \mathbf{u}_n]$ adalah matriks ortonormal vektor-vektor eigen, diperoleh <strong>dekomposisi spektral</strong>:
+            </p>
+            $$
+            A = \lambda_1 \mathbf{u}_1 \mathbf{u}_1^\dagger + \lambda_2 \mathbf{u}_2 \mathbf{u}_2^\dagger + \cdots + \lambda_n \mathbf{u}_n \mathbf{u}_n^\dagger = \sum_{k=1}^n \lambda_k P_k, \tag{6.6.1}
+            $$
+            <p>di mana $P_k = \mathbf{u}_k \mathbf{u}_k^\dagger$ adalah proyektor ortogonal ber-rank $1$ ke arah $\mathbf{u}_k$.</p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.6.9 – 6.6.11. Contoh — Dekomposisi Spektral Kompleks dan Real</div>
+            <ul>
+              <li><strong>6.6.9 (Kompleks):</strong> $A = \begin{pmatrix} 2 &amp; i \\ -i &amp; 3 \end{pmatrix}$ memiliki nilai eigen real $\lambda_{1,2} = \frac{5 \pm \sqrt{5}}{2}$ dan $A = \lambda_1 \hat{v}_1 \hat{v}_1^\dagger + \lambda_2 \hat{v}_2 \hat{v}_2^\dagger$.</li>
+              <li><strong>6.6.10 (Real $2\times 2$):</strong> $B = \begin{pmatrix} 4 &amp; 1 \\ 1 &amp; 4 \end{pmatrix}$ memiliki $\lambda_1 = 3$ ($\mathbf{v}_1 = \frac{1}{\sqrt{2}}(1, -1)^T$) dan $\lambda_2 = 5$ ($\mathbf{v}_2 = \frac{1}{\sqrt{2}}(1, 1)^T$), sehingga $Q^T B Q = \operatorname{diag}(3, 5)$ dan $B = 3 \mathbf{v}_1 \mathbf{v}_1^T + 5 \mathbf{v}_2 \mathbf{v}_2^T$.</li>
+              <li><strong>6.6.11 (Real $3\times 3$):</strong> Matriks simetris $A = \begin{bmatrix} 6 &amp; -2 &amp; -1 \\ -2 &amp; 6 &amp; -1 \\ -1 &amp; -1 &amp; 5 \end{bmatrix}$ memiliki $p(\lambda) = (\lambda - 8)(\lambda - 6)(\lambda - 3)$ dengan basis eigen ternormalisasi:
+                $$
+                \mathbf{u}_1 = \begin{bmatrix} \frac{\sqrt{2}}{2} \\ -\frac{\sqrt{2}}{2} \\ 0 \end{bmatrix}, \quad
+                \mathbf{u}_2 = \begin{bmatrix} \frac{\sqrt{6}}{6} \\ \frac{\sqrt{6}}{6} \\ -\frac{\sqrt{6}}{3} \end{bmatrix}, \quad
+                \mathbf{u}_3 = \begin{bmatrix} \frac{\sqrt{3}}{3} \\ \frac{\sqrt{3}}{3} \\ \frac{\sqrt{3}}{3} \end{bmatrix},
+                $$
+                yang memenuhi $P^T A P = \operatorname{diag}(8, 6, 3)$ dan $A = 8\mathbf{u}_1\mathbf{u}_1^T + 6\mathbf{u}_2\mathbf{u}_2^T + 3\mathbf{u}_3\mathbf{u}_3^T$. Proyeksi $\mathbf{x} = (1,2,3)^T$ pada $\operatorname{Span}\{\mathbf{u}_1\}$ adalah $(\mathbf{u}_1\mathbf{u}_1^T)\mathbf{x} = (-1/2, 1/2, 0)^T$, dan residunya $\mathbf{x} - (\mathbf{u}_1\mathbf{u}_1^T)\mathbf{x} = (3/2, 3/2, 3)^T$ tepat ortogonal terhadap $\mathbf{u}_1$.
+              </li>
+            </ul>
+          </div>
+
+          <details class="exercise-spoiler">
+            <summary>Latihan 6.6 — Dekomposisi Spektral Matriks Simetris $2\times 2$</summary>
+            <div class="exercise-spoiler-body">
+              <p>
+                Konstruksikan dekomposisi spektral untuk $A = \begin{bmatrix} 7 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}$, serta tunjukkan untuk $\mathbf{x} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$ bahwa proyeksi $\mathbf{x}$ pada $\mathbf{u}_2$ sama dengan $(\mathbf{u}_2 \mathbf{u}_2^T)\mathbf{x}$.
+              </p>
+              <p>
+                <em>Petunjuk:</em> $\det(\lambda I - A) = \lambda^2 - 11\lambda + 24 = (\lambda - 8)(\lambda - 3)$. Vektor eigen ternormalisasi adalah $\mathbf{u}_1 = \frac{1}{\sqrt{5}}(2, 1)^T$ ($\lambda_1 = 8$) dan $\mathbf{u}_2 = \frac{1}{\sqrt{5}}(-1, 2)^T$ ($\lambda_2 = 3$).
+              </p>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             §6.7 BENTUK KUADRAT
+             ================================================================ -->
+        <section id="bentuk-kuadrat" class="math-section">
+          <h2>6.7. Bentuk Kuadrat</h2>
+          <p>
+            Bentuk kuadrat memegang peranan krusial dalam optimasi dan geometri diferensial. Suatu fungsi $q : \mathbb{R}^n \to \mathbb{R}$ disebut <strong>bentuk kuadrat</strong> apabila berbentuk kombinasi linear suku-suku $x_i x_j$. Setiap bentuk kuadrat berkorespondensi secara tunggal dengan suatu matriks simetris $A \in M_n(\mathbb{R})$ melalui
+          </p>
+          $$
+          q(\mathbf{x}) = \langle \mathbf{x}, A\mathbf{x} \rangle = \mathbf{x}^T A \mathbf{x},
+          $$
+          <p>dengan $a_{ii} = \text{koefisien } x_i^2$ dan $a_{ij} = a_{ji} = \frac{1}{2}(\text{koefisien } x_i x_j)$ untuk $i \ne j$.</p>
+
+          <div class="math-box note">
+            <div class="math-box-title">Motivasi &amp; Contoh 6.7.1 — Menyederhanakan Bentuk Kuadrat via Basis Eigen</div>
+            <ul>
+              <li><strong>Optimasi global di $\mathbb{R}^2$:</strong> Bentuk kuadrat $q(x_1, x_2) = 8x_1^2 - 4x_1 x_2 + 5x_2^2 = \mathbf{x}^T \begin{bmatrix} 8 &amp; -2 \\ -2 &amp; 5 \end{bmatrix} \mathbf{x}$ memiliki nilai eigen $\lambda_1 = 9$ ($\mathbf{v}_1 = \frac{1}{\sqrt{5}}(2,-1)^T$) dan $\lambda_2 = 4$ ($\mathbf{v}_2 = \frac{1}{\sqrt{5}}(1,2)^T$). Dalam koordinat eigen $\mathbf{x} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2$, suku silangnya lenyap:
+                $$
+                q(\mathbf{x}) = 9 c_1^2 + 4 c_2^2 &gt; 0 \quad (\forall \mathbf{x} \ne 0),
+                $$
+                membuktikan $q(0,0) = 0$ adalah minimum global ketat.
+              </li>
+              <li><strong>Contoh 6.7.1:</strong> Bentuk kuadrat $q(x_1,x_2,x_3) = 9x_1^2 + 7x_2^2 + 3x_3^2 - 2x_1 x_2 + 4x_1 x_3 - 6x_2 x_3$ mempunyai matriks simetris
+                $$
+                A = \begin{bmatrix} 9 &amp; -1 &amp; 2 \\ -1 &amp; 7 &amp; -3 \\ 2 &amp; -3 &amp; 3 \end{bmatrix}.
+                $$
+              </li>
+            </ul>
+          </div>
+
+          <div class="math-box definition">
+            <div class="math-box-title">Klasifikasi Kedefinitan Matriks Simetris</div>
+            <p>Untuk matriks simetris $A \in M_n(\mathbb{R})$ dan $q(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}$:</p>
+            <ul>
+              <li><strong>Definit positif:</strong> $q(\mathbf{x}) &gt; 0$ untuk semua $\mathbf{x} \ne \mathbf{0}$.</li>
+              <li><strong>Semidefinit positif:</strong> $q(\mathbf{x}) \ge 0$ untuk semua $\mathbf{x} \in \mathbb{R}^n$.</li>
+              <li><strong>Definit negatif / semidefinit negatif:</strong> didefinisikan analog dengan tanda $&lt; 0$ atau $\le 0$.</li>
+              <li><strong>Tak-definit (indefinite):</strong> $q(\mathbf{x})$ mengambil nilai positif maupun negatif.</li>
+            </ul>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.7.2. Teorema — Kriteria Nilai Eigen untuk Kedefinitan</div>
+            <p>
+              Matriks simetris $A$ bersifat <strong>definit positif</strong> $\iff$ semua nilai eigen $A$ positif ($\lambda_i &gt; 0$), dan bersifat <strong>semidefinit positif</strong> $\iff$ semua nilai eigen $A$ tak-negatif ($\lambda_i \ge 0$).
+            </p>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Berdasarkan Teorema Spektral, dalam koordinat basis eigen ortonormal $\mathcal{B}$, bentuk kuadrat terdiagonalisasi menjadi $q(\mathbf{x}) = \sum_{i=1}^n \lambda_i c_i^2$. Karena $c_i^2 \ge 0$, jumlah ini selalu positif (untuk $\mathbf{c} \ne 0$) tepat ketika semua $\lambda_i &gt; 0$, dan selalu $\ge 0$ tepat ketika semua $\lambda_i \ge 0$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.7.3. Contoh — Citra Lingkaran Satuan sebagai Elips via $A^T A$</div>
+            <p>
+              Diberikan $L(\mathbf{x}) = A\mathbf{x}$ dengan $A = \begin{bmatrix} 6 &amp; 2 \\ -7 &amp; 6 \end{bmatrix}$. Matriks simetris
+            </p>
+            $$
+            A^T A = \begin{bmatrix} 6 &amp; -7 \\ 2 &amp; 6 \end{bmatrix}\begin{bmatrix} 6 &amp; 2 \\ -7 &amp; 6 \end{bmatrix} = \begin{bmatrix} 85 &amp; -30 \\ -30 &amp; 40 \end{bmatrix}
+            $$
+            <p>
+              mempunyai polinomial karakteristik $(\lambda - 100)(\lambda - 25)$, menghasilkan basis eigen ortonormal $\mathbf{v}_1 = \frac{1}{\sqrt{5}}(2, -1)^T$ ($\lambda_1 = 100$) dan $\mathbf{v}_2 = \frac{1}{\sqrt{5}}(1, 2)^T$ ($\lambda_2 = 25$). Karena $\langle L(\mathbf{v}_1), L(\mathbf{v}_2) \rangle = \mathbf{v}_1^T A^T A \mathbf{v}_2 = 0$, $L$ memetakan lingkaran satuan $\mathbf{x}(t) = \cos t\,\mathbf{v}_1 + \sin t\,\mathbf{v}_2$ menjadi elips dengan setengah sumbu ortogonal berpanjang $\|L(\mathbf{v}_1)\| = \sqrt{100} = 10$ dan $\|L(\mathbf{v}_2)\| = \sqrt{25} = 5$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.8 DEKOMPOSISI QR
+             ================================================================ -->
+        <section id="dekomposisi-qr" class="math-section">
+          <h2>6.8. Dekomposisi $QR$</h2>
+          <p>
+            Jika matriks $A \in M_{n, k}(\mathbb{R})$ ($n \ge k$) memiliki kolom-kolom bebas linier $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$, maka $A$ dapat difaktorkan menjadi $A = QR$ dengan $Q \in M_{n,k}(\mathbb{R})$ berkolom ortonormal dan $R \in M_k(\mathbb{R})$ segitiga atas yang invertibel:
+          </p>
+          <ol>
+            <li>Terapkan proses Gram–Schmidt pada $\{\mathbf{w}_1, \dots, \mathbf{w}_k\}$ untuk memperoleh himpunan ortogonal $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$.</li>
+            <li>Normalisasikan menjadi vektor-vektor satuan $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$.</li>
+            <li>Susun $Q := [\mathbf{u}_1 \ \cdots \ \mathbf{u}_k]$ (memenuhi $Q^T Q = I_k$) dan tetapkan $R := Q^T A$.</li>
+          </ol>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.8.1. Contoh — Faktorisasi $A = QR$ Eksak</div>
+            <p>Diberikan $A = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}$. Dengan proses Gram–Schmidt pada ketiga kolomnya:</p>
+            <ul>
+              <li>$\mathbf{v}_1 = (1, 0, 1, 0)^T \implies \mathbf{u}_1 = \left(\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}, 0\right)^T$.</li>
+              <li>$\mathbf{v}_2 = (-1/2, 1, 1/2, 0)^T$ (sejajar $(-1, 2, 1, 0)^T$) $\implies \mathbf{u}_2 = \left(-\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}, 0\right)^T$.</li>
+              <li>$\mathbf{v}_3 = (1/3, 1/3, -1/3, 1)^T$ (sejajar $(1, 1, -1, 3)^T$) $\implies \mathbf{u}_3 = \left(\frac{1}{2\sqrt{3}}, \frac{1}{2\sqrt{3}}, -\frac{1}{2\sqrt{3}}, \frac{\sqrt{3}}{2}\right)^T$.</li>
+            </ul>
+            <p>Sehingga diperoleh $Q = [\mathbf{u}_1 \ \mathbf{u}_2 \ \mathbf{u}_3]$ dan $R = Q^T A$:</p>
+            $$
+            Q = \begin{bmatrix}
+            \frac{1}{\sqrt{2}} &amp; -\frac{1}{\sqrt{6}} &amp; \frac{1}{2\sqrt{3}} \\
+            0 &amp; \frac{2}{\sqrt{6}} &amp; \frac{1}{2\sqrt{3}} \\
+            \frac{1}{\sqrt{2}} &amp; \frac{1}{\sqrt{6}} &amp; -\frac{1}{2\sqrt{3}} \\
+            0 &amp; 0 &amp; \frac{\sqrt{3}}{2}
+            \end{bmatrix}, \qquad
+            R = \begin{bmatrix}
+            \sqrt{2} &amp; \frac{1}{\sqrt{2}} &amp; 0 \\
+            0 &amp; \frac{\sqrt{3}}{\sqrt{2}} &amp; \frac{\sqrt{2}}{\sqrt{3}} \\
+            0 &amp; 0 &amp; \frac{2}{\sqrt{3}}
+            \end{bmatrix},
+            $$
+            <p>yang tepat memenuhi $QR = A$ (di SageMath: <code>A.QR()</code>, atau SymPy untuk bentuk simbolik eksak).</p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.8.2. Teorema — Solusi Least-Squares via Faktorisasi $QR$</div>
+            <p>
+              Jika $A \in M_{n, k}(\mathbb{R})$ ($n \ge k$) berkolom bebas linier dengan dekomposisi $A = QR$, maka solusi least-squares untuk $A\mathbf{x} = \mathbf{b}$ diberikan oleh
+            </p>
+            $$
+            \boxed{\mathbf{x} = R^{-1} Q^T \mathbf{b}} \qquad \text{(atau diselesaikan via substitusi mundur } R\mathbf{x} = Q^T\mathbf{b}\text{)}.
+            $$
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Dari persamaan normal $A^T A \mathbf{x} = A^T \mathbf{b}$, substitusikan $A = QR$: $(R^T Q^T Q R)\mathbf{x} = R^T Q^T \mathbf{b}$. Karena $Q^T Q = I_k$ dan $R^T$ invertibel (elemen diagonal $R$ tak nol), mengalikan dengan $(R^T)^{-1}$ memberi $R\mathbf{x} = Q^T \mathbf{b}$, sehingga $\mathbf{x} = R^{-1} Q^T \mathbf{b}$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.8.3. Contoh — Penyelesaian Sistem Overdetermined via QR</div>
+            <p>
+              Untuk $A$ pada Contoh 6.8.1 dan $\mathbf{b} = (3, 9, 7{,}5, 5)^T$, diperoleh $Q^T \mathbf{b} \approx (7{,}4246,\; 9{,}1856,\; 5{,}6292)^T$. Substitusi mundur pada $R\mathbf{x} = Q^T \mathbf{b}$ menghasilkan $z = 4{,}875$, $y = 4{,}25$, dan $x = 3{,}125$, dengan $A\mathbf{x} = (3{,}125,\; 9{,}125,\; 7{,}375,\; 4{,}875)^T$ sebagai proyeksi terdekat ke $\mathbf{b}$.
+            </p>
+          </div>
+
+          <details class="exercise-spoiler">
+            <summary>Latihan &amp; Diskusi 6.8 — Mengapa $A\mathbf{x} \ne \mathbf{b}$ pada Komputasi Simbolik?</summary>
+            <div class="exercise-spoiler-body">
+              <ol>
+                <li>Gunakan dekomposisi $QR$ untuk menyelesaikan $3x + 10y = -8$, $4x - 4y = 30$, $12x + 27y = 10$.</li>
+                <li>Pada sistem $A\mathbf{x} = (3, 9, 15/2, 5)^T$ di atas (<strong>QR.1</strong>), meski dihitung secara simbolik eksak, tetap diperoleh $A\mathbf{x} \ne \mathbf{b}$. Alasannya bukan galat pembulatan, melainkan karena sistem <em>overdetermined</em> ($4$ persamaan, $3$ peubah) tersebut tidak konsisten ($\mathbf{b} \notin \operatorname{Col} A$): formula $\mathbf{x} = R^{-1}Q^T \mathbf{b}$ menghasilkan solusi <em>least-squares</em> yang meminimalkan $\|A\mathbf{x} - \mathbf{b}\|$ dengan $A\mathbf{x} = \operatorname{proj}_{\operatorname{Col} A}\mathbf{b}$.</li>
+              </ol>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             §6.9 DEKOMPOSISI NILAI SINGULAR (VEKTOR SINGULAR KANAN)
+             ================================================================ -->
+        <section id="svd-kanan" class="math-section">
+          <h2>6.9. Dekomposisi Nilai Singular (Vektor Singular Kanan)</h2>
+          <p>
+            Untuk sembarang matriks $A \in M_{m,n}(\mathbb{R})$ (tidak harus persegi ataupun simetris), matriks Gram $A^T A \in M_n(\mathbb{R})$ selalu simetris dan semidefinit positif: untuk setiap vektor eigen satuan $\mathbf{v}$ dari $A^T A$ dengan nilai eigen $\delta$, berlaku
+          </p>
+          $$
+          \delta = \delta\,\mathbf{v}^T \mathbf{v} = \mathbf{v}^T (A^T A)\mathbf{v} = \|A\mathbf{v}\|^2 \ge 0.
+          $$
+          <p>
+            Urutkan nilai-nilai eigen tak-negatif dari $A^T A$ sebagai $\delta_1 \ge \delta_2 \ge \cdots \ge \delta_k &gt; \delta_{k+1} = \cdots = \delta_n = 0$. Bilangan $\sigma_i := \sqrt{\delta_i}$ disebut <strong>nilai-nilai singular</strong> dari $A$, dan vektor-vektor eigen ortonormal pasangannya $\mathbf{v}_1, \dots, \mathbf{v}_n$ (kolom matriks ortogonal $V$ atau $P$) disebut <strong>vektor-vektor singular kanan</strong> dari $A$.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.9.1. Contoh — Nilai Singular &amp; Vektor Singular Kanan</div>
+            <p>
+              Untuk $A = \begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \\ -1 &amp; -1 \end{bmatrix}$, diperoleh $A^T A = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 3 \end{bmatrix}$ dengan polinomial karakteristik $\delta^2 - 6\delta + 8 = (\delta - 4)(\delta - 2)$. Nilai eigennya $\delta_1 = 4, \delta_2 = 2$ (nilai singular $\sigma_1 = 2, \sigma_2 = \sqrt{2}$) dan matriks ortogonal vektor singular kanan $P = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}$ memenuhi $P^T(A^T A)P = \operatorname{diag}(4, 2)$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.9.2. Teorema — Ortogonalitas Citra Vektor Singular Kanan</div>
+            <p>
+              Jika $\delta_i$ dan $\sigma_i = \sqrt{\delta_i}$ adalah nilai eigen $A^T A$ dan nilai singular $A$ yang bersesuaian dengan vektor singular kanan $\mathbf{v}_i$ ($i = 1, \dots, n$), maka:
+            </p>
+            <ol>
+              <li>$\langle A\mathbf{x}, A\mathbf{v}_i \rangle = \delta_i \langle \mathbf{x}, \mathbf{v}_i \rangle$ untuk semua $\mathbf{x} \in \mathbb{R}^n$.</li>
+              <li>Untuk $i \ne j$, $A\mathbf{v}_i \perp A\mathbf{v}_j$.</li>
+              <li>$\langle A\mathbf{v}_i, A\mathbf{v}_i \rangle = \sigma_i^2$.</li>
+              <li>Jika $\mathbf{x} = \sum_{j=1}^n a_j \mathbf{v}_j$, maka $\langle A\mathbf{x}, A\mathbf{v}_i \rangle = a_i \delta_i$.</li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              <strong>(1)</strong> $\langle A\mathbf{x}, A\mathbf{v}_i \rangle = \mathbf{x}^T (A^T A)\mathbf{v}_i = \delta_i \mathbf{x}^T \mathbf{v}_i = \delta_i \langle \mathbf{x}, \mathbf{v}_i \rangle$.<br>
+              <strong>(2) &amp; (3)</strong> Ambil $\mathbf{x} = \mathbf{v}_j$ pada (1): $\langle A\mathbf{v}_j, A\mathbf{v}_i \rangle = \delta_i \langle \mathbf{v}_j, \mathbf{v}_i \rangle = \delta_i \delta_{ij}$ ($0$ bila $i \ne j$, dan $\delta_i = \sigma_i^2$ bila $i = j$).<br>
+              <strong>(4)</strong> Substitusikan $\mathbf{x} = \sum_j a_j \mathbf{v}_j$ ke (1) dan gunakan ortonormalitas $\mathbf{v}_j^T \mathbf{v}_i = \delta_{ij}$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.10 NILAI SINGULAR DAN VEKTOR SINGULAR KIRI (SVD)
+             ================================================================ -->
+        <section id="svd-kiri" class="math-section">
+          <h2>6.10. Nilai Singular dan Vektor Singular Kiri</h2>
+          <p>
+            Karena $\mathbf{v}_1, \dots, \mathbf{v}_n$ membentuk basis ortonormal $\mathbb{R}^n$ dengan $\|A\mathbf{v}_i\|^2 = \delta_i$, maka $A\mathbf{v}_{k+1} = \cdots = A\mathbf{v}_n = \mathbf{0}_{\mathbb{R}^m}$, sedangkan $A\mathbf{v}_1, \dots, A\mathbf{v}_k$ saling ortogonal dan membentang $\operatorname{Im} L$ (untuk $L(\mathbf{x}) = A\mathbf{x}$).
+          </p>
+
+          <div class="math-box definition">
+            <div class="math-box-title">6.10.1. Definisi — Vektor Singular Kiri</div>
+            <p>
+              Untuk $1 \le i \le k$ ($\sigma_i &gt; 0$), tetapkan vektor-vektor satuan $\mathbf{u}_i := \frac{1}{\sigma_i} A\mathbf{v}_i \in \mathbb{R}^m$. Perluas $\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$ dengan vektor $\{\mathbf{u}_{k+1}, \dots, \mathbf{u}_m\}$ menjadi suatu basis ortonormal bagi $\mathbb{R}^m$. Vektor-vektor $\mathbf{u}_1, \dots, \mathbf{u}_m$ disebut <strong>vektor-vektor singular kiri</strong> dari $A$.
+            </p>
+          </div>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.10.2. Teorema — Dekomposisi Nilai Singular (SVD) &amp; Empat Subruang Orthonormal</div>
+            <p>
+              Misalkan $A \in M_{m,n}(\mathbb{R})$ dengan $\sigma_1 \ge \cdots \ge \sigma_k &gt; \sigma_{k+1} = \cdots = 0$, $L(\mathbf{x}) = A\mathbf{x}$, dan $L_T(\mathbf{y}) = A^T\mathbf{y}$. Maka:
+            </p>
+            <ol>
+              <li>$\operatorname{rank}(A) = k$.</li>
+              <li>$\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$ adalah basis ortonormal dari $\operatorname{Im} L = \operatorname{Col} A$.</li>
+              <li>$\{\mathbf{u}_{k+1}, \dots, \mathbf{u}_m\}$ adalah basis ortonormal dari $\operatorname{Ker} L_T = \operatorname{Nul} A^T$.</li>
+              <li>$\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ adalah basis ortonormal dari $\operatorname{Im} L_T = \operatorname{Row} A$, dan $\{\mathbf{v}_{k+1}, \dots, \mathbf{v}_n\}$ adalah basis ortonormal dari $\operatorname{Ker} L = \operatorname{Nul} A$.</li>
+              <li>Dengan $U = [\mathbf{u}_1 \ \cdots \ \mathbf{u}_m] \in O_m(\mathbb{R})$, $V = [\mathbf{v}_1 \ \cdots \ \mathbf{v}_n] \in O_n(\mathbb{R})$, dan $\Sigma \in M_{m,n}(\mathbb{R})$ berentri diagonal $\Sigma_{ii} = \sigma_i$ ($1 \le i \le k$) serta $0$ di luar itu, berlaku faktorisasi <strong>SVD</strong>:
+                $$
+                A = U \Sigma V^T = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^T.
+                $$
+              </li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti</div>
+            <p>
+              Karena $A\mathbf{v}_i = \sigma_i \mathbf{u}_i$ untuk $i \le k$ dan $A\mathbf{v}_i = \mathbf{0}$ untuk $i &gt; k$, perkalian matriks memberi $AV = U\Sigma$. Mengingat $V$ ortogonal ($V^{-1} = V^T$), langsung diperoleh $A = U \Sigma V^T = \sum_{i=1}^k \sigma_i \mathbf{u}_i \mathbf{v}_i^T$. Dari ortogonalitas $U$ dan $V$, $\operatorname{rank}(A) = \operatorname{rank}(\Sigma) = k$. Selanjutnya $\operatorname{Im} L = U(\operatorname{Im}\Sigma) = \operatorname{Span}\{\mathbf{u}_1, \dots, \mathbf{u}_k\}$, sementara $A^T\mathbf{y} = V \Sigma^T U^T \mathbf{y} = \mathbf{0} \iff$ $k$ komponen pertama $U^T\mathbf{y}$ bernilai nol $\iff \mathbf{y} \in \operatorname{Span}\{\mathbf{u}_{k+1}, \dots, \mathbf{u}_m\}$. Sifat serupa pada $V$ memberi basis ortonormal $\operatorname{Im} L_T$ dan $\operatorname{Ker} L$.
+            </p>
+          </div>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.10.3. Contoh — Menghitung SVD dan Ekspansi Outer-Product</div>
+            <p>Untuk $A = \begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \\ -1 &amp; -1 \end{bmatrix}$ ($\operatorname{rank} A = 2$), dari Contoh 6.9.1 diperoleh $\sigma_1 = 2$, $\sigma_2 = \sqrt{2}$, dan $V = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; 1 \end{bmatrix}$. Vektor singular kirinya:</p>
+            $$
+            \mathbf{u}_1 = \frac{1}{2}A\mathbf{v}_1 = \begin{bmatrix} 0 \\ \frac{1}{\sqrt{2}} \\ -\frac{1}{\sqrt{2}} \end{bmatrix}, \qquad
+            \mathbf{u}_2 = \frac{1}{\sqrt{2}}A\mathbf{v}_2 = \begin{bmatrix} -1 \\ 0 \\ 0 \end{bmatrix}.
+            $$
+            <p>
+              Melengkapi dengan $\mathbf{u}_3 = \begin{bmatrix} 0 \\ \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} \end{bmatrix}$ (hasil Gram–Schmidt dari $(0,1,0)^T$) memberi $U = [\mathbf{u}_1 \ \mathbf{u}_2 \ \mathbf{u}_3]$ dan $\Sigma = \begin{bmatrix} 2 &amp; 0 \\ 0 &amp; \sqrt{2} \\ 0 &amp; 0 \end{bmatrix}$, sehingga $U\Sigma V^T = \sigma_1 \mathbf{u}_1 \mathbf{v}_1^T + \sigma_2 \mathbf{u}_2 \mathbf{v}_2^T = \begin{bmatrix} 0 &amp; 0 \\ 1 &amp; 1 \\ -1 &amp; -1 \end{bmatrix} + \begin{bmatrix} 1 &amp; -1 \\ 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix} = A$.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.11 SVD UNTUK MENGHITUNG PSEUDO-INVERS
+             ================================================================ -->
+        <section id="pseudo-invers" class="math-section">
+          <h2>6.11. Nilai Singular Dekomposisi untuk Menghitung Pseudo-Invers</h2>
+          <p>
+            Diberikan matriks $A \in M_{m,n}(\mathbb{R})$ ber-rank $k$ dengan SVD $A = U\Sigma V^T$. Definisikan matriks $\Sigma^p \in M_{n,m}(\mathbb{R})$ dengan entri diagonal $\Sigma^p_{ii} = \frac{1}{\sigma_i}$ untuk $1 \le i \le k$ dan $0$ lainnya. Matriks berukuran $n \times m$
+          </p>
+          $$
+          A^p := V \Sigma^p U^T
+          $$
+          <p>
+            disebut <strong>pseudo-invers</strong> (<em>Moore–Penrose pseudoinverse</em>) dari $A$. Apabila $A\mathbf{x} = \mathbf{b}$ tak konsisten atau berkolom bergantung linier, vektor $\mathbf{x} = A^p \mathbf{b}$ merupakan solusi least-squares bernorma minimal.
+          </p>
+
+          <div class="math-box note">
+            <div class="math-box-title">6.11.1. Contoh — Penyelesaian $A\mathbf{x} = \mathbf{b}$ via Pseudo-Invers SVD</div>
+            <p>
+              Diberikan $A = \begin{bmatrix} 2 &amp; 3 \\ 0 &amp; 4 \\ 0 &amp; 1 \end{bmatrix}$ dan $\mathbf{b} = \begin{bmatrix} 5000 \\ 4000 \\ 2000 \end{bmatrix}$. Dari $A^T A = \begin{bmatrix} 4 &amp; 6 \\ 6 &amp; 26 \end{bmatrix}$ diperoleh nilai eigen $\delta_{1,2} = 15 \pm \sqrt{157}$ ($\sigma_1 \approx 5{,}2469$, $\sigma_2 \approx 1{,}5716$), matriks $V$ dari vektor eigen ortonormalnya, serta $\mathbf{u}_1, \mathbf{u}_2, \mathbf{u}_3$ yang membentuk $U \in O_3(\mathbb{R})$. Maka
+            </p>
+            $$
+            A^p = V \Sigma^p U^T \approx \begin{bmatrix} 0{,}5 &amp; -0{,}3529 &amp; -0{,}0882 \\ 0 &amp; 0{,}2353 &amp; 0{,}0588 \end{bmatrix}, \qquad
+            \mathbf{x} = A^p \mathbf{b} \approx \begin{bmatrix} 911{,}7647 \\ 1058{,}8235 \end{bmatrix}.
+            $$
+          </div>
+        </section>
+
+        <!-- ================================================================
+             §6.12 ROTASI DAN TRANSLASI
+             ================================================================ -->
+        <section id="rotasi-translasi" class="math-section">
+          <h2>6.12. Rotasi dan Translasi</h2>
+          <p>
+            Dalam konteks transformasi linear, "rotasi" selalu memetakan titik asal ke dirinya sendiri. Pada grup ortogonal $O_2(\mathbb{R})$, setiap matriks $A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}$ memenuhi $a^2+b^2 = c^2+d^2 = 1$ dan $ac + bd = 0$, sehingga terbagi ke dalam dua kelas: refleksi ($\det A = -1$) dan <strong>rotasi</strong> ($\det A = +1$, membentuk subgrup ortogonal khusus $SO_2(\mathbb{R})$):
+          </p>
+          $$
+          R_\varphi = \begin{bmatrix} \cos\varphi &amp; -\sin\varphi \\ \sin\varphi &amp; \cos\varphi \end{bmatrix}. \tag{6.12.2}
+          $$
+          <p>
+            Dalam koordinat polar $v = r(\cos\theta, \sin\theta)^T$, identitas jumlah sudut trigonometri memberi $R_\varphi v = r(\cos(\theta+\varphi), \sin(\theta+\varphi))^T$, dengan hukum komposisi komutatif $R_{\varphi_2} R_{\varphi_1} = R_{\varphi_1 + \varphi_2}$ dan periodisitas $R_\varphi = R_{\varphi + 2k\pi}$.
+          </p>
+          <p>
+            Polinomial karakteristik $R_\varphi$ adalah $t^2 - (2\cos\varphi)t + 1$, dengan nilai eigen kompleks $\lambda = \cos\varphi \pm i\sin\varphi$ (bernorma $1$). Kecuali untuk $\varphi = k\pi$, rotasi pada $\mathbb{R}^2$ tidak memiliki nilai eigen real, tetapi memiliki vektor eigen di $\mathbb{C}^2$. Sebagai contoh (<strong>6.12.1</strong>), $R_{\pi/3} = \begin{bmatrix} \frac{1}{2} &amp; -\frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} &amp; \frac{1}{2} \end{bmatrix}$ memiliki nilai eigen $\frac{1 \pm i\sqrt{3}}{2}$ dengan basis eigen masing-masing $\{(i, 1)\}$ dan $\{(-i, 1)\}$.
+          </p>
+
+          <p>
+            Apakah matriks rotasi tetap berbentuk $R_\varphi$ pada sembarang basis? Tidak selalu! Pada basis non-ortonormal $B = \{(1,0), (1,-1)\}$, diperoleh $[R_\varphi]_B = \begin{bmatrix} \cos\varphi + \sin\varphi &amp; 2\sin\varphi \\ -\sin\varphi &amp; \cos\varphi - \sin\varphi \end{bmatrix}$, yang bukan berpola (6.12.2) untuk $\varphi \ne k\pi$. Perubahan basis yang mempertahankan bentuk rotasi harus dilakukan melalui basis <strong>ortonormal</strong>.
+          </p>
+
+          <div class="math-box theorem">
+            <div class="math-box-title">6.12.2 – 6.12.3. Teorema &amp; Korolari — Representasi Rotasi pada Basis Ortonormal</div>
+            <ul>
+              <li><strong>6.12.2 (Teorema):</strong> Jika $B$ adalah basis ortonormal $\mathbb{R}^2$ berorientasi positif (tangan kanan) dan $R_\varphi$ rotasi di sekitar asal, maka $[R_\varphi]_B$ juga berbentuk matriks rotasi.</li>
+              <li><strong>6.12.3 (Korolari):</strong> Setiap matriks $A \in SO_2(\mathbb{R})$ ekuivalen ortogonal dengan suatu matriks rotasi standar $R_\varphi$ ($P^{-1} A P = R_\varphi$ dengan $P \in O_2(\mathbb{R})$).</li>
+            </ul>
+          </div>
+
+          <div class="math-box proof">
+            <div class="math-box-title">Bukti (6.12.2 – 6.12.3)</div>
+            <p>
+              Untuk basis ortonormal $B$, matriks transisi $P$ bersifat ortogonal ($P^{-1} = P^T$), sehingga $[R_\varphi]_B = P^T R_\varphi P$ juga ortogonal dan berdeterminan $\det(P^T R_\varphi P) = \det R_\varphi = +1$; klasifikasi matriks $O_2(\mathbb{R})$ berdeterminan $+1$ menjamin bentuk $\begin{pmatrix} a &amp; -b \\ b &amp; a \end{pmatrix}$ dengan $a^2+b^2=1$. Sebaliknya (6.12.3), untuk $A \in SO_2(\mathbb{R})$ dan vektor satuan $u$, tetapkan $a := u \cdot Au$ dan $w := (Au - au)/\sqrt{1-a^2}$ (untuk $b = \sqrt{1-a^2} &gt; 0$); maka $B = \{u, w\}$ ortonormal dan $[A]_B = R_\varphi$.
+            </p>
+          </div>
+
+          <h3>Rotasi di $\mathbb{R}^3$</h3>
+          <p>
+            Rotasi $R_{\mathbf{v}, \phi}$ di $\mathbb{R}^3$ sebesar sudut $\phi$ mengelilingi sumbu $\ell = \operatorname{Span}\{\mathbf{v}\}$ berperilaku seperti rotasi $R_\phi$ pada bidang ortogonal $\alpha = \ell^\perp$. Dengan membangun sistem koordinat tangan kanan ortonormal $B = \{u_1, u_2, u_3\}$ di mana $u_1, u_2 \in \alpha$ dan $u_3 = u_1 \times u_2$ searah $\ell$, matriksnya berbentuk
+          </p>
+          $$
+          [R_{\mathbf{v},\phi}]_B = \begin{bmatrix} \cos\phi &amp; -\sin\phi &amp; 0 \\ \sin\phi &amp; \cos\phi &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.
+          $$
+
+          <div class="math-box note">
+            <div class="math-box-title">6.12.4. Contoh — Matriks Standar Rotasi 3D terhadap Sumbu $(1,-1,1)$</div>
+            <p>
+              Untuk $\phi = \pi/3$ dan $\ell = \operatorname{Span}\{(1,-1,1)\}$, bidang ortogonalnya adalah $\alpha : x - y + z = 0$. Pilih basis ortonormal tangan kanan $B = \left\{ \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0\right),\; \left(-\frac{1}{\sqrt{6}}, \frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}\right),\; \left(\frac{1}{\sqrt{3}}, -\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) \right\}$, lalu bentuk matriks ortogonal $P$ berkolom anggota $B$. Menggunakan $R_{\mathbf{v}, \pi/3} = P [R_{\mathbf{v}, \pi/3}]_B P^T$, diperoleh representasi pada basis standar:
+            </p>
+            $$
+            R_{\mathbf{v}, \pi/3} = \begin{bmatrix} \frac{2}{3} &amp; -\frac{2}{3} &amp; -\frac{1}{3} \\ \frac{1}{3} &amp; \frac{2}{3} &amp; -\frac{2}{3} \\ \frac{2}{3} &amp; \frac{1}{3} &amp; \frac{2}{3} \end{bmatrix}.
+            $$
+          </div>
+
+          <h3>Translasi Afin melalui Koordinat Homogen</h3>
+          <p>
+            Translasi $t_w(x) = x + w$ ($w \ne 0$) bukan pemetaan linear di $F^n$ karena $t_w(0) \ne 0$. Dalam grafika komputer, triknya adalah menyisipkan $F^n$ sebagai hiperbidang $x_{n+1} = 1$ dalam ruang berdimensi satu lebih tinggi via pemetaan injektif $x \mapsto (x; 1) \in F^{n+1}$. Untuk sebarang operator linear $T \in \mathcal{L}(F^n)$ bermatriks $A$ dan vektor translasi $w = (w_1, \dots, w_n)^T$, operator linear $L \in \mathcal{L}(F^{n+1})$ bermatriks blok
+          </p>
+          $$
+          [L]_{\mathcal{E}} = \left[ \begin{array}{c|c} A &amp; \begin{matrix} w_1 \\ \vdots \\ w_n \end{matrix} \\ \hline 0 \ \cdots \ 0 &amp; 1 \end{array} \right] \tag{6.12.3}
+          $$
+          <p>
+            (ambil $A = I_n$ untuk translasi murni) memenuhi $L(x; 1) = (Ax + w; 1) = ((t_w \circ T)(x); 1)$. Urutan operasi sangat penting: matriks (6.12.3) merealisasikan komposisi $t_w \circ T$ (transformasi $T$ dahulu, baru digeser oleh $w$).
+          </p>
+        </section>
+
+        <!-- Navigasi Antar Bab -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-5-ruang-hasil-kali-dalam.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 05: Ruang Hasil Kali Dalam</span>
+          </a>
+          <a href="bab-7-similaritas.html" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Bab Selanjutnya →</span>
+            <span class="chapter-nav-title">Bab 07: Similaritas</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

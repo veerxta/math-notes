@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id" data-sw-path="../../sw.js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bab 4: Pemetaan Multilinear — Determinan sebagai bentuk multilinear, produk tensor, ruang Hilbert dan fenomena kuantum, Kronecker product, vektorisasi, keterjeratan &amp; Dekomposisi Schmidt, pemetaan alternating &amp; simetris, serta aplikasi lanjut.">
+  <meta name="theme-color" content="#2563eb">
+  <title>Bab 4: Pemetaan Multilinear — Linear Algebra | Math Notes</title>
+
+  <!-- PWA Manifest & Ikon -->
+  <link rel="manifest" href="../../manifest.json">
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+
+  <!-- Stylesheet Utama -->
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script src="../../assets/js/app.js"></script>
+
+  <!-- KaTeX v0.16.11 via CDN jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigasi Kiri -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab dan Sub-bab">
+      <div class="sidebar-header">
+        <a href="../../index.html" class="brand-link">
+          <span class="brand-symbol" aria-hidden="true">∑</span>
+          <span>Math Notes</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close" data-sidebar-close aria-label="Tutup menu navigasi">
+          ✕
+        </button>
+      </div>
+
+      <!-- 1. Navigasi Kembali ke Dashboard & Indeks Mata Kuliah -->
+      <nav class="nav-section" aria-label="Navigasi Utama">
+        <div class="nav-section-title">Navigasi Utama</div>
+        <ul class="nav-list">
+          <li>
+            <a href="../../index.html" class="nav-link">
+              <span>🏠</span>
+              <span>Kembali ke Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html" class="nav-link">
+              <span>📚</span>
+              <span>Daftar Isi Linear Algebra</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 2. Daftar Bab Mata Kuliah -->
+      <nav class="nav-section" aria-label="Daftar Bab Linear Algebra">
+        <div class="nav-section-title">Daftar Bab</div>
+        <ul class="nav-list">
+          <li>
+            <a href="bab-1-ruang-vektor.html" class="nav-link">
+              <span>01.</span>
+              <span>Ruang Vektor</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-2-transformasi-linier.html" class="nav-link">
+              <span>02.</span>
+              <span>Transformasi Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-3-ruang-dual.html" class="nav-link">
+              <span>03.</span>
+              <span>Ruang Dual</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-4-pemetaan-multilinear.html" class="nav-link active" aria-current="page">
+              <span>04.</span>
+              <span>Pemetaan Multilinear</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-5-ruang-hasil-kali-dalam.html" class="nav-link">
+              <span>05.</span>
+              <span>Ruang Hasil Kali Dalam</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-6-riwayat-operator-linier.html" class="nav-link">
+              <span>06.</span>
+              <span>Riwayat Operator Linier</span>
+            </a>
+          </li>
+          <li>
+            <a href="bab-7-similaritas.html" class="nav-link">
+              <span>07.</span>
+              <span>Similaritas</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 3. Daftar Sub-Bab Halaman Aktif -->
+      <nav class="nav-section" aria-label="Sub-Bab Halaman Ini">
+        <div class="nav-section-title">Pada Halaman Ini</div>
+        <ul class="nav-list">
+          <li><a href="#determinan-multilinear" class="nav-link"><span>§4.1</span><span>Determinan &amp; Intuisi</span></a></li>
+          <li><a href="#pemetaan-tensor" class="nav-link"><span>§4.2</span><span>Pemetaan k-Linear &amp; Tensor</span></a></li>
+          <li><a href="#kronecker-entanglement" class="nav-link"><span>§4.2.14</span><span>Kronecker &amp; Entanglement</span></a></li>
+          <li><a href="#alternating-simetris" class="nav-link"><span>§4.3</span><span>Alternating &amp; Simetris</span></a></li>
+          <li><a href="#real-problem-multilinear" class="nav-link"><span>§4.4</span><span>Real Problem Lanjut</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        MAT • Linear Algebra<br>
+        Bab 4: Pemetaan Multilinear
+      </div>
+    </aside>
+
+    <!-- Overlay untuk Off-Canvas Drawer di Layar HP -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Area Konten Utama -->
+    <div class="main-wrapper">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <button type="button" class="menu-toggle-btn" id="menu-toggle" data-sidebar-toggle aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="../../index.html">Dashboard</a>
+            <span>/</span>
+            <a href="index.html">Linear Algebra</a>
+            <span>/</span>
+            <strong>Bab 4: Pemetaan Multilinear</strong>
+          </div>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" data-theme-toggle aria-label="Ubah tema warna">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </header>
+
+      <main class="content-container">
+        <header class="page-header">
+          <span class="page-badge">MAT • Linear Algebra • Bab 04</span>
+          <h1>4. Pemetaan Multilinear</h1>
+          <p class="page-subtitle">
+            Kajian aljabar multilinear: determinan sebagai bentuk-$n$ alternating, sifat universal produk tensor $V^{\otimes k}$, ruang Hilbert dan mekanika kuantum, uji kemurnian tensor via rank, produk Kronecker &amp; vektorisasi, keterjeratan &amp; Dekomposisi Schmidt, operator simetrisasi &amp; alternatisasi, serta aplikasi pada fisika dan pembelajaran mesin.
+          </p>
+        </header>
+
+        <!-- ================================================================
+             SUB-BAB 4.1: DETERMINAN ADALAH PEMETAAN MULTILINEAR
+             ================================================================ -->
+        <section id="determinan-multilinear" aria-labelledby="heading-4-1">
+          <h2 id="heading-4-1">4.1 Determinan adalah Pemetaan Multilinear</h2>
+
+          <h3>4.1.1 Pendahuluan</h3>
+          <p>
+            Aljabar multilinear mempelajari <strong>fungsi multilinear</strong>, yaitu fungsi yang bersifat linier terhadap setiap argumennya secara terpisah apabila variabel lain ditahan tetap. Dalam kerangka formal, <strong>tensor</strong> merepresentasikan fungsi multilinear atau elemen dari ruang tensor hasil penggabungan beberapa ruang vektor:
+          </p>
+          <ul>
+            <li><strong>Tensor murni:</strong> $v_1 \otimes v_2 \otimes \dots \otimes v_k \in V^{\otimes k}$.</li>
+            <li><strong>Tensor umum:</strong> kombinasi linier dari tensor-tensor murni.</li>
+          </ul>
+          <p>Hubungan inti antara pemetaan multilinear dan ruang tensor adalah:</p>
+          $$\text{Fungsi multilinear } f: V_1 \times \dots \times V_k \to \mathbb{F} \quad \longleftrightarrow \quad \text{Pemetaan linier } \tilde{f}: V_1 \otimes \dots \otimes V_k \to \mathbb{F}.$$
+
+          <h3>4.1.2 Contoh Klasik: Determinan</h3>
+          <p>
+            Aljabar multilinear mendefinisikan <strong>determinan</strong> sebagai <strong>bentuk $n$-linear bergantian tanda (<em>alternating</em>)</strong> pada $\mathbb{F}^n$: linier terhadap setiap kolom matriks dan berubah tanda apabila dua kolom dipertukarkan. Secara geometris, determinan menyatakan <strong>volume terarah</strong> (<em>oriented volume</em>) paralelotope yang dibangun oleh kolom-kolom matriks ($\det A = 0 \iff$ kolom-kolom bergantung linier; tanda $\det A$ menentukan orientasi positif/negatif).
+          </p>
+
+          <div class="math-box note">
+            <span class="math-box-title">Penerapan Nyata Determinan &amp; Aljabar Multilinear</span>
+            <ul>
+              <li><strong>Grafika Komputer (3D Rendering):</strong> mendeteksi refleksi (pembalikan orientasi jika $\det &lt; 0$).</li>
+              <li><strong>Perubahan Koordinat (Fisika &amp; Kalkulus):</strong> determinan Jacobian mengukur skala perubahan elemen volume $dV' = |\det(J)|\,dV$.</li>
+              <li><strong>Sistem Persamaan Linear:</strong> $\det(A) \neq 0$ menjamin solusi tunggal untuk $Ax = b$.</li>
+              <li><strong>Statistika &amp; Machine Learning:</strong> kerapatan distribusi normal multivariat memenuhi $p(x) \propto 1/\sqrt{\det(\Sigma)}$.</li>
+              <li><strong>Kriptografi &amp; Komputasi Kuantum:</strong> memastikan matriks enkripsi invertibel, serta menyediakan ruang Hilbert gabungan $\mathcal{H}_A \otimes \mathcal{H}_B$ untuk sistem multi-qubit (dimensi $2^k$) dan fenomena keterjeratan (<em>entanglement</em>) yang tidak dapat difaktorkan menjadi tensor murni.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 4.2: PEMETAAN MULTILINIER DAN TENSOR
+             ================================================================ -->
+        <section id="pemetaan-tensor" aria-labelledby="heading-4-2">
+          <h2 id="heading-4-2">4.2 Pemetaan Multilinier dan Tensor</h2>
+
+          <h3>4.2.1 Pendahuluan &amp; Konteks Kuantum</h3>
+          <p>
+            Untuk ruang vektor $V$, notasi $V^k := \underbrace{V \times \cdots \times V}_{k \text{ faktor}}$ menyatakan hasil kali Kartesius $k$ salinan $V$. Berbeda dengan jumlah langsung $V^{\oplus k}$ yang merupakan ruang vektor, $V^k$ hanya himpunan $k$-tupel sebagai domain bagi pemetaan multilinear.
+          </p>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.2.1 (Pemetaan $k$-Linear &amp; $k$-Bentuk Linear)</span>
+            <p>
+              Misalkan $V$ dan $W$ ruang vektor atas lapangan $\mathbb{F}$. Sebuah <strong>pemetaan $k$-linear</strong> $\mu : V^k \to W$ adalah pemetaan yang linier pada masing-masing dari $k$ argumennya:
+            </p>
+            $$\mu(v_1, \dots, c v_i + x_i, \dots, v_k) = c\mu(v_1, \dots, v_i, \dots, v_k) + \mu(v_1, \dots, x_i, \dots, v_k)$$
+            <p>
+              untuk setiap $i \in \{1, \dots, k\}$, $v_1, \dots, v_k, x_i \in V$, dan $c \in \mathbb{F}$. Jika $W = \mathbb{F}$, pemetaan tersebut disebut <strong>$k$-bentuk linear</strong>. Ruang seluruh pemetaan $k$-linear dinotasikan $\mathcal{L}^k(V, W)$.
+            </p>
+          </div>
+
+          <p>
+            Sebelum membahas konstruksi aljabar ruang tensor secara formal, tujuh fenomena kuantum berikut memperlihatkan bagaimana struktur ruang Hilbert dan produk tensor bekerja sebagai bahasa alami fisika modern dan komputasi kuantum:
+          </p>
+
+          <details class="exercise-spoiler">
+            <summary>Eksplorasi Konseptual: Tujuh Fenomena Kuantum, Ruang Hilbert, &amp; Tensor</summary>
+            <div class="exercise-spoiler-body">
+              <ol>
+                <li><strong>Dualitas Gelombang–Partikel:</strong> Jika dua jalur tak terbedakan menghasilkan amplitudo kompleks $\psi_1$ dan $\psi_2$, rapat probabilitasnya adalah $|\psi_1+\psi_2|^2 = |\psi_1|^2 + |\psi_2|^2 + 2\operatorname{Re}(\psi_1^*\psi_2)$, dengan suku interferensi $2\operatorname{Re}(\psi_1^*\psi_2)$. Gerbang Hadamard $H|0\rangle = \frac{|0\rangle+|1\rangle}{\sqrt{2}},\, H|1\rangle = \frac{|0\rangle-|1\rangle}{\sqrt{2}}$ memenuhi $H^2|0\rangle = |0\rangle$ akibat interferensi konstruktif/destruktif.</li>
+                <li><strong>Superposisi Kuantum:</strong> Keadaan murni $n$-qubit berada di $\mathcal{H}^{\otimes n} \cong (\mathbb{C}^2)^{\otimes n}$ berdimensi $2^n$: $|\psi\rangle = \sum_{x \in \{0,1\}^n} c_x |x\rangle$ dengan $\sum_x |c_x|^2 = 1$, misalnya superposisi seragam $H^{\otimes n}|0\rangle^{\otimes n} = \frac{1}{\sqrt{2^n}}\sum_x |x\rangle$.</li>
+                <li><strong>Keterikatan Kuantum (<em>Entanglement</em>):</strong> Keadaan Bell $|\Phi^+\rangle = \frac{|00\rangle+|11\rangle}{\sqrt{2}}$ tidak dapat difaktorkan menjadi $|a\rangle \otimes |b\rangle$ karena $\alpha\gamma = \beta\delta = \frac{1}{\sqrt{2}}$ bertentangan dengan $\alpha\delta = \beta\gamma = 0$. Matriks koefisiennya $C_{\Phi^+} = \frac{1}{\sqrt{2}}I_2$ memiliki rank $2 &gt; 1$ (dibangkitkan via $(H\otimes I)$ diikuti $\mathrm{CNOT}$).</li>
+                <li><strong>Terowongan Kuantum (<em>Quantum Tunneling</em>):</strong> Untuk penghalang persegi tinggi $V_0$ dan lebar $L$ dengan $0 &lt; E &lt; V_0$, persamaan Schrödinger $\frac{d^2\psi}{dx^2} = \kappa^2\psi$ ($\kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar}$) memberi probabilitas transmisi $T = \left[1 + \frac{V_0^2\sinh^2(\kappa L)}{4E(V_0-E)}\right]^{-1} \approx e^{-2\kappa L}$.</li>
+                <li><strong>Kucing Schrödinger &amp; Dekoherensi:</strong> Matriks kerapatan keadaan murni $\rho = |\psi\rangle\langle\psi|$ memiliki elemen koherensi di luar diagonal ($\alpha\overline{\beta}$). Interaksi dengan lingkungan pada $\mathcal{H}_S \otimes \mathcal{H}_E$ menyebarkan fase sehingga jejak parsial $\rho_S = \operatorname{Tr}_E(\rho_{\text{total}})$ kehilangan interferensi (waktu relaksasi $T_1$ dan koherensi $T_2$: $\frac{1}{T_2} = \frac{1}{2T_1} + \frac{1}{T_\phi}$).</li>
+                <li><strong>Prinsip Ketidakpastian Heisenberg &amp; Robertson:</strong> Untuk dua observabel Hermitian $A, B$ dengan komutator $[A, B] = AB - BA$, berlaku $\Delta A\,\Delta B \ge \frac{1}{2}|\langle[A, B]\rangle|$. Khususnya $[\hat{x}, \hat{p}] = i\hbar \implies \Delta x\,\Delta p \ge \frac{\hbar}{2}$, dan $[\hat{S}_x, \hat{S}_z] = -i\hbar\hat{S}_y$.</li>
+                <li><strong>Masalah Pengukuran &amp; Aturan Born:</strong> Untuk operator pengukuran $M_m$ dengan efek $E_m = M_m^\dagger M_m$ ($\sum_m E_m = I$), probabilitas hasil $m$ adalah $P(m) = \langle\psi|M_m^\dagger M_m|\psi\rangle = \operatorname{Tr}(E_m\rho)$, dan keadaan pasca-pengukuran adalah $|\psi'\rangle = \frac{M_m|\psi\rangle}{\sqrt{P(m)}}$.</li>
+              </ol>
+
+              <div class="table-wrapper">
+                <table class="math-table">
+                  <thead>
+                    <tr>
+                      <th>Fenomena</th>
+                      <th>Matematika Kunci</th>
+                      <th>Kaitan Tensor</th>
+                      <th>Peran di Komputasi Kuantum</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Dualitas</td><td>Amplitudo kompleks, interferensi</td><td>Ruang Hilbert, operator linier</td><td>Gerbang Hadamard, interferensi algoritma</td></tr>
+                    <tr><td>Superposisi</td><td>Kombinasi linier, normalisasi</td><td>$\mathcal{H}^{\otimes n}$, dimensi $2^n$</td><td><em>Quantum parallelism</em></td></tr>
+                    <tr><td>Entanglement</td><td>Keadaan Bell, rank Schmidt</td><td>Tensor tidak murni</td><td>Teleportasi, koreksi galat</td></tr>
+                    <tr><td>Tunneling</td><td>Transmisi $T = |t|^2$</td><td>Evolusi uniter $e^{-iHt/\hbar}$</td><td><em>Quantum annealing</em></td></tr>
+                    <tr><td>Kucing Schrödinger</td><td>Matriks kerapatan, dekoherensi</td><td><em>Partial trace</em> $\operatorname{Tr}_E$</td><td>Analisis derau &amp; QEC</td></tr>
+                    <tr><td>Ketidakpastian</td><td>Komutator, $\Delta A\,\Delta B$</td><td>Operator pada $\mathcal{H}_1 \otimes \mathcal{H}_2$</td><td>Batas pengukuran &amp; metrologi</td></tr>
+                    <tr><td>Pengukuran</td><td>Aturan Born, POVM</td><td>Kontraksi tensor</td><td><em>Readout</em> &amp; MBQC</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.2.1b (Sifat Universal Hasil Kali Tensor &amp; Ruang Hilbert)</span>
+            <p>
+              Pasangan $(V^{\otimes k}, \otimes)$ dengan pemetaan $k$-linear $\otimes : V^k \to V^{\otimes k},\; (v_1, \dots, v_k) \mapsto v_1 \otimes \dots \otimes v_k$ disebut <strong>pangkat tensor ke-$k$</strong> jika memenuhi <strong>sifat universal</strong>: untuk setiap ruang vektor $W$ dan setiap pemetaan $k$-linear $\mu : V^k \to W$, terdapat tepat satu pemetaan linier $\tilde{\mu} : V^{\otimes k} \to W$ sehingga $\mu = \tilde{\mu} \circ \otimes$. Akibatnya $\mathcal{L}^k(V, W) \cong \mathcal{L}(V^{\otimes k}, W)$ dan $\mathcal{L}^k(V, \mathbb{F}) \cong (V^{\otimes k})^*$.
+            </p>
+            <p>
+              Ketika dilengkapi hasil kali dalam lengkap (<strong>Ruang Hilbert</strong> $\mathcal{H}$ dengan konjugat simetri $\langle x, y \rangle = \overline{\langle y, x \rangle}$ dan positif definit, seperti $\mathbb{C}^n$, $\ell^2(\mathbb{N})$, dan $L^2(\Omega)$), hasil kali tensor $\mathcal{H}_1 \otimes \mathcal{H}_2$ mewarisi hasil kali dalam $\langle \phi_1 \otimes \psi_1,\, \phi_2 \otimes \psi_2 \rangle = \langle \phi_1, \phi_2 \rangle_{\mathcal{H}_1}\langle \psi_1, \psi_2 \rangle_{\mathcal{H}_2}$.
+            </p>
+          </div>
+
+          <h3>4.2.2 Tensor Murni vs Tensor Tidak Murni</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.2.2 &amp; 4.2.3 (Tensor Murni dan Tensor Tidak Murni)</span>
+            <ul>
+              <li><strong>Tensor murni (<em>pure/simple tensor</em>):</strong> elemen di $V^{\otimes k}$ yang dapat ditulis sebagai satu hasil tensor $v_1 \otimes v_2 \otimes \dots \otimes v_k$ (untuk $k=2$, berbentuk $u \otimes v$, analog matriks rank-$1$).</li>
+              <li><strong>Tensor tidak murni:</strong> elemen di $V^{\otimes k}$ yang hanya dapat dinyatakan sebagai kombinasi linier dari dua atau lebih tensor murni (misalnya $e_1 \otimes e_1 + e_2 \otimes e_2$ di $\mathbb{R}^2 \otimes \mathbb{R}^2$, yang bersesuaian dengan matriks identitas $I_2$ ber-rank $2$).</li>
+            </ul>
+          </div>
+
+          <p>
+            <strong>Contoh 4.2.4 – 4.2.10 (Representasi Notasi Ket &amp; Vektor Kolom di $\mathbb{R}^2 \otimes \mathbb{R}^2$).</strong> Dengan basis ortonormal $\{|e_1\rangle, |e_2\rangle\}$ pada $V = \mathbb{R}^2$, basis tensor bagi $V \otimes V$ adalah $\{|e_1e_1\rangle, |e_1e_2\rangle, |e_2e_1\rangle, |e_2e_2\rangle\}$ yang berkorespondensi dengan basis standar $\mathbb{R}^4$:
+          </p>
+          <ul>
+            <li><strong>Tensor murni:</strong> $(|e_1\rangle + |e_2\rangle) \otimes (|e_1\rangle - |e_2\rangle) = |e_1e_1\rangle - |e_1e_2\rangle + |e_2e_1\rangle - |e_2e_2\rangle \equiv \begin{bmatrix} 1 &amp; -1 &amp; 1 &amp; -1 \end{bmatrix}^T$ (matriks koefisien $\begin{bmatrix} 1 &amp; -1 \\ 1 &amp; -1 \end{bmatrix}$ berdeterminan $0$, rank $1$).</li>
+            <li><strong>Tensor tidak murni:</strong> $|e_1e_1\rangle + |e_2e_2\rangle \equiv \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}^T$ dan $|e_1e_2\rangle + |e_2e_1\rangle \equiv \begin{bmatrix} 0 &amp; 1 &amp; 1 &amp; 0 \end{bmatrix}^T$ (matriks koefisien berdeterminan $\neq 0$, rank $2$).</li>
+          </ul>
+
+          <h3>4.2.11 Fondasi Pangkat Tensor ke-$k$, Uji Kemurnian, &amp; Ruang $\mathcal{L}^k(V, W)$</h3>
+          <p>
+            Aritmetika tensor murni dalam $V^{\otimes k}$ mengikuti multilinearitas pada setiap posisi faktor:
+          </p>
+          $$v_1 \otimes \cdots \otimes v_{i-1} \otimes (c v_i + x_i) \otimes v_{i+1} \otimes \cdots \otimes v_k = c(v_1 \otimes \cdots \otimes v_i \otimes \cdots \otimes v_k) + v_1 \otimes \cdots \otimes x_i \otimes \cdots \otimes v_k \tag{4.2.2}$$
+          <p>
+            sehingga $a \otimes (2b + c) \otimes d = 2(a \otimes b \otimes d) + a \otimes c \otimes d$ di $V^{\otimes 3}$.
+          </p>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 4.2.12 (Basis &amp; Dimensi Ruang Tensor $V^{\otimes k}$)</span>
+            <p>
+              Jika $B = \{b_i\}_{i \in I}$ adalah basis bagi ruang vektor $V$, maka himpunan semua tensor murni berbentuk $b_{i_1} \otimes \cdots \otimes b_{i_k}$ ($i_1, \dots, i_k \in I$, boleh berulang) merupakan basis bagi $V^{\otimes k}$. Khususnya, jika $\dim V = n$, maka:
+            </p>
+            $$\boxed{\dim\bigl(V^{\otimes k}\bigr) = n^k}$$
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Teorema 4.2.12.</span>
+            <p>
+              Untuk $k = 2$ ($U \otimes W$ dengan basis $\{e_a\}$ dan $\{f_b\}$): setiap $u \otimes w = (\sum_a \alpha_a e_a) \otimes (\sum_b \beta_b f_b) = \sum_{a,b} \alpha_a\beta_b(e_a \otimes f_b)$, sehingga $\{e_a \otimes f_b\}$ merentang. Jika $\sum_{a,b} c_{a,b}(e_a \otimes f_b) = 0$, terapkan fungsional $(e^{a_0} \otimes f^{b_0})$ (dengan basis dual $e^{a_0}(e_a) = \delta_{a_0,a}$ dan $f^{b_0}(f_b) = \delta_{b_0,b}$) untuk memperoleh $c_{a_0, b_0} = 0$, sehingga $\{e_a \otimes f_b\}$ bebas linier. Melalui induksi pada $k$ dengan $V^{\otimes (k+1)} \cong (V^{\otimes k}) \otimes V$, diperoleh basis $b_{i_1} \otimes \cdots \otimes b_{i_k}$ dengan jumlah elemen $n^k$.
+            </p>
+          </div>
+
+          <div class="math-box lemma">
+            <span class="math-box-title">Korolari 4.2.12b (Uji Kemurnian via Rank Matriks &amp; SVD)</span>
+            <p>
+              Untuk $T \in V \otimes V$ ($\dim V = n$) dengan matriks koefisien $[T]_{\mathcal{B}_2} = [c_{ij}]$ terhadap basis $\{e_i \otimes e_j\}$:
+            </p>
+            <ul>
+              <li>$T$ adalah <strong>tensor murni</strong> $\iff \operatorname{rank}([c_{ij}]) = 1$ (untuk $V = \mathbb{R}^2$, ekuivalen dengan $\det([c_{ij}]) = 0$).</li>
+              <li>$T$ adalah <strong>tensor tidak murni</strong> $\iff \operatorname{rank}([c_{ij}]) \ge 2$ (untuk $V = \mathbb{R}^2$, ekuivalen dengan $\det([c_{ij}]) \neq 0$).</li>
+            </ul>
+            <p>
+              Bukti: $T = u \otimes v = (\sum_i a_i e_i) \otimes (\sum_j b_j e_j)$ memberi $c_{ij} = a_i b_j$, yaitu produk luar $\mathbf{a}\mathbf{b}^T$ ber-rank $1$ (banyaknya nilai singular tak nol pada SVD, yang disebut <strong>Rank Schmidt</strong>). Sebaliknya, matriks rank $1$ selalu terfaktorkan sebagai $\mathbf{a}\mathbf{b}^T$.
+            </p>
+          </div>
+
+          <p>
+            <strong>Perbedaan $V \oplus V$ vs $V \otimes V$:</strong> Pada jumlah langsung $V \oplus V$, elemen berbentuk pasangan terurut $(v, x)$ dengan operasi per-komponen $c(v, x) = (cv, cx)$, vektor nol $(0_V, 0_V)$, dan dimensi $2n$. Sebaliknya, pada hasil kali tensor $V \otimes V$, elemen dasar $v \otimes x$ menyatu secara bilinear dengan $c(v \otimes x) = (cv) \otimes x = v \otimes (cx)$, vektor nol menyerap ($0_V \otimes x = v \otimes 0_V = 0_{V \otimes V}$), dan dimensi $n^2$.
+          </p>
+
+          <figure class="math-figure">
+            <svg viewBox="0 0 640 215" role="img" aria-label="Diagram perbandingan Direct Sum V⊕V dan Tensor Product V⊗V">
+              <defs>
+                <marker id="arr-tensor-42" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,1 L7,3.5 L0,6 z" fill="var(--accent-primary)"/>
+                </marker>
+                <pattern id="tensor-grid-42" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--border-color)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <!-- Panel kiri: V (+) V -->
+              <rect x="10" y="15" width="285" height="170" rx="12" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="1.3"/>
+              <text x="152" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">Direct Sum: V ⊕ V (dim = 2n)</text>
+              <rect x="26" y="52" width="115" height="92" rx="8" fill="var(--bg-elevated)" stroke="var(--def-border)" stroke-width="1.2"/>
+              <rect x="164" y="52" width="115" height="92" rx="8" fill="var(--bg-elevated)" stroke="var(--lem-border)" stroke-width="1.2"/>
+              <text x="83" y="72" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">Salinan ke-1</text>
+              <text x="221" y="72" text-anchor="middle" font-size="11.5" fill="var(--text-secondary)">Salinan ke-2</text>
+              <line x1="48" y1="128" x2="108" y2="92" stroke="var(--accent-primary)" stroke-width="2.4" marker-end="url(#arr-tensor-42)"/>
+              <line x1="186" y1="128" x2="246" y2="92" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arr-tensor-42)"/>
+              <text x="114" y="102" font-size="12" font-weight="700" fill="var(--accent-primary)">v</text>
+              <text x="252" y="102" font-size="12" font-weight="700" fill="#0d9488">x</text>
+              <text x="152" y="168" text-anchor="middle" font-size="12" fill="var(--text-primary)">Elemen: pasangan terpisah (v, x)</text>
+
+              <!-- Panel kanan: V (x) V -->
+              <rect x="315" y="15" width="315" height="170" rx="12" fill="var(--bg-secondary)" stroke="var(--border-color)" stroke-width="1.3"/>
+              <text x="472" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-primary)">Tensor Product: V ⊗ V (dim = n²)</text>
+              <rect x="345" y="52" width="160" height="96" rx="6" fill="var(--bg-elevated)" stroke="var(--border-color)" stroke-width="1.2"/>
+              <rect x="345" y="52" width="160" height="96" rx="6" fill="url(#tensor-grid-42)"/>
+              <rect x="409" y="84" width="32" height="32" fill="var(--def-bg)" stroke="var(--accent-primary)" stroke-width="2"/>
+              <text x="425" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--def-title)">eᵢ⊗eⱼ</text>
+              <text x="518" y="82" font-size="11.5" fill="var(--text-primary)">v = Σ vᵢeᵢ</text>
+              <text x="518" y="102" font-size="11.5" fill="var(--text-primary)">x = Σ xⱼeⱼ</text>
+              <text x="518" y="126" font-size="11" font-weight="600" fill="var(--accent-primary)">v⊗x = Σ vᵢxⱼ(eᵢ⊗eⱼ)</text>
+              <text x="472" y="168" text-anchor="middle" font-size="12" fill="var(--text-primary)">Sel grid menyatu sebagai outer product</text>
+            </svg>
+            <figcaption>Gambar 4.2.1: Perbandingan struktur $V \oplus V$ (komponen terpisah, dimensi $2n$) dan $V \otimes V$ (objek gabungan bilinear, dimensi $n^2$).</figcaption>
+          </figure>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 4.2.13 ($\mathcal{L}^k(V, W)$ adalah Ruang Vektor &amp; Isomorfisma $V^* \otimes V^* \cong \mathcal{L}^2(V, \mathbb{F})$)</span>
+            <p>
+              Untuk ruang vektor $V, W$ atas $F$, himpunan semua pemetaan $k$-linear $\mathcal{L}^k(V, W)$ membentuk ruang vektor atas $F$ terhadap operasi titik-demi-titik $(S+T)(v_1,\dots,v_k) := S(v_1,\dots,v_k) + T(v_1,\dots,v_k)$ dan $(\alpha T)(v_1,\dots,v_k) := \alpha T(v_1,\dots,v_k)$.
+            </p>
+            <p>
+              Untuk $V$ berdimensi hingga dengan basis $\{e_i\}$ dan basis dual $\{e^i\}$, berlaku isomorfisma:
+            </p>
+            $$V^* \otimes V^* \cong \mathcal{L}^2(V, \mathbb{F}), \qquad (f \otimes g)(u, v) := f(u)g(v),$$
+            <p>dengan basis $\{e^i \otimes e^j\}$ dan $\dim \mathcal{L}^2(V, \mathbb{F}) = n^2$ (setiap $B \in \mathcal{L}^2(\mathbb{R}^n, \mathbb{R})$ berkorespondensi tunggal dengan matriks $M$ via $B(x, y) = x^T M y$).</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 4.2.14 - 4.2.20: KRONECKER PRODUCT & ENTANGLEMENT
+             ================================================================ -->
+        <section id="kronecker-entanglement" aria-labelledby="heading-4-2-14">
+          <h2 id="heading-4-2-14">4.2.14 Kronecker Product, Vektorisasi, &amp; Keterjeratan</h2>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.2.15 (Kronecker Product $A \otimes B$)</span>
+            <p>
+              Untuk $A \in M_{m,n}(\mathbb{F})$ dan $B \in M_{p,q}(\mathbb{F})$, <strong>Kronecker product</strong> $A \otimes B$ adalah matriks blok berukuran $mp \times nq$:
+            </p>
+            $$A \otimes B = \begin{bmatrix} a_{11}B &amp; a_{12}B &amp; \cdots &amp; a_{1n}B \\ a_{21}B &amp; a_{22}B &amp; \cdots &amp; a_{2n}B \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1}B &amp; a_{m2}B &amp; \cdots &amp; a_{mn}B \end{bmatrix}.$$
+            <p>Secara khusus, untuk vektor kolom $u \in \mathbb{F}^m$ dan $v \in \mathbb{F}^n$, $u \otimes v$ merepresentasikan koordinat tensor murni dalam basis standar.</p>
+          </div>
+
+          <p>
+            <strong>Contoh 4.2.16:</strong> Untuk $A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 &amp; 5 \\ 6 &amp; 7 \end{bmatrix}$, diperoleh:
+          </p>
+          $$A \otimes B = \begin{bmatrix} 0 &amp; 5 &amp; 0 &amp; 10 \\ 6 &amp; 7 &amp; 12 &amp; 14 \\ 0 &amp; 15 &amp; 0 &amp; 20 \\ 18 &amp; 21 &amp; 24 &amp; 28 \end{bmatrix}.$$
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema 4.2.17 &amp; 4.2.18 (Sifat Aljabar &amp; Perkalian Campuran Kronecker Product)</span>
+            <p>Untuk matriks dengan ukuran kompatibel atas lapangan $K$ berlaku:</p>
+            <ol>
+              <li><strong>Asosiatif:</strong> $A \otimes (B \otimes C) = (A \otimes B) \otimes C$.</li>
+              <li><strong>Skalar &amp; Distributif:</strong> $(\mu A) \otimes B = A \otimes (\mu B) = \mu(A \otimes B)$, $(A+B)\otimes C = A\otimes C + B\otimes C$, dan $A \otimes (B+C) = A\otimes B + A\otimes C$.</li>
+              <li><strong>Transpos:</strong> $(A \otimes B)^T = A^T \otimes B^T$ (akibatnya produk Kronecker matriks simetris tetap simetris).</li>
+              <li><strong>Perkalian Campuran (<em>Mixed-Product Property</em>):</strong> Jika $A, C \in K^{m,m}$ dan $B, D \in K^{n,n}$, maka:
+                $$\boxed{(A \otimes B)(C \otimes D) = (AC) \otimes (BD)}$$
+                Khususnya $A \otimes B = (A \otimes I_n)(I_m \otimes B) = (I_m \otimes B)(A \otimes I_n)$, dan $(A \otimes B)^{-1} = A^{-1} \otimes B^{-1}$ bila $A, B$ invertibel.
+              </li>
+            </ol>
+          </div>
+
+          <div class="math-box proof">
+            <span class="math-box-title">Bukti Ringkas Teorema 4.2.17 &amp; 4.2.18.</span>
+            <p>
+              Dengan pengindeksan entri $(A \otimes B)_{(i-1)p+k,\, (j-1)q+l} = a_{ij}b_{kl}$, sifat asosiatif, skalar, distributif, dan transpos mengikuti langsung aritmetika skalar $a_{ij}b_{kl}$. Untuk perkalian campuran, blok $(i,j)$ dari $(A\otimes B)(C\otimes D)$ adalah $\sum_{k=1}^m (a_{ik}B)(c_{kj}D) = \left(\sum_{k=1}^m a_{ik}c_{kj}\right)BD = ((AC)\otimes(BD))_{ij}$.
+            </p>
+          </div>
+
+          <h3>4.2.18b Vektorisasi &amp; Persamaan Matriks ($AXB = C$)</h3>
+          <p>
+            Operasi vektorisasi $\operatorname{vec}(X)$ yang menumpuk kolom-kolom matriks $X$ menjadi satu vektor kolom memenuhi identitas fundamental:
+          </p>
+          $$\boxed{\operatorname{vec}(AXB) = (B^{\mathsf{T}} \otimes A)\,\operatorname{vec}(X)}$$
+          <p>
+            yang mengubah persamaan Sylvester $AX + XB = C$ menjadi sistem persamaan linier $(I \otimes A + B^{\mathsf{T}} \otimes I)\,\operatorname{vec}(X) = \operatorname{vec}(C)$.
+          </p>
+
+          <details class="exercise-spoiler">
+            <summary>Contoh Verifikasi Konkret: $\operatorname{vec}(AXB) = (B^T \otimes A)\operatorname{vec}(X)$</summary>
+            <div class="exercise-spoiler-body">
+              <p>Misalkan $A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}$, $B = \begin{bmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{bmatrix}$, dan $X = \begin{bmatrix} x &amp; y \\ z &amp; w \end{bmatrix}$ ($\operatorname{vec}(X) = [x, z, y, w]^T$, atau per baris/kolom konsisten).</p>
+              <p>Dengan $\operatorname{vec}$ berbasis kolom ($[x, z, y, w]^T$): $AXB = \begin{bmatrix} 5x+10z+7y+14w &amp; 6x+12z+8y+16w \\ 15x+20z+21y+28w &amp; 18x+24z+24y+32w \end{bmatrix}$, sehingga $\operatorname{vec}(AXB) = \begin{bmatrix} 5x+10z+7y+14w \\ 15x+20z+21y+28w \\ 6x+12z+8y+16w \\ 18x+24z+24y+32w \end{bmatrix}$.</p>
+              <p>Di pihak lain, $B^T \otimes A = \begin{bmatrix} 5A &amp; 7A \\ 6A &amp; 8A \end{bmatrix} = \begin{bmatrix} 5 &amp; 10 &amp; 7 &amp; 14 \\ 15 &amp; 20 &amp; 21 &amp; 28 \\ 6 &amp; 12 &amp; 8 &amp; 16 \\ 18 &amp; 24 &amp; 24 &amp; 32 \end{bmatrix}$, yang dikalikan $\begin{bmatrix} x \\ z \\ y \\ w \end{bmatrix}$ menghasilkan vektor yang tepat sama.</p>
+            </div>
+          </details>
+
+          <h3>4.2.19 Keterjeratan (Entanglement), Dekomposisi Schmidt, &amp; Kontraksi Tensor</h3>
+          <p>
+            Dalam mekanika kuantum, keadaan gabungan $|\psi\rangle \in \mathcal{H}_A \otimes \mathcal{H}_B$ disebut <strong>terpisah (<em>separable</em>)</strong> jika merupakan tensor murni $|\phi\rangle_A \otimes |\chi\rangle_B$, dan disebut <strong>terjerat (<em>entangled</em>)</strong> jika merupakan tensor tidak murni (misalnya empat basis Bell: $|\Phi^\pm\rangle = \frac{1}{\sqrt{2}}(|00\rangle \pm |11\rangle)$ dan $|\Psi^\pm\rangle = \frac{1}{\sqrt{2}}(|01\rangle \pm |10\rangle)$).
+          </p>
+
+          <div class="math-box theorem">
+            <span class="math-box-title">Teorema (Dekomposisi Schmidt &amp; Kriteria Keterjeratan)</span>
+            <p>
+              Untuk setiap vektor keadaan $|\psi\rangle \in \mathcal{H}_A \otimes \mathcal{H}_B$, terdapat basis ortonormal $\{|u_i\rangle\}$ bagi $\mathcal{H}_A$ dan $\{|v_i\rangle\}$ bagi $\mathcal{H}_B$ sehingga:
+            </p>
+            $$|\psi\rangle = \sum_{i=1}^r \lambda_i \, |u_i\rangle \otimes |v_i\rangle, \qquad \lambda_i &gt; 0,\quad \sum_{i=1}^r \lambda_i^2 = 1.$$
+            <p>
+              Bilangan $r$ (<strong>Schmidt Rank</strong>, sama dengan rank matriks koefisien $C_{ij}$) mengklasifikasikan keadaan secara mutlak: $r = 1 \iff$ <strong>terpisah</strong> (tensor murni); $r &gt; 1 \iff$ <strong>terjerat</strong> (tensor tidak murni).
+            </p>
+          </div>
+
+          <p>
+            <strong>Kontraksi &amp; Trace (4.2.20):</strong> Untuk $V$ berdimensi hingga, $V^* \otimes V \cong \operatorname{End}(V)$ memiliki pemetaan <strong>kontraksi</strong> linier $c : V^* \otimes V \to \mathbb{F}$ dengan $c(f \otimes v) = f(v)$. Jika $T = \sum f_i \otimes v_i$ berkorespondensi dengan operator $A$, maka $c(T) = \operatorname{Tr}(A)$.
+          </p>
+
+          <details class="exercise-spoiler">
+            <summary>8 Studi Kasus Nyata Deteksi Keterjeratan &amp; Komputasi Kuantum (Masalah 1–8)</summary>
+            <div class="exercise-spoiler-body">
+              <ul>
+                <li><strong>Masalah 1 ($|\psi_1\rangle = \frac{3}{5}|00\rangle + \frac{4}{5}|11\rangle$):</strong> Matriks koefisien $C_1 = \operatorname{diag}(3/5, 4/5)$ memiliki nilai singular $\lambda_1 = 3/5,\, \lambda_2 = 4/5 \implies r = 2 &gt; 1$ (<strong>terjerat</strong>).</li>
+                <li><strong>Masalah 2 ($|\psi_2\rangle = \frac{3}{5}|00\rangle + \frac{4}{5}|01\rangle$):</strong> $C_2 = \begin{pmatrix} 3/5 &amp; 4/5 \\ 0 &amp; 0 \end{pmatrix}$ memiliki $\lambda_1 = 1,\, \lambda_2 = 0 \implies r = 1$ (<strong>terpisah</strong>: $|0\rangle \otimes (\frac{3}{5}|0\rangle + \frac{4}{5}|1\rangle)$).</li>
+                <li><strong>Masalah 3 ($|\psi_3\rangle = \frac{1}{\sqrt{2}}(|00\rangle+|01\rangle+|10\rangle-|11\rangle)$):</strong> $C_3 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix}$ adalah matriks Hadamard ortogonal dengan $\lambda_1 = \lambda_2 = 1 \implies r = 2$ (<strong>terjerat</strong> meski non-diagonal).</li>
+                <li><strong>Masalah 4 (Gerbang $\mathrm{CNOT}$):</strong> $U_{\mathrm{CNOT}} = |0\rangle\langle 0|\otimes I + |1\rangle\langle 1|\otimes X$ memetakan $|+\rangle \otimes |0\rangle$ menjadi $|\Phi^+\rangle$ ($r=1 \to r=2$), membuktikan gerbang <em>entangling</em> bukanlah satu produk tensor $A \otimes B$.</li>
+                <li><strong>Masalah 5 (Operasi Lokal Pauli $X \otimes Z$):</strong> $(X \otimes Z)|\Phi^+\rangle = -|\Psi^-\rangle$ dengan $C' = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$ tetap ber-rank $2$; operasi lokal $U_A \otimes U_B$ menjaga Schmidt Rank ($C \mapsto U_A C U_B^T$).</li>
+                <li><strong>Masalah 6 ($|\mathrm{GHZ}\rangle$ vs $|W\rangle$ 3-Qubit):</strong> Pada bipartisi $A|BC$, $C_{\mathrm{GHZ}}$ dan $C_W$ berukuran $2 \times 4$ sama-sama ber-rank $2$. Namun jika satu qubit di-<em>trace-out</em>, $\rho_{BC}$ milik GHZ menjadi terpisah sedangkan milik $W$ tetap terjerat.</li>
+                <li><strong>Masalah 7 (Teleportasi Kuantum):</strong> Menggunakan identitas vektorisasi, proyeksi pengukuran Bell $(\langle\Phi^+|_{CA} \otimes I_B)(|\psi\rangle_C \otimes |\Phi^+\rangle_{AB}) = \frac{1}{2}|\psi\rangle_B$ memindahkan informasi kuantum via kontraksi tensor.</li>
+                <li><strong>Masalah 8 (Entropi Entanglement):</strong> Untuk $|\psi_\theta\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$, entropinya $S(\theta) = -\cos^2\theta \log_2(\cos^2\theta) - \sin^2\theta \log_2(\sin^2\theta)$. Nilai $S = 0$ saat $\theta = 0$ (murni/terpisah) dan maksimum $S = 1$ bit saat $\theta = \pi/4$ (Bell state).</li>
+              </ul>
+
+              <div class="table-wrapper">
+                <table class="math-table">
+                  <thead>
+                    <tr><th>Masalah</th><th>Konsep Tensor / Matriks</th><th>Aplikasi Kuantum</th><th>Hasil</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1–3</td><td>Matriks koefisien $C$ &amp; nilai singular</td><td>Deteksi keterjeratan via Schmidt Rank</td><td>$r=2$ (1, 3), $r=1$ (2)</td></tr>
+                    <tr><td>4</td><td>$U_{\mathrm{CNOT}} \neq A \otimes B$</td><td>Gerbang pembangkit keterjeratan</td><td>Terpisah $\to$ Terjerat</td></tr>
+                    <tr><td>5</td><td>$(U_A \otimes U_B)(C) = U_A C U_B^T$</td><td>Invariansi terhadap operasi lokal</td><td>Tetap terjerat ($r=2$)</td></tr>
+                    <tr><td>6</td><td>Bipartisi $V^{\otimes 3}$ ($2 \times 4$)</td><td>Klasifikasi $|\mathrm{GHZ}\rangle$ vs $|W\rangle$</td><td>Keduanya terjerat ($r=2$)</td></tr>
+                    <tr><td>7</td><td>$\operatorname{vec}(AXB) = (B^T \otimes A)\operatorname{vec}(X)$</td><td>Teleportasi kuantum</td><td>Kontraksi memindahkan state</td></tr>
+                    <tr><td>8</td><td>Koefisien Schmidt $\lambda_i$</td><td>Entropi entanglement $S(\theta)$</td><td>$0 \le S \le 1$ bit</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 4.3: PEMETAAN ALTERNATING DAN SIMETRIS
+             ================================================================ -->
+        <section id="alternating-simetris" aria-labelledby="heading-4-3">
+          <h2 id="heading-4-3">4.3 Pemetaan Alternating dan Simetris</h2>
+
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.3.1 (Pemetaan $k$-Linear Alternating dan Simetris)</span>
+            <p>Untuk pemetaan $k$-linear $\mu : V^k \to W$:</p>
+            <ul>
+              <li><strong>Alternating (antisimetris / bergantian tanda):</strong> untuk setiap $i \neq j$:
+                $$\mu(\dots, v_i, \dots, v_j, \dots) = -\,\mu(\dots, v_j, \dots, v_i, \dots).$$
+                Akibatnya, jika terdapat dua argumen yang sama, nilai $\mu$ adalah $0$. Ruang $k$-bentuk alternating dinotasikan $\bigwedge^k V^*$.</li>
+              <li><strong>Simetris:</strong> untuk setiap $i \neq j$:
+                $$\mu(\dots, v_i, \dots, v_j, \dots) = \mu(\dots, v_j, \dots, v_i, \dots).$$
+              </li>
+            </ul>
+          </div>
+
+          <h3>4.3.2 – 4.3.5 Determinan, Aljabar Eksterior, &amp; Bentuk Diferensial</h3>
+          <p>
+            Determinan $\det : (\mathbb{F}^n)^n \to \mathbb{F}$ adalah satu-satunya bentuk $n$-linear alternating yang memenuhi normalisasi $\det(I_n) = 1$ ($\dim \bigwedge^n(\mathbb{F}^n)^* = 1$). Dalam <strong>aljabar eksterior</strong>, operator <em>wedge product</em> ($\wedge$) bersifat asosiatif, bilinear, dan alternating ($v \wedge w = -w \wedge v$, sehingga $v \wedge v = 0$), serta memenuhi:
+          </p>
+          $$v_1 \wedge v_2 \wedge \dots \wedge v_n = \det([v_1\; v_2\; \cdots\; v_n])\,(e_1 \wedge \dots \wedge e_n).$$
+          <p>
+            Pada kalkulus multivariabel dan geometri diferensial, bentuk diferensial seperti $\omega = f\,dx \wedge dy$ memunculkan faktor determinan matriks Jacobi secara otomatis saat ditarik balik (<em>pullback</em>) oleh perubahan koordinat $T$, yang menjadi landasan Teorema Stokes $\int_M d\omega = \int_{\partial M}\omega$.
+          </p>
+
+          <details class="exercise-spoiler">
+            <summary>Contoh Komputasi 4.3.5: Pullback Bentuk Diferensial 2 &amp; Determinan Jacobian</summary>
+            <div class="exercise-spoiler-body">
+              <p>Hitung $\int_D \omega$ untuk $\omega = x^2\, dx \wedge dy$ pada daerah $D = T(U)$, dengan $U = [0,1]\times[0,1]$ dan $T(u,v) = (x,y) = (u+v,\; u-v)$!</p>
+              <p><strong>Langkah 1 (Pullback $\omega$):</strong> $dx = du + dv$ dan $dy = du - dv$. Menggunakan sifat alternating ($du \wedge du = dv \wedge dv = 0$ dan $dv \wedge du = -du \wedge dv$):</p>
+              $$dx \wedge dy = (du + dv) \wedge (du - dv) = -du \wedge dv + dv \wedge du = -2\,du \wedge dv = \det(J_T)\,du \wedge dv,$$
+              <p>sehingga $T^*\omega = (u+v)^2(-2\,du \wedge dv) = -2(u+v)^2\,du \wedge dv$.</p>
+              <p><strong>Langkah 2 (Integrasi pada $U$):</strong></p>
+              $$\begin{aligned}
+              \int_D \omega = \int_U T^*\omega &amp;= -2 \int_0^1 \int_0^1 (u+v)^2\,du\,dv \\
+              &amp;= -2 \int_0^1 \left(\frac{1}{3} + v + v^2\right) dv = -2\left(\frac{1}{3} + \frac{1}{2} + \frac{1}{3}\right) = -2 \cdot \frac{7}{6} = -\frac{7}{3}.
+              \end{aligned}$$
+              <p>Tanda negatif mencerminkan bahwa $\det(J_T) = \det\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{pmatrix} = -2 &lt; 0$ membalik orientasi bidang.</p>
+            </div>
+          </details>
+
+          <h3>4.3.6 Operator Simetrisasi dan Alternatisasi</h3>
+          <div class="math-box definition">
+            <span class="math-box-title">Definisi 4.3.6 (Operator Simetrisasi $S$ dan Alternatisasi $A$)</span>
+            <p>
+              Untuk sembarang pemetaan $k$-linear $\mu : V^k \to W$, operator proyektor <strong>simetrisasi</strong> $S$ dan <strong>alternatisasi</strong> $A$ terhadap grup permutasi $S_k$ didefinisikan sebagai:
+            </p>
+            $$S\mu(v_1, \dots, v_k) = \frac{1}{k!}\sum_{\sigma \in S_k} \mu(v_{\sigma(1)}, \dots, v_{\sigma(k)}), \qquad A\mu(v_1, \dots, v_k) = \frac{1}{k!}\sum_{\sigma \in S_k} \operatorname{sgn}(\sigma)\,\mu(v_{\sigma(1)}, \dots, v_{\sigma(k)}).$$
+          </div>
+
+          <p><strong>Contoh 4.3.7 – 4.3.10 (Simetrisasi, Alternatisasi, Tensor Regangan, &amp; Bentuk Volume):</strong></p>
+          <details class="exercise-spoiler">
+            <summary>Lihat Pembahasan Contoh 4.3.7, 4.3.8, 4.3.9, dan 4.3.10</summary>
+            <div class="exercise-spoiler-body">
+              <ul>
+                <li><strong>Contoh 4.3.7 (Simetrisasi bentuk bilinear):</strong> Untuk $\mu(v, w) = v_1 w_2$ di $\mathbb{R}^2$, diperoleh $S\mu(v, w) = \frac{1}{2}(v_1 w_2 + w_1 v_2)$. Pada $v = (1,2), w = (3,4)$ bernilai $\frac{1}{2}(4 + 6) = 5$. (Di SVM, kernel tak simetris disimetrisasikan via $K_{\text{sym}}(x,y) = \frac{1}{2}(K(x,y) + K(y,x))$.)</li>
+                <li><strong>Contoh 4.3.8 (Alternatisasi trilinear di $\mathbb{R}^3$):</strong> Untuk $\mu(x,y,z) = x_1 y_2 z_3$, pada vektor basis standar $(e_1, e_2, e_3)$ hanya $\sigma = \mathrm{id}$ yang memberi kontribusi tak nol, sehingga $A\mu(e_1,e_2,e_3) = \frac{1}{6} = \frac{1}{6}\det([e_1\;e_2\;e_3])$.</li>
+                <li><strong>Contoh 4.3.9 (Tensor kecepatan regangan &amp; vortisitas):</strong> Untuk gradien kecepatan $\nabla \mathbf{v} = \begin{pmatrix} 2 &amp; 1 \\ 0 &amp; 3 \end{pmatrix}$, bagian simetris (tensor laju regangan) adalah $S(\nabla \mathbf{v}) = \frac{1}{2}(\nabla\mathbf{v} + (\nabla\mathbf{v})^T) = \begin{pmatrix} 2 &amp; 0{,}5 \\ 0{,}5 &amp; 3 \end{pmatrix}$ dan bagian antisimetris (vortisitas) adalah $A(\nabla\mathbf{v}) = \frac{1}{2}(\nabla\mathbf{v} - (\nabla\mathbf{v})^T) = \begin{pmatrix} 0 &amp; 0{,}5 \\ -0{,}5 &amp; 0 \end{pmatrix}$.</li>
+                <li><strong>Contoh 4.3.10 (Bentuk volume dari alternatisasi):</strong> Dengan $\operatorname{Vol}(x,y,z) = 6\,A\mu(x,y,z) = \det([x\;y\;z])$, untuk $x=(1,2,0),\; y=(0,1,1),\; z=(2,0,1)$ diperoleh $\det\begin{pmatrix} 1 &amp; 0 &amp; 2 \\ 2 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{pmatrix} = 1(1) + 2(2) = 5$. (Volume terarah tetrahedron bersimpul $p_0,p_1,p_2,p_3$ adalah $\frac{1}{6}\det([p_1-p_0,\; p_2-p_0,\; p_3-p_0])$.)</li>
+              </ul>
+            </div>
+          </details>
+
+          <h3>4.3.11 – 4.3.13 Aplikasi Alternating vs Simetris di Fisika dan Machine Learning</h3>
+          <ul>
+            <li><strong>Tensor Faraday (Elektromagnetisme, 4.3.11):</strong> $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ adalah 2-form alternating ($F_{\mu\nu} = -F_{\nu\mu}$, diagonal nol, $6$ komponen independen untuk medan listrik $\mathbf{E}$ dan magnet $\mathbf{B}$). Bentuk ini mendasari persamaan Maxwell kovarian dan teori gauge ($F = dA$).</li>
+            <li><strong>Tensor Metrik (Relativitas Umum, 4.3.12):</strong> $g_{\mu\nu} = g_{\nu\mu}$ adalah bentuk bilinear simetris nondegeneratif yang menentukan elemen garis $ds^2 = g_{\mu\nu}\,dx^\mu dx^\nu$, persamaan geodesik, serta digunakan dalam kristalografi dan kosmologi (metrik FLRW).</li>
+            <li><strong>Pembelajaran Mesin (4.3.13):</strong> Matriks kovarians $C = \mathbb{E}[(X-\mu)(X-\mu)^T]$, kernel SVM $K_{\text{sym}}(x,y) = x^T\!\left(\frac{A+A^T}{2}\right)y$, dan matriks ketetanggaan graf tak berarah memanfaatkan simetri untuk menjamin nilai eigen real pada PCA dan spektral GNN; sedangkan fungsi gelombang fermion memakai determinan Slater (alternating) untuk prinsip eksklusi Pauli.</li>
+          </ul>
+
+          <div class="table-wrapper">
+            <table class="math-table">
+              <thead>
+                <tr><th>Konsep</th><th>Sifat</th><th>Aplikasi Utama</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Determinan</td><td>Alternating</td><td>Volume terarah, orientasi, kebebasan linier</td></tr>
+                <tr><td>Tensor Faraday $F_{\mu\nu}$</td><td>Alternating</td><td>Elektromagnetisme, persamaan Maxwell</td></tr>
+                <tr><td>Fungsi Gelombang Fermion</td><td>Alternating (Slater)</td><td>Mekanika kuantum, prinsip eksklusi Pauli</td></tr>
+                <tr><td>Tensor Metrik $g_{\mu\nu}$</td><td>Simetris</td><td>Relativitas umum, geometri Riemannian</td></tr>
+                <tr><td>Tensor Regangan</td><td>Simetris</td><td>Mekanika kontinum, dinamika fluida</td></tr>
+                <tr><td>Matriks Kovarians &amp; Kernel SVM</td><td>Simetris</td><td>PCA, optimasi kuadratik, machine learning</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SUB-BAB 4.4: CONTOH REAL PROBLEM LANJUT
+             ================================================================ -->
+        <section id="real-problem-multilinear" aria-labelledby="heading-4-4">
+          <h2 id="heading-4-4">4.4 Contoh-Contoh Real Problem Lanjut</h2>
+
+          <p>
+            <strong>4.4.1 Tensor Rank &amp; Dekomposisi CP (CANDECOMP/PARAFAC).</strong> Dalam analisis data multidimensi, tensor orde-$3$ $\mathcal{T} \in \mathbb{R}^{I \times J \times K}$ difaktorkan menjadi jumlah dari $R$ tensor murni (<em>rank-1</em>): $\mathcal{T} \approx \sum_{r=1}^R \mathbf{a}_r \circ \mathbf{b}_r \circ \mathbf{c}_r$. Untuk tensor rank-$R$, setiap matriks <em>unfolding</em> (mode-1, mode-2, mode-3) memiliki rank $\le R$, sehingga jumlah nilai singular dominan pada SVD tiap <em>unfolding</em> memberikan estimasi praktis bagi rank tensor.
+          </p>
+
+          <p>
+            <strong>4.4.2 Persamaan Sylvester dengan Kronecker Product.</strong> Persamaan matriks $AX + XB = C$ pada teori kendali diselesaikan melalui vektorisasi:
+          </p>
+          $$(I \otimes A + B^{\mathsf{T}} \otimes I)\,\operatorname{vec}(X) = \operatorname{vec}(C).$$
+          <p>
+            Untuk $A = \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}$, $B = \begin{pmatrix} 5 &amp; 6 \\ 7 &amp; 8 \end{pmatrix}$, dan $C = \begin{pmatrix} 9 &amp; 10 \\ 11 &amp; 12 \end{pmatrix}$, pembentukan matriks blok $M = I_2 \otimes A + B^T \otimes I_2$ berukuran $4 \times 4$ mereduksi persoalan menjadi sistem linear standar $M\operatorname{vec}(X) = \operatorname{vec}(C)$ yang kemudian di-<em>reshape</em> kembali menjadi matriks $X \in \mathbb{R}^{2 \times 2}$.
+          </p>
+
+          <p>
+            <strong>4.4.3 Tensor Faraday &amp; Invarians Lorentz.</strong> Dalam ruang-waktu Minkowski ($c = 1$), dua invarian Lorentz medan elektromagnetik adalah $F_{\mu\nu}F^{\mu\nu} = 2(|\mathbf{B}|^2 - |\mathbf{E}|^2)$ dan $\epsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma} = -8(\mathbf{E}\cdot\mathbf{B})$. Untuk gelombang vakum dengan $\mathbf{E} = (1, 0, 0)$ dan $\mathbf{B} = (0, 1, 0)$, matriks Faraday $F = \begin{pmatrix} 0 &amp; -1 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; -1 \\ 0 &amp; 0 &amp; 1 &amp; 0 \end{pmatrix}$ menghasilkan kedua invarian bernilai $0$ (konsisten dengan $|\mathbf{E}| = |\mathbf{B}|$ dan $\mathbf{E} \perp \mathbf{B}$).
+          </p>
+
+          <p>
+            <strong>4.4.4 Kernel Simetris untuk Support Vector Machine (SVM).</strong> Kernel polinomial berderajat $2$, $K(x, y) = (x \cdot y + 1)^2$, untuk himpunan titik $x_1 = (1,2),\, x_2 = (3,4),\, x_3 = (5,6)$ menghasilkan matriks Gram $K_{ij} = (x_i \cdot x_j + 1)^2$ yang otomatis simetris ($K = K^T$) karena sifat komutatif <em>dot product</em>, serta positif semidefinit (semua nilai eigen $\ge 0$) sehingga menjamin konveksitas masalah optimasi SVM.
+          </p>
+
+          <div class="math-box note">
+            <span class="math-box-title">Ringkasan Bab 4</span>
+            <p>
+              Pemetaan multilinear menyatukan determinan, hasil kali tensor $V^{\otimes k}$ ($\dim = n^k$), produk Kronecker $(A\otimes B)(C\otimes D) = (AC)\otimes(BD)$, dan vektorisasi $\operatorname{vec}(AXB) = (B^T \otimes A)\operatorname{vec}(X)$ dalam satu kerangka aljabar yang sama. Uji kemurnian tensor melalui rank matriks (Rank Schmidt) menjadi jembatan langsung menuju analisis keterjeratan kuantum, sementara operator simetrisasi dan alternatisasi membagi dunia multilinear menjadi struktur simetris (metrik, regangan, kernel ML) dan alternating (determinan, bentuk diferensial, tensor Faraday).
+            </p>
+          </div>
+        </section>
+
+        <!-- Navigasi Bawah Halaman -->
+        <nav class="chapter-pagination" aria-label="Navigasi Antar Bab">
+          <a href="bab-3-ruang-dual.html" class="chapter-nav-link prev">
+            <span class="chapter-nav-label">← Bab Sebelumnya</span>
+            <span class="chapter-nav-title">Bab 03: Ruang Dual</span>
+          </a>
+
+          <a href="bab-5-ruang-hasil-kali-dalam.html" class="chapter-nav-link next">
+            <span class="chapter-nav-label">Bab Selanjutnya →</span>
+            <span class="chapter-nav-title">Bab 05: Ruang Hasil Kali Dalam</span>
+          </a>
+        </nav>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
